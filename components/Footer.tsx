@@ -124,7 +124,7 @@ const inputCls =
 function SectionHeading({ label }: { label: string }) {
   return (
     <div className="flex items-center gap-2 mb-4 sm:mb-5">
-      <span className="text-[10px] font-bold uppercase tracking-[2px] text-orange-500/70">{label}</span>
+      <span className="font-sans text-[10px] font-bold uppercase tracking-[2px] text-orange-500/70">{label}</span>
       <div className="flex-1 h-px bg-linear-to-r from-orange-500/20 to-transparent" />
     </div>
   );
@@ -276,10 +276,10 @@ export default function FooterSection() {
                 <Image src="/image/logo.png" alt="KnowSamvidhan logo" width={36} height={36} className="h-full w-full object-cover" style={{ width: 'auto', height: 'auto' }} />
               </div>
               <div>
-                <div className="text-sm sm:text-base font-bold text-slate-100">
+                <div className="font-sans text-sm sm:text-base font-bold text-slate-100">
                   Know<span className="text-orange-500">Samvidhan</span>
                 </div>
-                <div className="mt-0.5 text-[9px] uppercase tracking-[2px] text-gray-600">
+                <div className="mt-0.5 font-sans text-[9px] uppercase tracking-[2px] text-gray-600">
                   Constitution · Learn · Master
                 </div>
               </div>
@@ -313,7 +313,7 @@ export default function FooterSection() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="group flex items-center gap-2 border-b border-transparent py-1.25 text-[13px] text-gray-500 transition-all duration-200 hover:border-orange-500/30 hover:text-orange-500 no-underline"
+                  className="group flex items-center gap-2 border-b border-transparent py-1.25 font-sans text-[13px] text-gray-500 transition-all duration-200 hover:border-orange-500/30 hover:text-orange-500 no-underline"
                 >
                   <span className="opacity-50 transition-opacity duration-200 group-hover:opacity-100">
                     {item.icon}
@@ -332,7 +332,7 @@ export default function FooterSection() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="group flex items-center gap-2 border-b border-transparent py-1.25 text-[13px] text-gray-500 transition-all duration-200 hover:border-orange-500/30 hover:text-orange-500 no-underline"
+                  className="group flex items-center gap-2 border-b border-transparent py-1.25 font-sans text-[13px] text-gray-500 transition-all duration-200 hover:border-orange-500/30 hover:text-orange-500 no-underline"
                 >
                   <span className="opacity-50 transition-opacity duration-200 group-hover:opacity-100">
                     {item.icon}

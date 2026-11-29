@@ -5,12 +5,19 @@
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, "Nirmala UI", sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
   --font-display: var(--font-playfair), Georgia, serif;
+  --font-descriptive: Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  /* Descriptive text defaults to the serif stack; headings stay independently configured. */
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-sans); }
+  button, input, textarea, select, label, nav, aside { font-family: var(--font-sans); }
 }
 
 /* Debug style to confirm Tailwind */
 body {
   background-color: #f1f5f9;
-  font-family: var(--font-sans);
+  font-family: var(--font-descriptive);
 }
 
 /* ── Semantic typography roles ──────────────────────────────────────────────
@@ -50,7 +57,7 @@ body {
 }
 
 .type-body {
-  font-family: var(--font-sans);
+  font-family: var(--font-descriptive);
   font-size: 1rem;
   line-height: 1.7;
 }

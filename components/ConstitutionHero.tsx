@@ -195,7 +195,6 @@ const quickAccessData: Record<string, string> = {
   Preamble: `The Preamble to the Constitution of India is a brief introductory statement that sets out the guiding purpose, principles and philosophy of the Indian Constitution. It was adopted on 26 November 1949 and came into effect on 26 January 1950.`,
   "Fundamental Rights": "Fundamental Rights (Articles 12–35) are justiciable — enforceable in courts. The six Fundamental Rights are: Right to Equality (14–18), Right to Freedom (19–22), Right against Exploitation (23–24), Right to Freedom of Religion (25–28), Cultural and Educational Rights (29–30), and Right to Constitutional Remedies (32).",
   "Directive Principles": "Part IV (Articles 36 to 51) contains the Directive Principles of State Policy (DPSP). Though non-justiciable, they are fundamental in governance. Divided into Socialist, Gandhian, and Liberal-Intellectual principles.",
-  "Recent Amendments": "Recent significant amendments: (1) 101st Amendment (2016) — GST. (2) 103rd Amendment (2019) — 10% EWS reservation. (3) 104th Amendment (2020) — Extended SC/ST reservations till 2030. (4) 106th Amendment (2023) — Women's Reservation Bill.",
   Schedules: "The Constitution has 12 Schedules. Schedule 7: Union, State, Concurrent Lists. Schedule 8: 22 recognised languages. Schedule 9: Laws protected from judicial review. Schedule 10: Anti-defection law. Schedule 11: 29 Panchayat subjects. Schedule 12: 18 Municipal subjects.",
 };
 
@@ -411,6 +410,7 @@ export default function Hero() {
         .see-all:hover { color: #ea580c !important; }
 
         /* Quick tag buttons */
+        .quick-tags::-webkit-scrollbar { display:none; }
         .tag-btn:hover { background: #1c1412 !important; color: #fff !important; border-color: #1c1412 !important; }
 
         /* ── LAYOUT ── */
@@ -548,13 +548,13 @@ export default function Hero() {
               </div>
 
               {/* Quick access tags */}
-              <div className="quick-tags" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginBottom: 36 }}>
-                <span style={{ fontSize: "0.67rem", fontWeight: 700, color: "#a3a3a3", letterSpacing: "0.14em", textTransform: "uppercase" }}>Quick Access:</span>
-                {["Preamble", "Fundamental Rights", "Directive Principles", "Recent Amendments", "Schedules"].map((tag) => (
+              <div className="quick-tags" style={{ display: "flex", flexWrap: "nowrap", alignItems: "center", gap: 6, marginBottom: 36, minWidth: 0, overflowX: "auto", scrollbarWidth: "none" }}>
+                <span style={{ flexShrink: 0, fontSize: "0.67rem", fontWeight: 700, color: "#a3a3a3", letterSpacing: "0.14em", textTransform: "uppercase", whiteSpace: "nowrap" }}>Quick Access:</span>
+                {["Preamble", "Fundamental Rights", "Directive Principles", "Schedules"].map((tag) => (
                   <button
                     key={tag}
                     className="tag-btn"
-                    style={{ background: "rgba(255,255,255,0.75)", border: "1px solid #ddd0b0", borderRadius: 999, padding: "6px 14px", fontSize: "0.8rem", color: "#525252", cursor: "pointer", transition: "all 0.2s" }}
+                    style={{ flexShrink: 0, whiteSpace: "nowrap", background: "rgba(255,255,255,0.75)", border: "1px solid #ddd0b0", borderRadius: 999, padding: "6px 12px", fontSize: "0.78rem", color: "#525252", cursor: "pointer", transition: "all 0.2s" }}
                     onClick={() => openModal({ title: tag, badge: "Quick Reference", content: quickAccessData[tag] || "" })}
                   >
                     {tag}

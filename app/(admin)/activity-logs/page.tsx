@@ -85,7 +85,7 @@ export default function ActivityLogsPage() {
   };
 
   return (
-    <div className="min-h-screen flex bg-[#f8fafc] font-sans">
+    <div className="min-h-screen flex bg-[#f8fafc] font-descriptive">
       
       {/* ================= SIDEBAR ================= */}
       <aside className="w-64 bg-[#0a0f18] text-gray-300 flex flex-col shrink-0 min-h-screen">

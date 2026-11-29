@@ -134,7 +134,7 @@ export default function AnalyticsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex bg-[#F5F5F5] font-sans">
+      <div className="min-h-screen flex bg-[#F5F5F5] font-descriptive">
         <AdminSidebar />
         <main className="pl-72 flex-1 flex items-center justify-center">
           <p className="text-gray-400 text-sm font-medium">Loading analytics…</p>
@@ -151,7 +151,7 @@ export default function AnalyticsPage() {
     : "No data";
 
   return (
-    <div className="min-h-screen flex bg-[#F5F5F5] font-sans">
+    <div className="min-h-screen flex bg-[#F5F5F5] font-descriptive">
 
       {/* ── SIDEBAR ── */}
       <AdminSidebar />

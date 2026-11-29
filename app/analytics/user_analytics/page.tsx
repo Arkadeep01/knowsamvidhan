@@ -294,7 +294,7 @@ export default function UsersPage() {
   }
 
   return (
-    <div className="min-h-screen flex bg-[#f8fafc] font-sans relative">
+    <div className="min-h-screen flex bg-[#f8fafc] font-descriptive relative">
       {/* ================= TOAST NOTIFICATION ================= */}
       {toastMessage && (
         <div className="fixed bottom-8 right-8 z-60 bg-white px-5 py-3.5 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-gray-100 flex items-center gap-3 animate-in slide-in-from-bottom-5 fade-in duration-300">

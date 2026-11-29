@@ -166,7 +166,7 @@ export default function AmendmentDetailPage() {
         .detail-root * { min-width: 0; }
       `}</style>
 
-      <div className="detail-root bg-[#faf7f2] min-h-screen font-sans pt-16">
+      <div className="detail-root bg-[#faf7f2] min-h-screen font-descriptive pt-16">
         {/* ── Hero ── */}
         <section
           className="relative overflow-hidden border-b border-[#ddd5c0] px-6 pt-12 pb-14 md:px-12 lg:px-16"

@@ -277,7 +277,7 @@ export default function ArticlesPage() {
 
   return (
     // AdminSidebar is fixed at w-72, so offset main content by pl-72
-    <div className="min-h-screen bg-[#f8fafc] font-sans">
+    <div className="min-h-screen bg-[#f8fafc] font-descriptive">
       <AdminSidebar />
 
       {/* Toast */}

@@ -32,7 +32,7 @@ export default function AdminDashboardPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] font-sans">
+    <div className="min-h-screen bg-[#f8fafc] font-descriptive">
 
       {/* Fixed Sidebar */}
       <AdminSidebar />

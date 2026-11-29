@@ -189,7 +189,7 @@ export default function AuditLogsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex bg-[#F5F5F5] font-sans">
+      <div className="min-h-screen flex bg-[#F5F5F5] font-descriptive">
         <AdminSidebar />
 
         <main className="pl-72 flex-1 flex items-center justify-center">
@@ -202,7 +202,7 @@ export default function AuditLogsPage() {
   }
 
   return (
-    <div className="min-h-screen flex bg-[#F5F5F5] font-sans">
+    <div className="min-h-screen flex bg-[#F5F5F5] font-descriptive">
       <AdminSidebar />
 
       <main className="pl-72 flex-1">

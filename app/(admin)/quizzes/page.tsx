@@ -106,7 +106,7 @@ export default function QuizzesPage() {
   };
 
   return (
-    <div className="min-h-screen flex bg-[#f8fafc] font-sans relative">
+    <div className="min-h-screen flex bg-[#f8fafc] font-descriptive relative">
       {toast && <Toast message={toast} onDone={() => setToast(null)} />}
 
       <AdminSidebar />

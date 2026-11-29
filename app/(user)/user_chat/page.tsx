@@ -1624,7 +1624,7 @@ setMessages([
   };
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#f7f5f2] font-sans">
+    <div className="flex h-screen w-full overflow-hidden bg-[#f7f5f2] font-descriptive">
       {/* Sidebar */}
       {sidebarOpen && (
         <div
@@ -1664,7 +1664,7 @@ setMessages([
               />
             </div>
             <div>
-              <div className="text-[13px] font-bold text-slate-900 tracking-tight">
+              <div className="font-sans text-[13px] font-bold text-slate-900 tracking-tight">
                 Know<span className="text-amber-800">Samvidhan</span>
               </div>
               <div className="text-[8.5px] tracking-[0.22em] text-slate-400 uppercase font-medium">
@@ -1701,7 +1701,7 @@ setMessages([
 
         {/* History */}
         <div className="flex-1 overflow-y-auto px-3 pb-4">
-          <p className="mb-2 px-2 text-[9px] font-bold uppercase tracking-[2px] text-slate-400">
+          <p className="mb-2 px-2 font-sans text-[9px] font-bold uppercase tracking-[2px] text-slate-400">
             Recent Chats
           </p>
           <div className="flex flex-col gap-0.5">
@@ -1820,10 +1820,10 @@ setMessages([
               {user ? user.name?.[0]?.toUpperCase() || "U" : "G"}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-[12.5px] font-semibold text-slate-800 truncate">
+              <p className="font-sans text-[12.5px] font-semibold text-slate-800 truncate">
                 {user ? user.name || user.email : "Guest User"}
               </p>
-              <p className="text-[10px] text-slate-400">
+              <p className="font-sans text-[10px] text-slate-400">
                 {user ? "Paid plan" : "Free plan"}
               </p>
             </div>
@@ -1880,10 +1880,10 @@ setMessages([
                 </span>
               </div>
               <div>
-                <p className="text-[13px] font-bold text-slate-900 tracking-tight leading-none">
+                <p className="font-sans text-[13px] font-bold text-slate-900 tracking-tight leading-none">
                   Samvi <span className="text-amber-800">AI</span>
                 </p>
-                <p className="text-[10px] text-emerald-700 font-medium mt-0.5 flex items-center gap-1">
+                <p className="font-sans text-[10px] text-emerald-700 font-medium mt-0.5 flex items-center gap-1">
                   <Circle
                     size={6}
                     fill="currentColor"
@@ -1931,7 +1931,7 @@ setMessages([
                   What shall we explore{" "}
                   <span className="text-amber-800">today?</span>
                 </h2>
-                <p className="mt-1.5 text-[13px] text-slate-500">
+                <p className="mt-1.5 font-sans text-[13px] text-slate-500">
                   Ask Samvi anything about the Constitution of India
                 </p>
               </div>

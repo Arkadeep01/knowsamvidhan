@@ -177,7 +177,7 @@ export default function AdminFeedbackPage() {
   ];
 
   return (
-    <div className="min-h-screen font-sans relative" style={{ background: "linear-gradient(135deg, #faf7f2 0%, #f5efe6 50%, #faf7f2 100%)" }}>
+    <div className="min-h-screen font-descriptive relative" style={{ background: "linear-gradient(135deg, #faf7f2 0%, #f5efe6 50%, #faf7f2 100%)" }}>
       <AdminSidebar />
 
       <main className="ml-72 min-h-screen">

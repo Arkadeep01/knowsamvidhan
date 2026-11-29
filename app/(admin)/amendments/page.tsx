@@ -251,7 +251,7 @@ export default function AmendmentsPage() {
   // ─────────────────────────────────────────
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] font-sans relative">
+    <div className="min-h-screen bg-[#f8fafc] font-descriptive relative">
       {/* SIDEBAR */}
       <AdminSidebar />
 

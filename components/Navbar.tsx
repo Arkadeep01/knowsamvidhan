@@ -482,7 +482,7 @@ export default function Navbar() {
               <div className="whitespace-nowrap text-[15px] font-bold text-gray-900 font-display">
                 Know<span className="text-orange-500">Samvidhan</span>
               </div>
-              <div className="text-[9px] tracking-[0.2em] text-gray-400 uppercase">
+              <div className="font-sans text-[9px] tracking-[0.2em] text-gray-400 uppercase">
                 Constitution · Learn
               </div>
             </div>

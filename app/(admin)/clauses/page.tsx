@@ -295,7 +295,7 @@ export default function ClausesPage() {
 
   // ─── Render ───────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen flex bg-[#f8fafc] font-sans relative">
+    <div className="min-h-screen flex bg-[#f8fafc] font-descriptive relative">
 
       {/* Toast */}
       {toastMessage && (

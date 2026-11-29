@@ -216,7 +216,7 @@ export default function AmendmentsPage() {
         }
       `}</style>
 
-      <div className="bg-[#faf7f2] min-h-screen text-[#1a1208] pt-16 font-sans">
+      <div className="bg-[#faf7f2] min-h-screen text-[#1a1208] pt-16 font-descriptive">
 
         {/* Hero */}
         <section

@@ -92,7 +92,7 @@ export default function TestimonialsSection() {
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
             What Learners Say
           </h2>
-          <p className="text-sm text-stone-400 mt-1.5 font-sans">
+          <p className="text-sm text-stone-400 mt-1.5 font-descriptive">
             Real voices from citizens learning their Constitution.
           </p>
         </div>
@@ -156,7 +156,7 @@ export default function TestimonialsSection() {
             </div>
 
             {/* Comment */}
-            <p className="text-sm text-stone-600 leading-relaxed font-sans flex-1 line-clamp-4">
+            <p className="text-sm text-stone-600 leading-relaxed font-descriptive flex-1 line-clamp-4">
               {t.comment || "No comment provided."}
             </p>
 

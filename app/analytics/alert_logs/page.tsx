@@ -330,7 +330,7 @@ export default function AlertsPage() {
 
   if (loading && alerts.length === 0) {
     return (
-      <div className="min-h-screen flex bg-[#f8fafc] font-sans">
+      <div className="min-h-screen flex bg-[#f8fafc] font-descriptive">
         <AdminSidebar />
         <main className="pl-72 flex-1 flex items-center justify-center">
           <div className="flex flex-col items-center gap-4">
@@ -345,7 +345,7 @@ export default function AlertsPage() {
   }
 
   return (
-    <div className="min-h-screen flex bg-[#f8fafc] font-sans relative">
+    <div className="min-h-screen flex bg-[#f8fafc] font-descriptive relative">
       {/* Toast */}
       {toast && (
         <div className="fixed bottom-8 right-8 z-50 bg-white px-5 py-3.5 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-gray-100 flex items-center gap-3">

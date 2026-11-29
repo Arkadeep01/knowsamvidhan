@@ -200,7 +200,7 @@ export default function ArticlesPage() {
     <>
       <Navbar />
 
-      <div className="font-sans bg-[#faf7f2] min-h-screen text-[#1a1208] pt-16">
+      <div className="font-descriptive bg-[#faf7f2] min-h-screen text-[#1a1208] pt-16">
 
         {/* ── Hero Header ── */}
         <section className="

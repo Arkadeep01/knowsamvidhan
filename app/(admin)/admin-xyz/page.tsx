@@ -63,7 +63,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row font-sans">
+    <div className="min-h-screen flex flex-col md:flex-row font-descriptive">
       
       {/* LEFT */}
       <div className="w-full md:w-1/2 bg-[#0a0f18] text-white flex flex-col p-10 md:p-16 lg:p-24 relative overflow-hidden">

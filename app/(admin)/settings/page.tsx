@@ -329,7 +329,7 @@ export default function SettingsPage() {
   ];
 
   return (
-    <div className="min-h-screen flex bg-[#f8fafc] font-sans relative">
+    <div className="min-h-screen flex bg-[#f8fafc] font-descriptive relative">
       {toast && <Toast message={toast} />}
       <AdminSidebar />
 
