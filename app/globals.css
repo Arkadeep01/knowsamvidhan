@@ -1,8 +1,141 @@
 @import "tailwindcss";
 
+/* ── Font stacks (loaded once in app/layout.tsx via next/font) ── */
+@theme {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, "Nirmala UI", sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+}
+
 /* Debug style to confirm Tailwind */
 body {
   background-color: #f1f5f9;
+  font-family: var(--font-sans);
+}
+
+/* ── Semantic typography roles ──────────────────────────────────────────────
+   Defined outside @layer so they take precedence over utility classes.
+   Inline fontFamily declarations must not be used alongside these roles. */
+.type-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.type-page-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: 28ch;
+  text-wrap: balance;
+}
+
+.type-section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.type-subheading {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.type-legal {
+  font-family: var(--font-serif);
+  font-size: clamp(0.9375rem, 1vw, 1rem);
+  line-height: 1.75;
+}
+
+.type-nav {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.type-button {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.type-meta {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+/* ── Auth split layouts ────────────────────────────────────────────────────── */
+.auth-form-panel {
+  padding: 48px 40px;
+}
+
+.signup-brand-panel {
+  flex: 0 0 52%;
+  padding: 80px 64px;
+  min-height: calc(100vh - 72px);
+}
+
+.login-brand-panel {
+  flex: 0 0 52%;
+  padding: 36px 52px;
+}
+
+.auth-brand-quote {
+  position: absolute;
+  bottom: 32px;
+  left: 64px;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .user-content-offset { padding-top: 48px; }
+}
+
+@media (max-width: 1100px) {
+  .auth-form-panel { padding: 40px 28px; }
+  .signup-brand-panel { padding: 56px 40px; }
+  .login-brand-panel { padding: 32px 36px; }
+}
+
+@media (max-width: 900px) {
+  .signup-layout,
+  .login-layout {
+    flex-direction: column;
+  }
+  .auth-form-panel { padding: 88px 32px 44px; }
+  .signup-brand-panel,
+  .login-brand-panel {
+    flex: 0 0 auto;
+    min-height: 0;
+    padding: 88px 32px 44px;
+  }
+  .auth-brand-quote {
+    position: static;
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-form-panel { padding: 84px 18px 48px; }
+  .signup-brand-panel { padding: 44px 20px 40px; }
+  .login-brand-panel { padding: 84px 20px 40px; }
+  .signup-layout .type-display,
+  .login-layout .type-display { font-size: clamp(1.75rem, 8vw, 2.25rem); }
 }
 
 @keyframes popIn {

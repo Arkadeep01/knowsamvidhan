@@ -194,7 +194,7 @@ export default function PreamblePage() {
                 Adopted 26 November 1949
               </span>
             </div>
-            <h1 className="font-extrabold text-[#1a1208] font-serif leading-none mb-4 text-5xl sm:text-6xl md:text-7xl lg:text-8xl">
+            <h1 className="type-display text-[#1a1208] mb-4">
               The
               <br />
               Preamble

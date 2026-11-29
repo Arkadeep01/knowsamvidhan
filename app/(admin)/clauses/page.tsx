@@ -317,7 +317,7 @@ export default function ClausesPage() {
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
             <div>
               <p className="text-[#f59e0b] text-xs font-bold tracking-widest uppercase mb-2">Content</p>
-              <h2 className="text-4xl font-serif text-gray-900 mb-2 font-bold">Manage clauses</h2>
+              <h2 className="type-page-heading text-gray-900 mb-2">Manage clauses</h2>
               <p className="text-sm text-gray-500">Sub-clauses inside articles. Pick an article to add or edit clauses.</p>
             </div>
             <button

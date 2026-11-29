@@ -265,7 +265,7 @@ export default function ThreatAnalysisPage() {
 
               <div>
                 <h1
-                  className={`text-3xl font-black ${
+                  className={`type-page-heading ${
                     isSecure ? "text-emerald-400" : "text-amber-400"
                   }`}
                 >

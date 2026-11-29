@@ -299,7 +299,7 @@ export default function ArticlesPage() {
               <p className="text-[#f59e0b] text-xs font-bold tracking-widest uppercase mb-2">
                 Content
               </p>
-              <h2 className="text-4xl font-serif text-gray-900 mb-2 font-bold">
+              <h2 className="type-page-heading text-gray-900 mb-2">
                 Manage articles
               </h2>
               <p className="text-sm text-gray-500">

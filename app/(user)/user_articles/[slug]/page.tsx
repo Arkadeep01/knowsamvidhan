@@ -212,7 +212,7 @@ export default function ArticleDetailPage() {
       <div className="font-sans bg-[#faf7f2] min-h-screen text-[#1a1208] pt-16">
 
         {/* ── Hero ── */}
-        <section className="`bg-gradient-to-br` from-[#f5f3ef] via-[#f0ece4] to-[#ede8df] border-b border-[#ede8df] px-4 sm:px-6 md:px-10 lg:px-16 py-8 sm:py-10 md:py-14">
+        <section className="bg-gradient-to-br from-[#f5f3ef] via-[#f0ece4] to-[#ede8df] border-b border-[#ede8df] px-4 sm:px-6 md:px-10 lg:px-16 py-8 sm:py-10 md:py-14">
           <div className="max-w-5xl mx-auto">
 
             {/* Breadcrumb */}

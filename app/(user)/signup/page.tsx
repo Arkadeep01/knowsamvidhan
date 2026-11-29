@@ -23,7 +23,7 @@ function Input({
   const [focused, setFocused] = useState(false);
 
   return (
-    <div style={{ flex: 1 }}>
+    <div style={{ flex: 1, minWidth: 140 }}>
       <label style={{ fontSize: 14, fontWeight: 600, marginBottom: 8, display: "block", color: "#0f172a" }}>
         {label}
       </label>
@@ -150,27 +150,19 @@ export default function RegisterPage() {
   };
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh", fontFamily: "system-ui, sans-serif" }}>
+    <div className="signup-layout" style={{ display: "flex", minHeight: "100vh" }}>
       <div
+        className="auth-form-panel"
         style={{
           flex: 1,
           background: "#f8fafc",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          padding: "48px 40px",
         }}
       >
         <div style={{ width: "100%", maxWidth: 440 }}>
-          <h2
-            style={{
-              fontSize: 36,
-              fontWeight: 800,
-              marginBottom: 6,
-              fontFamily: "'Georgia', serif",
-              color: "#0f172a",
-            }}
-          >
+          <h2 className="type-page-heading" style={{ marginBottom: 8, color: "#0f172a" }}>
             Create your account
           </h2>
 
@@ -202,7 +194,7 @@ export default function RegisterPage() {
                 <Input label="Full name" icon={User} value={name} setValue={setName} placeholder="Aarav Sharma" />
                 <Input label="Email" icon={Mail} value={email} setValue={setEmail} type="email" placeholder="aarav.sharma@example.com" />
 
-                <div style={{ display: "flex", gap: 14 }}>
+                <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
                   <Input label="Password" icon={Lock} value={password} setValue={setPassword} type="password" placeholder="********" />
                   <Input label="Confirm" icon={Lock} value={confirm} setValue={setConfirm} type="password" placeholder="********" />
                 </div>
@@ -248,16 +240,14 @@ export default function RegisterPage() {
       </div>
 
       <div
+        className="signup-brand-panel"
         style={{
-          flex: "0 0 52%",
           background: "linear-gradient(160deg, #0f1f3d 0%, #1a2e52 60%, #0f1f3d 100%)",
           position: "relative",
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          padding: "80px 64px",
           overflow: "hidden",
-          minHeight: "calc(100vh - 72px)",
         }}
       >
         <div
@@ -287,20 +277,11 @@ export default function RegisterPage() {
           }}
         />
 
-        <div style={{ zIndex: 1, maxWidth: 460 }}>
+        <div style={{ zIndex: 1, maxWidth: 460, width: "100%" }}>
           <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 3, color: "#f97316", textTransform: "uppercase", marginBottom: 18 }}>
             Join thousands learning the Constitution every day.
           </div>
-          <h1
-            style={{
-              fontSize: 42,
-              fontWeight: 800,
-              color: "#f1f5f9",
-              lineHeight: 1.2,
-              marginBottom: 22,
-              fontFamily: "'Metamorphous', serif",
-            }}
-          >
+          <h1 className="type-display" style={{ color: "#f1f5f9", marginBottom: 18 }}>
             Continue your journey through the Constitution.
           </h1>
           <ul style={{ marginTop: 12, color: "#94a3b8", lineHeight: 1.9, fontSize: 15 }}>
@@ -310,7 +291,7 @@ export default function RegisterPage() {
           </ul>
         </div>
 
-        <div style={{ position: "absolute", bottom: 32, left: 64, zIndex: 1 }}>
+        <div className="auth-brand-quote" style={{ zIndex: 1 }}>
           <p style={{ fontSize: 13, color: "#64748b", fontStyle: "italic" }}>
             &quot;We the people of India...&quot; - Preamble of the Constitution
           </p>

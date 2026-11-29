@@ -191,7 +191,7 @@ function ManageView({
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8">
         <div>
           <p className="text-[#f59e0b] text-xs font-bold tracking-widest uppercase mb-2">Content</p>
-          <h2 className="text-4xl font-serif text-gray-900 mb-2 font-bold">Manage Quizzes</h2>
+          <h2 className="type-page-heading text-gray-900 mb-2">Manage Quizzes</h2>
           <p className="text-sm text-gray-500">Create and manage quizzes for different difficulty levels.</p>
         </div>
         <button
@@ -524,7 +524,7 @@ function CreateView({
       {/* Header */}
       <div className="mb-8">
         <p className="text-[#f59e0b] text-xs font-bold tracking-widest uppercase mb-2">Content</p>
-        <h2 className="text-4xl font-serif text-gray-900 mb-2 font-bold">
+        <h2 className="type-page-heading text-gray-900 mb-2">
           {isEdit ? "Edit Quiz" : "Create New Quiz"}
         </h2>
         <p className="text-sm text-gray-500">

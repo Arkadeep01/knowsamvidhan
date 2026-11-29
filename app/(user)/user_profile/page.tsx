@@ -138,8 +138,7 @@ const card = {
   position: "relative" as const,
   overflow: "hidden" as const,
   transition: "all 0.3s ease",
-  fontFamily: "'Plus Jakarta Sans', sans-serif",
-};
+  };
 
 async function fetcher<T>(url: string): Promise<T> {
   const res = await fetch(url, {
@@ -884,12 +883,14 @@ function ProfileCard({
             {/* NAME */}
             <h1
               style={{
-                fontSize: 32,
-                fontWeight: 800,
-                letterSpacing: "-0.04em",
+                fontSize: "clamp(1.75rem, 3vw, 2rem)",
+                fontWeight: 700,
+                letterSpacing: "-0.02em",
                 color: "#1b1b1b",
                 marginBottom: 8,
-                lineHeight: 1,
+                lineHeight: 1.15,
+                overflowWrap: "anywhere",
+                maxWidth: "24ch",
               }}
             >
               {profile.name}
@@ -990,8 +991,7 @@ function ProfileCard({
             alignItems: "center",
             gap: 8,
 
-            fontFamily: "'Plus Jakarta Sans', sans-serif",
-
+            
             backdropFilter: "blur(12px)",
 
             transition: "all 0.28s ease",
@@ -2693,8 +2693,7 @@ function ProgressGraph({data, profile,}: {data: ProgressGraphData; profile: Prof
                             flexDirection: "column",
                             alignItems: "center",
                             justifyContent: "center",
-                            fontFamily: "'Plus Jakarta Sans', sans-serif",
-                            position: "relative",
+                                                        position: "relative",
                             overflow: "hidden",
                           }}
                         >
@@ -3218,8 +3217,7 @@ export default function SamvidhanDashboard({view = "user",}: {view?: ProfileView
           alignItems: "center",
           justifyContent: "center",
           background: "linear-gradient(135deg,#f8f4ee 0%,#f4ede4 45%,#efe7dc 100%)",
-          fontFamily: "'Plus Jakarta Sans', sans-serif",
-        }}
+                  }}
       >
         <div
           style={{
@@ -3253,8 +3251,7 @@ export default function SamvidhanDashboard({view = "user",}: {view?: ProfileView
           alignItems: "center",
           justifyContent: "center",
           background: "linear-gradient(135deg,#f8f4ee 0%,#f4ede4 45%,#efe7dc 100%)",
-          fontFamily: "'Plus Jakarta Sans', sans-serif",
-        }}
+                  }}
       >
         <div
           style={{
@@ -3292,8 +3289,7 @@ export default function SamvidhanDashboard({view = "user",}: {view?: ProfileView
           radial-gradient(circle at bottom right, rgba(251,146,60,0.10), transparent 30%),
           linear-gradient(135deg,#f8f4ee 0%,#f4ede4 45%,#efe7dc 100%)
         `,
-        fontFamily: "'Plus Jakarta Sans', sans-serif",
-      }}
+              }}
     >
       <div
         style={{

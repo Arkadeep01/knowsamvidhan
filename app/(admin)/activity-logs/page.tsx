@@ -144,7 +144,7 @@ export default function ActivityLogsPage() {
           {/* Header Section */}
           <div className="mb-8">
             <p className="text-indigo-600 text-[11px] font-bold tracking-widest uppercase mb-2">Audit Trail</p>
-            <h2 className="text-4xl font-serif text-gray-900 mb-2 font-bold">Activity Logs</h2>
+            <h2 className="type-page-heading text-gray-900 mb-2">Activity Logs</h2>
             <p className="text-sm text-gray-500">Full record of platform actions — searchable, exportable, retained for 90 days.</p>
           </div>
 

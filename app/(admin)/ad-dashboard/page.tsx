@@ -46,7 +46,7 @@ export default function AdminDashboardPage() {
               Overview
             </p>
 
-            <h2 className="text-3xl font-serif text-gray-900 mb-1">
+            <h2 className="type-page-heading text-gray-900 mb-1">
               Admin Dashboard
             </h2>
 

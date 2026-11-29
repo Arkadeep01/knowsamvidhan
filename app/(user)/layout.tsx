@@ -12,7 +12,7 @@ export default function UserLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <Navbar />
-      {children}
+      <div className={isChatPage ? undefined : "user-content-offset"}>{children}</div>
 
       {!isChatPage && <AIVideo />}
     </>

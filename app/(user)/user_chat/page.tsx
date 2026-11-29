@@ -1624,7 +1624,7 @@ setMessages([
   };
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#f7f5f2] font-[system-ui]">
+    <div className="flex h-screen w-full overflow-hidden bg-[#f7f5f2] font-sans">
       {/* Sidebar */}
       {sidebarOpen && (
         <div
@@ -1664,7 +1664,7 @@ setMessages([
               />
             </div>
             <div>
-              <div className="text-[14px] font-black text-slate-900 tracking-tight">
+              <div className="text-[13px] font-bold text-slate-900 tracking-tight">
                 Know<span className="text-amber-800">Samvidhan</span>
               </div>
               <div className="text-[8.5px] tracking-[0.22em] text-slate-400 uppercase font-medium">
@@ -1880,7 +1880,7 @@ setMessages([
                 </span>
               </div>
               <div>
-                <p className="text-[14px] font-black text-slate-900 tracking-tight leading-none">
+                <p className="text-[13px] font-bold text-slate-900 tracking-tight leading-none">
                   Samvi <span className="text-amber-800">AI</span>
                 </p>
                 <p className="text-[10px] text-emerald-700 font-medium mt-0.5 flex items-center gap-1">
@@ -1919,7 +1919,7 @@ setMessages([
           {/* Empty state suggestions */}
           {messages.length === 1 && (
             <div className="mb-8">
-              <div className="mb-7 text-center">
+              <div className="mx-auto mb-7 max-w-xl text-center">
                 <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border-[1.5px] border-amber-800/35 bg-white shadow-sm">
                   <BookOpen
                     size={22}
@@ -1927,7 +1927,7 @@ setMessages([
                     className="text-amber-800"
                   />
                 </div>
-                <h2 className="text-[20px] sm:text-[23px] font-black text-slate-900 tracking-tight leading-tight">
+                <h2 className="text-[19px] font-bold text-slate-900 tracking-tight leading-tight sm:text-[22px]">
                   What shall we explore{" "}
                   <span className="text-amber-800">today?</span>
                 </h2>

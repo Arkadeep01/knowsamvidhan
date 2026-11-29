@@ -95,7 +95,7 @@ export default function RateLimitingPage() {
                 <Zap size={22} />
               </span>
               <div>
-                <h1 className="text-3xl font-black text-amber-400">Rate Limiting</h1>
+                <h1 className="type-page-heading text-amber-400">Rate Limiting</h1>
                 <p className="mt-1 text-sm text-zinc-300">Rate limit enforcement, blocked IPs and abuse prevention.</p>
               </div>
             </div>

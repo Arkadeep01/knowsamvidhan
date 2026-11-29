@@ -48,22 +48,21 @@ export default function LoginPage() {
 
   return (
     <div
+      className="login-layout"
       style={{
         display: "flex",
         minHeight: "100vh",
-        fontFamily: "system-ui, sans-serif",
       }}
     >
       {/* ── LEFT PANEL ── */}
       <div
+        className="login-brand-panel"
         style={{
-          flex: "0 0 52%",
           background: "linear-gradient(160deg, #0f1f3d 0%, #1a2e52 60%, #0f1f3d 100%)",
           position: "relative" as const,
           display: "flex",
           flexDirection: "column" as const,
           justifyContent: "space-between",
-          padding: "36px 52px 36px",
           overflow: "hidden",
         }}
       >
@@ -134,7 +133,7 @@ export default function LoginPage() {
         </div>
 
         {/* Hero text */}
-        <div style={{ zIndex: 1, maxWidth: 420 }}>
+        <div style={{ zIndex: 1, maxWidth: 420, width: "100%" }}>
           <div
             style={{
               fontSize: 11,
@@ -147,16 +146,7 @@ export default function LoginPage() {
           >
             Welcome Back
           </div>
-          <h1
-            style={{
-              fontSize: 40,
-              fontWeight: 800,
-              color: "#f1f5f9",
-              lineHeight: 1.15,
-              margin: "0 0 20px",
-              fontFamily: "'Georgia', serif",
-            }}
-          >
+          <h1 className="type-display" style={{ color: "#f1f5f9", margin: "0 0 16px" }}>
             Continue your journey through the Constitution.
           </h1>
           <p style={{ fontSize: 16, color: "#94a3b8", lineHeight: 1.65, margin: 0 }}>
@@ -174,26 +164,18 @@ export default function LoginPage() {
 
       {/* ── RIGHT PANEL ── */}
       <div
+        className="auth-form-panel"
         style={{
           flex: 1,
           background: "#ffffff",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          padding: "48px 40px",
         }}
       >
         <div style={{ width: "100%", maxWidth: 420 }}>
           {/* Heading */}
-          <h2
-            style={{
-              fontSize: 34,
-              fontWeight: 800,
-              color: "#0f172a",
-              margin: "0 0 8px",
-              fontFamily: "'Georgia', serif",
-            }}
-          >
+          <h2 className="type-page-heading" style={{ color: "#0f172a", margin: "0 0 8px" }}>
             Log in
           </h2>
           <p style={{ fontSize: 14, color: "#64748b", margin: "0 0 32px" }}>
@@ -236,7 +218,6 @@ export default function LoginPage() {
                     fontSize: 14,
                     color: "#0f172a",
                     background: "transparent",
-                    fontFamily: "system-ui, sans-serif",
                   }}
                 />
               </div>
@@ -249,7 +230,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
-                  style={{ background: "none", border: "none", fontSize: 13, color: "#64748b", cursor: "pointer", fontFamily: "system-ui, sans-serif" }}
+                  style={{ background: "none", border: "none", fontSize: 13, color: "#64748b", cursor: "pointer" }}
                 >
                   {showPassword ? "Hide" : "Show"}
                 </button>
@@ -279,7 +260,6 @@ export default function LoginPage() {
                     fontSize: 14,
                     color: "#0f172a",
                     background: "transparent",
-                    fontFamily: "system-ui, sans-serif",
                     letterSpacing: showPassword ? "normal" : "0.15em",
                   }}
                 />
@@ -331,7 +311,6 @@ export default function LoginPage() {
                 fontSize: 16,
                 fontWeight: 800,
                 cursor: "pointer",
-                fontFamily: "'Georgia', serif",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -367,7 +346,7 @@ export default function LoginPage() {
                 fontWeight: 600,
                 color: "#0f172a",
                 cursor: "pointer",
-                fontFamily: "system-ui, sans-serif",
+
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",

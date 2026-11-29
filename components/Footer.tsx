@@ -251,7 +251,7 @@ export default function FooterSection() {
                 i < stats.length - 1 ? "border-r border-orange-500/10" : ""
               }`}
             >
-              <div className="bg-linear-to-br from-orange-500 to-amber-400 bg-clip-text text-[18px] xs:text-[20px] sm:text-[22px] font-black leading-none text-transparent font-['Playfair_Display',serif]">
+              <div className="bg-linear-to-br from-orange-500 to-amber-400 bg-clip-text text-[18px] xs:text-[20px] sm:text-[22px] font-bold leading-none text-transparent font-display">
                 {s.label === "Amendments" && amendmentCount !== null
                   ? `${amendmentCount}+`
                   : s.value}
@@ -372,7 +372,7 @@ export default function FooterSection() {
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
                   </div>
-                  <div className="text-base sm:text-lg font-bold text-slate-100 font-['Playfair_Display',serif]">
+                  <div className="text-base sm:text-lg font-bold text-slate-100 font-display">
                     Thank you!
                   </div>
                   <p className="max-w-55 text-[13px] leading-relaxed text-gray-500">
@@ -389,7 +389,7 @@ export default function FooterSection() {
                 /* ── Form ── */
                 <div className="flex flex-col gap-3 sm:gap-4">
                   <div>
-                    <div className="mb-1 text-[15px] sm:text-[17px] font-bold text-slate-100 font-['Playfair_Display',serif]">
+                    <div className="mb-1 text-[15px] sm:text-[17px] font-bold text-slate-100 font-display">
                       How&apos;s your experience?
                     </div>
                     <p className="text-[12px] leading-[1.55] text-gray-500">

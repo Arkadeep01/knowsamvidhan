@@ -180,7 +180,7 @@ export default function AdminFeedbackPage() {
     <div className="min-h-screen font-sans relative" style={{ background: "linear-gradient(135deg, #faf7f2 0%, #f5efe6 50%, #faf7f2 100%)" }}>
       <AdminSidebar />
 
-      <main className="ml-80 min-h-screen">
+      <main className="ml-72 min-h-screen">
         {/* Sticky Header */}
         <header
           className="sticky top-0 z-30 border-b"
@@ -191,7 +191,7 @@ export default function AdminFeedbackPage() {
             boxShadow: "0 1px 0 rgba(245,215,175,0.3), 0 4px 24px rgba(0,0,0,0.04)",
           }}
         >
-          <div className="px-10 h-16 flex items-center justify-between gap-4">
+          <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
             <div className="flex items-center gap-3">
               <div
                 className="w-8 h-8 rounded-xl flex items-center justify-center shadow-sm"
@@ -200,7 +200,7 @@ export default function AdminFeedbackPage() {
                 <MessageSquare size={14} stroke="white" strokeWidth={2} />
               </div>
               <div>
-                <p className="text-sm font-bold text-stone-900 tracking-tight leading-none" style={{ fontFamily: "'Georgia', serif" }}>
+                <p className="font-display text-sm font-bold text-stone-900 tracking-tight leading-none">
                   Feedback Manager
                 </p>
                 <p className="text-[10px] text-stone-400 font-medium mt-0.5">KnowSamvidhan · Admin</p>
@@ -221,9 +221,9 @@ export default function AdminFeedbackPage() {
           </div>
         </header>
 
-        <div className="px-10 py-8">
+        <div className="px-4 py-8 sm:px-6 lg:px-10">
           {/* Stats */}
-          <div className="grid grid-cols-4 gap-4 mb-8">
+          <div className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {stats.map((s) => (
               <div
                 key={s.label}
@@ -242,9 +242,7 @@ export default function AdminFeedbackPage() {
                   {s.icon}
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-stone-900 leading-none" style={{ fontFamily: "'Georgia', serif" }}>
-                    {s.value}
-                  </div>
+                  <div className="text-2xl font-bold text-stone-900 leading-none">{s.value}</div>
                   <div className="text-[11px] text-stone-400 font-medium mt-1">{s.label}</div>
                 </div>
               </div>
@@ -343,7 +341,7 @@ export default function AdminFeedbackPage() {
 
           {/* Content */}
           {loading ? (
-            <div className="grid grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <div
                   key={i}
@@ -381,7 +379,7 @@ export default function AdminFeedbackPage() {
               <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5" style={{ background: "rgba(248,244,238,0.8)", border: "1px solid rgba(235,220,195,0.5)" }}>
                 <Inbox size={22} stroke="#9ca3af" strokeWidth={1.5} />
               </div>
-              <div className="text-base font-bold text-stone-700 mb-1" style={{ fontFamily: "'Georgia', serif" }}>No feedback found</div>
+              <div className="text-base font-bold text-stone-700 mb-1">No feedback found</div>
               <div className="text-sm text-stone-400">
                 {search ? "Try a different search term." : "No entries match this filter."}
               </div>

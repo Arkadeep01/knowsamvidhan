@@ -86,16 +86,13 @@ export default function TestimonialsSection() {
       {/* Header */}
       <div className="flex items-end justify-between mb-8 gap-4 flex-wrap">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-orange-500 mb-2 font-['DM_Sans']">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-orange-500 mb-2 font-sans">
             Community
           </p>
-          <h2
-            className="text-2xl sm:text-3xl font-bold text-stone-900 leading-tight"
-            style={{ fontFamily: "'Georgia', serif" }}
-          >
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
             What Learners Say
           </h2>
-          <p className="text-sm text-stone-400 mt-1.5 font-['DM_Sans']">
+          <p className="text-sm text-stone-400 mt-1.5 font-sans">
             Real voices from citizens learning their Constitution.
           </p>
         </div>
@@ -103,16 +100,13 @@ export default function TestimonialsSection() {
         {/* Average rating badge */}
         <div className="flex items-center gap-3 bg-white rounded-2xl border border-[#f1cf9e] px-5 py-3 shadow-sm">
           <div>
-            <div
-              className="text-3xl font-black text-stone-900 leading-none"
-              style={{ fontFamily: "'Georgia', serif" }}
-            >
+            <div className="font-serif text-3xl font-bold text-stone-900 leading-none">
               {(
                 testimonials.reduce((acc, t) => acc + t.rating, 0) /
                 testimonials.length
               ).toFixed(1)}
             </div>
-            <div className="text-[10px] text-stone-400 font-['DM_Sans'] mt-0.5">
+            <div className="text-[10px] text-stone-400 font-sans mt-0.5">
               out of 5
             </div>
           </div>
@@ -124,7 +118,7 @@ export default function TestimonialsSection() {
               )}
               size={16}
             />
-            <div className="text-[10px] text-stone-400 font-['DM_Sans'] mt-1">
+            <div className="text-[10px] text-stone-400 font-sans mt-1">
               {testimonials.length} review{testimonials.length !== 1 ? "s" : ""}
             </div>
           </div>
@@ -142,7 +136,7 @@ export default function TestimonialsSection() {
             <div className="flex items-center justify-between">
               <StarDisplay rating={t.rating} />
               <span
-                className="text-[10px] font-bold tracking-widest px-2.5 py-1 rounded-full font-['DM_Sans']"
+                className="text-[10px] font-bold tracking-widest px-2.5 py-1 rounded-full font-sans"
                 style={{
                   background: "#fff7ed",
                   color: "#f97316",
@@ -162,7 +156,7 @@ export default function TestimonialsSection() {
             </div>
 
             {/* Comment */}
-            <p className="text-sm text-stone-600 leading-relaxed font-['DM_Sans'] flex-1 line-clamp-4">
+            <p className="text-sm text-stone-600 leading-relaxed font-sans flex-1 line-clamp-4">
               {t.comment || "No comment provided."}
             </p>
 
@@ -180,10 +174,10 @@ export default function TestimonialsSection() {
                 {(t.name || "A").charAt(0).toUpperCase()}
               </div>
               <div>
-                <div className="text-sm font-semibold text-stone-800 font-['DM_Sans']">
+                <div className="text-sm font-semibold text-stone-800 font-sans">
                   {t.name || "Anonymous"}
                 </div>
-                <div className="text-[11px] text-stone-400 font-['DM_Sans']">
+                <div className="text-[11px] text-stone-400 font-sans">
                   {new Date(t.createdAt).toLocaleDateString("en-IN", {
                     month: "short",
                     year: "numeric",

@@ -328,7 +328,7 @@ export default function PartsPage() {
 
             <div>
 
-              <h2 className="text-5xl font-serif text-gray-900 mb-3 font-bold">
+              <h2 className="type-page-heading text-gray-900 mb-2">
                 Parts
               </h2>
 

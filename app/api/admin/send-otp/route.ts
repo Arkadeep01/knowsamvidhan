@@ -32,7 +32,7 @@ export async function POST(req: Request) {
       to: user.email,
       subject: "Your KnowSamvidhan OTP",
       html: `
-        <div style="text-align:center;font-family:sans-serif">
+        <div style="text-align:center;font-family:'DM Sans',Arial,sans-serif;line-height:1.6">
           <h2>Password Reset OTP</h2>
           <p>Your OTP is:</p>
           <h1 style="letter-spacing:4px;">${otp}</h1>

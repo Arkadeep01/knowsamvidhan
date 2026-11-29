@@ -236,7 +236,7 @@ export default function AmendmentsPage() {
             <p className="text-[10px] font-extrabold tracking-[0.18em] uppercase text-[#c48232] mb-3">
               Constitutional Timeline
             </p>
-            <h1 className="text-[clamp(32px,5vw,52px)] font-black text-[#1a1208] leading-[1.08] tracking-tight mb-4 font-serif">
+            <h1 className="type-page-heading text-[#1a1208] mb-4">
               How the Constitution has
               <br />
               <span className="text-orange-900">evolved?</span>

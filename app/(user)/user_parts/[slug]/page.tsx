@@ -123,7 +123,7 @@ export default function PartDetailPage() {
       <div className="font-sans bg-[#faf7f2] min-h-screen text-[#1a1208] pt-16">
 
         {/* Hero */}
-        <section className="`bg-gradient-to-br from-[#fdf6ec] via-[#f5ede0] to-[#ede8df] border-b border-[#d6c7a8] px-4 sm:px-8 md:px-12 lg:px-16 py-10 sm:py-14 md:py-16">
+        <section className="bg-gradient-to-br from-[#fdf6ec] via-[#f5ede0] to-[#ede8df] border-b border-[#d6c7a8] px-4 sm:px-8 md:px-12 lg:px-16 py-10 sm:py-14 md:py-16">
           <div className="max-w-5xl mx-auto">
             <button
               onClick={() => router.push("/user_parts")}

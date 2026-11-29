@@ -28,9 +28,9 @@ function ResetPasswordContent() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="p-8 bg-white shadow rounded w-87.5">
-        <h1 className="text-xl font-semibold mb-4">Reset Password</h1>
+    <div className="min-h-screen flex items-center justify-center px-4 py-10">
+      <div className="w-full max-w-sm p-6 sm:p-8 bg-white shadow rounded">
+        <h1 className="type-page-heading text-xl mb-4">Reset Password</h1>
 
         <input
           type="password"

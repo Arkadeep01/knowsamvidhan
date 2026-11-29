@@ -196,7 +196,7 @@ export default function SchedulesPage() {
         <div className="flex-1 overflow-y-auto p-8 lg:p-10">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8">
             <div>
-              <h2 className="text-4xl font-serif text-gray-900 mb-2 font-bold">Schedules</h2>
+              <h2 className="type-page-heading text-gray-900 mb-2">Schedules</h2>
               <p className="text-sm text-gray-500">Twelve Schedules of the Constitution — lists, forms and tables.</p>
             </div>
             <button onClick={openCreateModal}

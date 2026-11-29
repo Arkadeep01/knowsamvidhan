@@ -22,7 +22,6 @@ export default function LogoutPage() {
         minHeight: "60vh",
         display: "grid",
         placeItems: "center",
-        fontFamily: "system-ui, sans-serif",
         color: "#475569",
       }}
     >

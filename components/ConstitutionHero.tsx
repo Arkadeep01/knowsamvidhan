@@ -31,7 +31,6 @@ function DetailModal({ data, onClose }: { data: ModalData; onClose: () => void }
           background: "#fff", borderRadius: 20, padding: "36px 32px 32px",
           maxWidth: 560, width: "100%", maxHeight: "88vh", overflowY: "auto",
           boxShadow: "0 32px 100px rgba(20,12,4,0.30)", position: "relative",
-          fontFamily: "'DM Sans', system-ui, sans-serif",
         }}
       >
         <button
@@ -63,7 +62,7 @@ function DetailModal({ data, onClose }: { data: ModalData; onClose: () => void }
 
         <div style={{
           fontWeight: 800, fontSize: 22, color: "#1c0f00",
-          fontFamily: "'Georgia', serif", lineHeight: 1.2, marginBottom: 16, paddingRight: 28,
+          fontFamily: "var(--font-serif)", lineHeight: 1.2, marginBottom: 16, paddingRight: 28,
         }}>
           {data.title}
         </div>
@@ -368,7 +367,6 @@ export default function Hero() {
     <>
       {/* ── GLOBAL STYLES ── */}
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
         @keyframes chakraCW  { from{transform:rotate(0deg)}  to{transform:rotate(360deg)}  }
         @keyframes chakraCCW { from{transform:rotate(0deg)}  to{transform:rotate(-360deg)} }
         @keyframes livePulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
@@ -400,6 +398,7 @@ export default function Hero() {
 
         /* Section label */
         .section-label { letter-spacing: 0.14em; text-transform: uppercase; font-size: 11px; font-weight: 700; }
+        .hero-watermark { font-size: 3rem; }
 
         /* Preamble banner */
         .preamble-banner { transition: all 0.25s ease; cursor:pointer; }
@@ -417,6 +416,7 @@ export default function Hero() {
         /* ── LAYOUT ── */
         .hero-grid { display:flex; flex-direction:row; align-items:center; gap:64px; }
         .hero-book { width:440px; }
+        .hero-container { padding:80px 40px; }
         .hero-h1   { font-size:72px; }
         .parts-grid        { display:grid; grid-template-columns:repeat(3,1fr); }
         .articles-grid     { display:grid; grid-template-columns:repeat(3,1fr); }
@@ -446,10 +446,17 @@ export default function Hero() {
         }
         @media (max-width:768px) {
           .hero-h1 { font-size:40px !important; }
+          .hero-container { padding:64px 24px !important; }
+          .hero-watermark { font-size:2rem; }
+          .preamble-inner { padding:24px !important; }
           .section-wrap { padding-left:16px !important; padding-right:16px !important; }
         }
         @media (max-width:640px) {
           .hero-h1 { font-size:34px !important; }
+          .hero-container { padding:56px 16px !important; }
+          .hidden-mobile { display:none !important; }
+          .hero-watermark { font-size:1.5rem; }
+          .preamble-inner { padding:20px 16px !important; }
           .parts-grid { grid-template-columns:1fr !important; }
           .articles-grid { grid-template-columns:1fr !important; }
           .amendments-grid { grid-template-columns:1fr !important; }
@@ -487,15 +494,15 @@ export default function Hero() {
         <div style={{ position: "absolute", inset: 0, zIndex: 0, display: "flex", flexDirection: "column", justifyContent: "center", gap: 40, pointerEvents: "none", overflow: "hidden", userSelect: "none" }}>
           {["सत्यमेव जयते · राष्ट्र · संविधान · न्याय · स्वतंत्रता · समानता · भारत · गणतंत्र",
             "कानूनी · पंथ · राजनीति · मूल अधिकार · नागरिक · धर्मनिरपेक्ष · संसद · लोकतंत्र"].map((line, i) => (
-            <span key={i} style={{ fontSize: "3rem", fontWeight: 900, whiteSpace: "nowrap", letterSpacing: "0.1em", lineHeight: 1, color: "rgba(90,58,8,0.04)" }}>{line}</span>
+            <span key={i} className="hero-watermark" style={{ fontWeight: 700, whiteSpace: "nowrap", letterSpacing: "0.1em", lineHeight: 1, color: "rgba(90,58,8,0.04)" }}>{line}</span>
           ))}
         </div>
 
-        <div style={{ position: "relative", zIndex: 10, width: "100%", maxWidth: 1280, margin: "0 auto", padding: "80px 40px" }}>
+        <div className="hero-container" style={{ position: "relative", zIndex: 10, width: "100%", maxWidth: 1280, margin: "0 auto", padding: "80px 40px" }}>
           <div className="hero-grid">
             {/* Left: text content */}
             <div style={{ flex: 1, width: "100%" }}>
-              <h1 className="hero-h1" style={{ fontFamily: "'Georgia', serif", fontWeight: 700, lineHeight: 1.1, color: "#111827", letterSpacing: "-0.02em", marginBottom: 0 }}>
+              <h1 className="hero-h1" style={{ fontFamily: "var(--font-display)", fontWeight: 700, lineHeight: 1.1, color: "#111827", letterSpacing: "-0.02em", marginBottom: 0 }}>
                 Learn the <br />Constitution of India,
                 <br />
                 <span style={{ display: "inline-block", marginTop: 8 }}>
@@ -506,7 +513,7 @@ export default function Hero() {
                       opacity: animating ? 0 : 1, transform: animating ? "translateY(10px)" : "translateY(0)",
                       transition: "opacity 0.25s, transform 0.25s",
                       border: "none", background: "transparent", cursor: "pointer",
-                      fontFamily: "'Georgia', serif", fontSize: "inherit", fontWeight: "inherit",
+                      fontFamily: "var(--font-display)", fontSize: "inherit", fontWeight: "inherit",
                     }}
                   >
                     {rotatingWords[wordIndex]}
@@ -514,7 +521,7 @@ export default function Hero() {
                 </span>
               </h1>
 
-              <p style={{ fontSize: "1rem", color: "#737373", lineHeight: 1.78, marginBottom: 32, maxWidth: 560, fontFamily: "'DM Sans', sans-serif", marginTop: 16 }}>
+              <p style={{ fontSize: "1rem", color: "#737373", lineHeight: 1.78, marginBottom: 32, maxWidth: 560, marginTop: 16 }}>
                 Search articles, ask AI doubts, practice quizzes, and master amendments with{" "}
                 <button
                   onClick={() => openModal({ title: "About KnowSamvidhan", badge: "Platform", content: "KnowSamvidhan is built for students, citizens, and aspirants who want to learn the Constitution of India in a structured, modern, and AI-assisted way." })}
@@ -533,7 +540,7 @@ export default function Hero() {
                 <input
                   type="text"
                   placeholder="Search any Article, Amendment, or ask AI..."
-                  style={{ flex: 1, background: "transparent", outline: "none", border: "none", fontSize: "0.94rem", color: "#404040", fontFamily: "'DM Sans', sans-serif", minWidth: 0 }}
+                  style={{ flex: 1, background: "transparent", outline: "none", border: "none", fontSize: "0.94rem", color: "#404040", minWidth: 0 }}
                 />
                 <kbd style={{ display: "inline-block", fontSize: "0.67rem", color: "#a3a3a3", background: "#ede5d0", border: "1px solid #ddd0b0", borderRadius: 8, padding: "4px 10px", fontFamily: "monospace", letterSpacing: "0.05em" }}>
                   ⌘ K
@@ -542,12 +549,12 @@ export default function Hero() {
 
               {/* Quick access tags */}
               <div className="quick-tags" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginBottom: 36 }}>
-                <span style={{ fontSize: "0.67rem", fontWeight: 700, color: "#a3a3a3", letterSpacing: "0.14em", textTransform: "uppercase", fontFamily: "'DM Sans', sans-serif" }}>Quick Access:</span>
+                <span style={{ fontSize: "0.67rem", fontWeight: 700, color: "#a3a3a3", letterSpacing: "0.14em", textTransform: "uppercase" }}>Quick Access:</span>
                 {["Preamble", "Fundamental Rights", "Directive Principles", "Recent Amendments", "Schedules"].map((tag) => (
                   <button
                     key={tag}
                     className="tag-btn"
-                    style={{ background: "rgba(255,255,255,0.75)", border: "1px solid #ddd0b0", borderRadius: 999, padding: "6px 14px", fontSize: "0.8rem", color: "#525252", fontFamily: "'DM Sans', sans-serif", cursor: "pointer", transition: "all 0.2s" }}
+                    style={{ background: "rgba(255,255,255,0.75)", border: "1px solid #ddd0b0", borderRadius: 999, padding: "6px 14px", fontSize: "0.8rem", color: "#525252", cursor: "pointer", transition: "all 0.2s" }}
                     onClick={() => openModal({ title: tag, badge: "Quick Reference", content: quickAccessData[tag] || "" })}
                   >
                     {tag}
@@ -565,7 +572,7 @@ export default function Hero() {
                   <button
                     key={s.bold}
                     onClick={() => openModal({ title: s.bold + " " + s.text, badge: "Platform Stats", content: s.detail })}
-                    style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.82rem", color: "#737373", fontFamily: "'DM Sans', sans-serif", background: "none", border: "none", cursor: "pointer", padding: 0, transition: "color 0.2s" }}
+                    style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.82rem", color: "#737373", background: "none", border: "none", cursor: "pointer", padding: 0, transition: "color 0.2s" }}
                   >
                     <span style={{ color: "#d97706" }}>{s.icon}</span>
                     <strong style={{ color: "#111827", fontWeight: 600 }}>{s.bold}</strong>
@@ -590,7 +597,7 @@ export default function Hero() {
                   style={{ position: "relative", zIndex: 10, objectFit: "contain", filter: "drop-shadow(0 32px 48px rgba(0,0,0,0.28))", borderRadius: 20 }}
                 />
                 <div style={{ position: "absolute", bottom: -20, left: "50%", transform: "translateX(-50%)", whiteSpace: "nowrap" }}>
-                  <span style={{ fontSize: "0.75rem", fontFamily: "'DM Sans', sans-serif", color: "#a3a3a3", letterSpacing: "0.18em", textTransform: "uppercase" }}>सत्यमेव जयते</span>
+                  <span style={{ fontSize: "0.75rem", color: "#a3a3a3", letterSpacing: "0.18em", textTransform: "uppercase" }}>सत्यमेव जयते</span>
                 </div>
               </div>
             </div>
@@ -626,24 +633,24 @@ export default function Hero() {
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
                 <div className="live-dot" style={{ width: 6, height: 6, borderRadius: "50%", background: "#f97316" }} />
-                <span className="section-label" style={{ color: "#f97316", fontFamily: "'DM Sans', sans-serif" }}>Foundational Document</span>
+                <span className="section-label" style={{ color: "#f97316" }}>Foundational Document</span>
               </div>
-              <h2 style={{ fontSize: "clamp(22px,3vw,36px)", fontWeight: 700, color: "#fff", marginBottom: 12, lineHeight: 1.2, fontFamily: "'Georgia', serif" }}>
+              <h2 style={{ fontSize: "clamp(22px,3vw,36px)", fontWeight: 700, color: "#fff", marginBottom: 12, lineHeight: 1.2, fontFamily: "var(--font-serif)" }}>
                 Begin with the Preamble
               </h2>
-              <p style={{ fontSize: "0.95rem", color: "#a8a29e", lineHeight: 1.7, marginBottom: 20, maxWidth: 520, fontFamily: "'DM Sans', sans-serif" }}>
+              <p style={{ fontSize: "0.95rem", color: "#a8a29e", lineHeight: 1.7, marginBottom: 20, maxWidth: 520 }}>
                 {loadingPreamble
                   ? "Loading Preamble..."
                   : (preambleData?.simpleExplanation || "A single sentence that defines who we are as a nation. Justice, Liberty, Equality, Fraternity — the four pillars every citizen must know.")}
               </p>
-              <blockquote className="preamble-quote" style={{ fontSize: "0.83rem", color: "#78716c", fontFamily: "'DM Sans', sans-serif", fontStyle: "italic", lineHeight: 1.7, marginBottom: 24, paddingLeft: 16, borderLeft: "2px solid rgba(249,115,22,0.4)" }}>
+              <blockquote className="preamble-quote" style={{ fontSize: "0.83rem", color: "#78716c", fontStyle: "italic", lineHeight: 1.7, marginBottom: 24, paddingLeft: 16, borderLeft: "2px solid rgba(249,115,22,0.4)" }}>
                 {loadingPreamble
                   ? "Loading..."
                   : (preambleData?.officialText || `"WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC…"`)}
               </blockquote>
               <div
                 className="preamble-cta"
-                style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "12px 24px", borderRadius: 12, fontSize: "0.875rem", fontWeight: 600, fontFamily: "'DM Sans', sans-serif", background: "#f97316", color: "#fff" }}
+                style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "12px 24px", borderRadius: 12, fontSize: "0.875rem", fontWeight: 600, background: "#f97316", color: "#fff" }}
               >
                 Read the Preamble
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -661,18 +668,18 @@ export default function Hero() {
       <section className="section-wrap" style={{ maxWidth: "100%", padding: "64px 32px 16px" }}>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 32, gap: 16, flexWrap: "wrap" }}>
           <div>
-            <p className="section-label" style={{ color: "#f97316", marginBottom: 8, fontFamily: "'DM Sans', sans-serif" }}>Chapters</p>
-            <h2 style={{ fontSize: "clamp(22px,3vw,30px)", fontWeight: 700, color: "#1c1917", lineHeight: 1.2, fontFamily: "'Georgia', serif", margin: 0 }}>
+            <p className="section-label" style={{ color: "#f97316", marginBottom: 8 }}>Chapters</p>
+            <h2 style={{ fontSize: "clamp(22px,3vw,30px)", fontWeight: 700, color: "#1c1917", lineHeight: 1.2, fontFamily: "var(--font-serif)", margin: 0 }}>
               Browse by Parts
             </h2>
-            <p style={{ fontSize: "0.875rem", color: "#a8a29e", marginTop: 6, fontFamily: "'DM Sans', sans-serif" }}>
+            <p style={{ fontSize: "0.875rem", color: "#a8a29e", marginTop: 6 }}>
               The Constitution is organised into 22 Parts. Pick a chapter.
             </p>
           </div>
           <button
             onClick={() => router.push("/user_parts")}
             className="see-all"
-            style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.875rem", fontWeight: 600, color: "#78716c", fontFamily: "'DM Sans', sans-serif", whiteSpace: "nowrap", background: "none", border: "none", cursor: "pointer", transition: "color 0.18s" }}
+            style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.875rem", fontWeight: 600, color: "#78716c", whiteSpace: "nowrap", background: "none", border: "none", cursor: "pointer", transition: "color 0.18s" }}
           >
             View all Parts
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -697,17 +704,17 @@ export default function Hero() {
                       <div style={{ width: 40, height: 40, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", background: style.bg, border: `1px solid ${style.border}` }}>
                         <PartIcon icon={style.icon} color={style.color} />
                       </div>
-                      <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", fontFamily: "'DM Sans', sans-serif", padding: "4px 10px", borderRadius: 999, color: style.color, background: style.bg, border: `1px solid ${style.border}` }}>
+                      <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", padding: "4px 10px", borderRadius: 999, color: style.color, background: style.bg, border: `1px solid ${style.border}` }}>
                         {p.partNumber}
                       </span>
                     </div>
-                    <h3 style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#1c1917", marginBottom: 4, lineHeight: 1.35, fontFamily: "'DM Sans', sans-serif" }}>{p.title}</h3>
-                    <p style={{ fontSize: "0.75rem", color: "#a8a29e", marginBottom: 12, fontFamily: "'DM Sans', sans-serif" }}>{p.range}</p>
+                    <h3 style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#1c1917", marginBottom: 4, lineHeight: 1.35 }}>{p.title}</h3>
+                    <p style={{ fontSize: "0.75rem", color: "#a8a29e", marginBottom: 12 }}>{p.range}</p>
                     <div style={{ height: 1, background: "#f5f5f4", marginBottom: 12 }} />
-                    <p style={{ fontSize: "0.75rem", color: "#78716c", lineHeight: 1.6, marginBottom: 16, fontFamily: "'DM Sans', sans-serif", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                    <p style={{ fontSize: "0.75rem", color: "#78716c", lineHeight: 1.6, marginBottom: 16, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
                       {p.description}
                     </p>
-                    <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: "0.75rem", fontWeight: 600, color: style.color, fontFamily: "'DM Sans', sans-serif" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: "0.75rem", fontWeight: 600, color: style.color }}>
                       Explore
                       <svg className="part-arrow" width="13" height="13" viewBox="0 0 14 14" fill="none">
                         <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -725,16 +732,16 @@ export default function Hero() {
       <section className="section-wrap" style={{ maxWidth: "100%", padding: "64px 32px 16px" }}>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 32, gap: 16, flexWrap: "wrap" }}>
           <div>
-            <p className="section-label" style={{ color: "#f97316", marginBottom: 8, fontFamily: "'DM Sans', sans-serif" }}>Featured</p>
-            <h2 style={{ fontSize: "clamp(22px,3vw,30px)", fontWeight: 700, color: "#1c1917", lineHeight: 1.2, fontFamily: "'Georgia', serif", margin: 0 }}>
+            <p className="section-label" style={{ color: "#f97316", marginBottom: 8 }}>Featured</p>
+            <h2 style={{ fontSize: "clamp(22px,3vw,30px)", fontWeight: 700, color: "#1c1917", lineHeight: 1.2, fontFamily: "var(--font-serif)", margin: 0 }}>
               Articles to start with
             </h2>
-            <p style={{ fontSize: "0.875rem", color: "#a8a29e", marginTop: 6, fontFamily: "'DM Sans', sans-serif" }}>Landmark articles every citizen should know.</p>
+            <p style={{ fontSize: "0.875rem", color: "#a8a29e", marginTop: 6 }}>Landmark articles every citizen should know.</p>
           </div>
           <button
             onClick={() => router.push("/user_articles")}
             className="see-all"
-            style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.875rem", fontWeight: 600, color: "#78716c", fontFamily: "'DM Sans', sans-serif", whiteSpace: "nowrap", background: "none", border: "none", cursor: "pointer", transition: "color 0.18s" }}
+            style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.875rem", fontWeight: 600, color: "#78716c", whiteSpace: "nowrap", background: "none", border: "none", cursor: "pointer", transition: "color 0.18s" }}
           >
             View all Articles
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -748,7 +755,7 @@ export default function Hero() {
             ? Array.from({ length: 3 }).map((_, i) => <CardSkeleton key={i} />)
             : featuredArticles.length === 0
             ? (
-              <p style={{ fontSize: "0.875rem", color: "#a8a29e", fontFamily: "'DM Sans', sans-serif", gridColumn: "1/-1" }}>
+              <p style={{ fontSize: "0.875rem", color: "#a8a29e", gridColumn: "1/-1" }}>
                 No featured articles yet. Mark some as featured from the admin panel.
               </p>
             )
@@ -770,21 +777,21 @@ export default function Hero() {
                     onClick={() => router.push(`/user_articles/${slug}`)}
                   >
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
-                      <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", fontFamily: "'DM Sans', sans-serif", padding: "6px 12px", borderRadius: 999, background: bg, color, border: `1px solid ${border}` }}>
+                      <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", padding: "6px 12px", borderRadius: 999, background: bg, color, border: `1px solid ${border}` }}>
                         {a.part?.title ?? "Constitution"}
                       </span>
-                      <span style={{ fontSize: "1.875rem", fontWeight: 900, lineHeight: 1, fontFamily: "'Georgia', serif", color, opacity: 0.15 }}>
+                      <span style={{ fontSize: "1.875rem", fontWeight: 700, lineHeight: 1, fontFamily: "var(--font-display)", color, opacity: 0.15 }}>
                         {idx + 1}
                       </span>
                     </div>
                     <div style={{ marginBottom: 4 }}>
-                      <span style={{ fontSize: "0.75rem", fontWeight: 700, fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.08em", color }}>{a.articleNumber}</span>
+                      <span style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.08em", color }}>{a.articleNumber}</span>
                     </div>
-                    <h3 style={{ fontSize: "clamp(16px,2vw,20px)", fontWeight: 700, color: theme.text, marginBottom: 12, lineHeight: 1.25, fontFamily: "'Georgia', serif" }}>{a.title}</h3>
-                    <p style={{ fontSize: "0.875rem", color: "#57534e", lineHeight: 1.6, marginBottom: 24, fontFamily: "'DM Sans', sans-serif", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                    <h3 style={{ fontSize: "clamp(16px,2vw,20px)", fontWeight: 700, color: theme.text, marginBottom: 12, lineHeight: 1.25, fontFamily: "var(--font-serif)" }}>{a.title}</h3>
+                    <p style={{ fontSize: "0.875rem", color: "#57534e", lineHeight: 1.6, marginBottom: 24, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
                       {a.shortSummary ?? a.simpleExplanation ?? ""}
                     </p>
-                    <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.75rem", fontWeight: 600, color, fontFamily: "'DM Sans', sans-serif" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.75rem", fontWeight: 600, color }}>
                       Read article
                       <svg className="article-arrow" width="13" height="13" viewBox="0 0 14 14" fill="none">
                         <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -802,16 +809,16 @@ export default function Hero() {
       <section className="section-wrap" style={{ maxWidth: "100%", padding: "64px 32px 16px" }}>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 32, gap: 16, flexWrap: "wrap" }}>
           <div>
-            <p className="section-label" style={{ color: "#f97316", marginBottom: 8, fontFamily: "'DM Sans', sans-serif" }}>Timeline</p>
-            <h2 style={{ fontSize: "clamp(22px,3vw,30px)", fontWeight: 700, color: "#1c1917", lineHeight: 1.2, fontFamily: "'Georgia', serif", margin: 0 }}>
+            <p className="section-label" style={{ color: "#f97316", marginBottom: 8 }}>Timeline</p>
+            <h2 style={{ fontSize: "clamp(22px,3vw,30px)", fontWeight: 700, color: "#1c1917", lineHeight: 1.2, fontFamily: "var(--font-serif)", margin: 0 }}>
               Important Amendments
             </h2>
-            <p style={{ fontSize: "0.875rem", color: "#a8a29e", marginTop: 6, fontFamily: "'DM Sans', sans-serif" }}>Key moments that shaped the Constitution.</p>
+            <p style={{ fontSize: "0.875rem", color: "#a8a29e", marginTop: 6 }}>Key moments that shaped the Constitution.</p>
           </div>
           <button
             onClick={() => router.push("/user_amendments")}
             className="see-all"
-            style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.875rem", fontWeight: 600, color: "#78716c", fontFamily: "'DM Sans', sans-serif", whiteSpace: "nowrap", background: "none", border: "none", cursor: "pointer", transition: "color 0.18s" }}
+            style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.875rem", fontWeight: 600, color: "#78716c", whiteSpace: "nowrap", background: "none", border: "none", cursor: "pointer", transition: "color 0.18s" }}
           >
             See full timeline
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -835,27 +842,27 @@ export default function Hero() {
                   >
                     {/* Year chip + number watermark */}
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                      <span style={{ fontSize: "0.75rem", fontWeight: 700, fontFamily: "'DM Sans', sans-serif", padding: "6px 12px", borderRadius: 999, background: palette.bg, color: palette.color, border: `1px solid ${palette.border}` }}>
+                      <span style={{ fontSize: "0.75rem", fontWeight: 700, padding: "6px 12px", borderRadius: 999, background: palette.bg, color: palette.color, border: `1px solid ${palette.border}` }}>
                         {a.year}
                       </span>
-                      <span style={{ fontSize: "2.5rem", fontWeight: 900, lineHeight: 1, fontFamily: "'Georgia', serif", color: palette.color, opacity: 0.1 }}>
+                      <span style={{ fontSize: "2.5rem", fontWeight: 700, lineHeight: 1, fontFamily: "var(--font-display)", color: palette.color, opacity: 0.1 }}>
                         {a.number}
                       </span>
                     </div>
 
                     {/* Left accent bar */}
                     <div style={{ paddingLeft: 12, borderLeft: `3px solid ${palette.color}` }}>
-                      <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", fontFamily: "'DM Sans', sans-serif", textTransform: "uppercase", marginBottom: 4, color: palette.color }}>
+                      <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 4, color: palette.color }}>
                         {a.number} Amendment
                       </p>
-                      <h3 style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#1c1917", lineHeight: 1.3, fontFamily: "'DM Sans', sans-serif", margin: 0 }}>{a.title}</h3>
+                      <h3 style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#1c1917", lineHeight: 1.3, margin: 0 }}>{a.title}</h3>
                     </div>
 
                     {/* Summary */}
-                    <p style={{ fontSize: "0.75rem", color: "#78716c", lineHeight: 1.6, fontFamily: "'DM Sans', sans-serif", flex: 1 }}>{a.summary}</p>
+                    <p style={{ fontSize: "0.75rem", color: "#78716c", lineHeight: 1.6, flex: 1 }}>{a.summary}</p>
 
                     {/* CTA */}
-                    <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: "0.75rem", fontWeight: 600, color: palette.color, fontFamily: "'DM Sans', sans-serif", marginTop: "auto" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: "0.75rem", fontWeight: 600, color: palette.color, marginTop: "auto" }}>
                       Learn more
                       <svg className="amend-arrow" width="13" height="13" viewBox="0 0 14 14" fill="none">
                         <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

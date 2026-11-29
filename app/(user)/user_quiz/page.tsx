@@ -1491,7 +1491,7 @@ function QuizListScreen({
         {/* Header */}
         <div className="mb-8 flex items-start justify-between gap-4">
           <div>
-            <h1 className="m-0 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+            <h1 className="type-page-heading m-0 text-gray-900">
               Quizzes
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-500">

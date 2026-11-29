@@ -77,12 +77,12 @@ export default function PartsPage() {
     <>
       <Navbar />
       <div className="font-sans bg-[#faf7f2] min-h-screen text-[#1a1208] pt-16">
-        <section className="`bg-gradient-to-br from-[#f5f3ef] via-[#f0ece4] to-[#ede8df] border-b border-[#d6c7a8] px-5 sm:px-8 md:px-12 lg:px-16 py-10 sm:py-14 md:py-16">
+        <section className="bg-gradient-to-br from-[#f5f3ef] via-[#f0ece4] to-[#ede8df] border-b border-[#d6c7a8] px-5 sm:px-8 md:px-12 lg:px-16 py-10 sm:py-14 md:py-16">
           <div className="max-w-368 mx-auto">
             <p className="text-[11px] font-bold text-[#c48232] tracking-[1.5px] uppercase mb-3">
               Chapters
             </p>
-            <h1 className="font-extrabold text-[#1a1208] font-serif leading-tight mb-4 text-3xl sm:text-4xl md:text-5xl">
+            <h1 className="type-page-heading text-[#1a1208] mb-4">
               Browse the Constitution by Part
             </h1>
             <p className="text-sm sm:text-base text-[#7a6a50] leading-relaxed max-w-lg">

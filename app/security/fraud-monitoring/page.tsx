@@ -185,7 +185,7 @@ export default function FraudMonitoringPage() {
                 <Fingerprint size={22} />
               </span>
               <div>
-                <h1 className="text-3xl font-black text-amber-400">Fraud Monitoring</h1>
+                <h1 className="type-page-heading text-amber-400">Fraud Monitoring</h1>
                 <p className="mt-1 text-sm text-zinc-300">Behavioral risk profiling, takeover detection and abuse prevention.</p>
               </div>
             </div>

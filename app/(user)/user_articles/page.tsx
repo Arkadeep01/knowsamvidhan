@@ -204,7 +204,7 @@ export default function ArticlesPage() {
 
         {/* ── Hero Header ── */}
         <section className="
-          `bg-gradient-to-br` from-[#f5f3ef] via-[#f0ece4] to-[#ede8df]
+          bg-gradient-to-br from-[#f5f3ef] via-[#f0ece4] to-[#ede8df]
           border-b border-[#ede8df]
           px-4 sm:px-6 md:px-10 lg:px-16
           py-8 sm:py-10 md:py-14 lg:py-16
@@ -215,8 +215,7 @@ export default function ArticlesPage() {
               Library
             </p>
 
-            <h1 className="font-extrabold text-[#1a1208] font-serif leading-tight mb-3 sm:mb-4
-              text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
+            <h1 className="type-page-heading text-[#1a1208] mb-3 sm:mb-4">
               Every Article. Clearly explained.
             </h1>
 

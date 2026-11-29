@@ -164,19 +164,19 @@ export default function Navbar() {
 
         <div className="mx-auto max-w-330 px-4 sm:px-6 lg:px-8">
           <div
-            className={`flex items-center justify-between transition-all duration-500 ${
-              scrolled ? "h-14.5" : "h-17"
+            className={`flex items-center justify-between gap-3 transition-all duration-500 lg:gap-5 ${
+              scrolled ? "h-14" : "h-16"
             }`}
           >
             {/* ══ LOGO ══ */}
             <Link
               href="/"
-              className="group relative flex shrink-0 items-center gap-3 no-underline"
+              className="group relative flex shrink-0 items-center gap-2.5 no-underline"
             >
               <div className="relative shrink-0">
                 <div className="absolute inset-0 rounded-full bg-orange-500/10 scale-110 transition-transform duration-300 group-hover:scale-125 group-hover:bg-orange-500/15" />
                 <div className="absolute inset-0 rounded-full border border-orange-500/20 scale-[1.18] transition-all duration-500 group-hover:scale-[1.35] group-hover:border-orange-500/30" />
-                <div className="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center overflow-hidden rounded-full border border-orange-500/30 bg-white shadow-[0_2px_12px_rgba(249,115,22,0.15)] transition-all duration-300 group-hover:shadow-[0_4px_20px_rgba(249,115,22,0.3)]">
+                <div className="relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center overflow-hidden rounded-full border border-orange-500/30 bg-white shadow-[0_2px_12px_rgba(249,115,22,0.15)] transition-all duration-300 group-hover:shadow-[0_4px_20px_rgba(249,115,22,0.3)]">
                   <Image
                     src="/image/logo.png"
                     alt="KnowSamvidhan Logo"
@@ -190,17 +190,17 @@ export default function Navbar() {
               </div>
 
               <div className="min-w-0">
-                <div className="flex items-baseline gap-0">
-                  <span className="text-[15px] sm:text-[17px] font-black tracking-tight text-gray-900 font-['Playfair_Display',serif]">
+                <div className="flex items-baseline gap-0 whitespace-nowrap">
+                  <span className="text-[14px] sm:text-[15px] lg:text-[16px] font-bold tracking-tight text-gray-900 font-display">
                     Know
                   </span>
-                  <span className="text-[15px] sm:text-[17px] font-black tracking-tight text-orange-500 transition-colors duration-300 font-['Playfair_Display',serif] group-hover:text-orange-600">
+                  <span className="text-[14px] sm:text-[15px] lg:text-[16px] font-bold tracking-tight text-orange-500 transition-colors duration-300 font-display group-hover:text-orange-600">
                     Samvidhan
                   </span>
                 </div>
                 <div className="hidden sm:flex items-center gap-1.5 mt-0.5">
                   <div className="h-px w-3 bg-orange-500/40" />
-                  <span className="text-[8px] font-semibold tracking-[0.3em] text-gray-400 uppercase">
+                  <span className="text-[8px] font-medium tracking-[0.2em] text-gray-400 uppercase whitespace-nowrap">
                     CONSTITUTION · LEARN · MASTER
                   </span>
                   <div className="h-px w-3 bg-orange-500/40" />
@@ -210,7 +210,7 @@ export default function Navbar() {
 
             {/* ══ DESKTOP NAV (lg+) ══ */}
             <div className="hidden items-center lg:flex">
-              <div className="relative flex items-center rounded-2xl border border-gray-200/60 bg-gray-50/80 px-1.5 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_2px_8px_rgba(0,0,0,0.04)]">
+              <div className="relative flex items-center rounded-2xl border border-gray-200/60 bg-gray-50/80 px-1 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_2px_8px_rgba(0,0,0,0.04)]">
                 {navLinks.map((link) => {
                   const active = pathname === link.href;
                   return (
@@ -219,17 +219,17 @@ export default function Navbar() {
                       href={link.href}
                       onMouseEnter={() => handleMouseEnter(link.label)}
                       onMouseLeave={handleMouseLeave}
-                      className={`relative rounded-xl px-3 py-1.5 text-[13px] font-semibold no-underline transition-all duration-200 ${
+                      className={`relative whitespace-nowrap rounded-lg px-2 py-1.5 text-[12px] font-medium no-underline transition-all duration-200 xl:px-3 xl:text-[12.5px] ${
                         active
                           ? "text-white"
                           : "text-gray-600 hover:text-gray-900"
                       }`}
                     >
                       {active && (
-                        <span className="absolute inset-0 rounded-xl bg-linear-to-br from-orange-500 to-orange-600 shadow-[0_4px_12px_rgba(249,115,22,0.4),inset_0_1px_0_rgba(255,255,255,0.2)]" />
+                        <span className="absolute inset-0 rounded-lg bg-linear-to-br from-orange-500 to-orange-600 shadow-[0_4px_12px_rgba(249,115,22,0.4),inset_0_1px_0_rgba(255,255,255,0.2)]" />
                       )}
                       {!active && hoveredLink === link.label && (
-                        <span className="absolute inset-0 rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)]" />
+                        <span className="absolute inset-0 rounded-lg bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)]" />
                       )}
                       <span className="relative">{link.label}</span>
                     </Link>
@@ -239,7 +239,7 @@ export default function Navbar() {
             </div>
 
             {/* ══ DESKTOP BUTTONS (md+) ══ */}
-            <div className="hidden items-center gap-2.5 md:flex">
+            <div className="hidden items-center gap-2 md:flex">
               {authLoading ? (
                 <div
                   className="h-9 w-28 animate-pulse rounded-xl bg-gray-100"
@@ -250,11 +250,11 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={() => setProfileOpen((open) => !open)}
-                    className="group flex h-10 items-center gap-2 rounded-xl border border-orange-500/20 bg-white/85 px-2.5 pr-3 text-left shadow-[0_2px_10px_rgba(249,115,22,0.10)] transition-all duration-200 hover:border-orange-500/40 hover:shadow-[0_6px_18px_rgba(249,115,22,0.16)]"
+                    className="group flex h-9 items-center gap-2 rounded-xl border border-orange-500/20 bg-white/85 px-2.5 pr-3 text-left shadow-[0_2px_10px_rgba(249,115,22,0.10)] transition-all duration-200 hover:border-orange-500/40 hover:shadow-[0_6px_18px_rgba(249,115,22,0.16)]"
                     aria-label="Open profile menu"
                     aria-expanded={profileOpen}
                   >
-                    <span className="flex h-7.5 w-7.5 items-center justify-center overflow-hidden rounded-full bg-orange-50 text-orange-600">
+                    <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-orange-50 text-orange-600">
                       {currentUser.avatar ? (
                         <Image
                           src={currentUser.avatar}
@@ -267,7 +267,7 @@ export default function Navbar() {
                         <UserCircle size={21} strokeWidth={2.2} />
                       )}
                     </span>
-                    <span className="max-w-28 truncate text-[13px] font-semibold text-gray-800">
+                    <span className="max-w-24 truncate text-[12px] font-medium text-gray-800 xl:max-w-28">
                       {displayName}
                     </span>
                     <ChevronDown
@@ -338,7 +338,7 @@ export default function Navbar() {
                 <>
                   <Link
                     href="/user_login"
-                    className="group relative overflow-hidden whitespace-nowrap rounded-xl border border-gray-200 bg-white/80 px-4 py-1.5 text-[13px] font-semibold text-gray-700 no-underline shadow-[0_1px_4px_rgba(0,0,0,0.06)] transition-all duration-200 hover:border-orange-500/40 hover:shadow-[0_4px_16px_rgba(249,115,22,0.12)] hover:text-orange-600"
+                    className="group relative overflow-hidden whitespace-nowrap rounded-xl border border-gray-200 bg-white/80 px-3.5 py-1.5 text-[12.5px] font-medium text-gray-700 no-underline shadow-[0_1px_4px_rgba(0,0,0,0.06)] transition-all duration-200 hover:border-orange-500/40 hover:shadow-[0_4px_16px_rgba(249,115,22,0.12)] hover:text-orange-600"
                   >
                     <span className="absolute inset-0 translate-y-full bg-linear-to-t from-orange-500/6 to-transparent transition-transform duration-300 group-hover:translate-y-0" />
                     <span className="relative">Log in</span>
@@ -346,7 +346,7 @@ export default function Navbar() {
 
                   <Link
                     href="/signup"
-                    className="group relative overflow-hidden whitespace-nowrap rounded-xl px-5 py-1.5 text-[13px] font-bold text-white no-underline transition-all duration-300 hover:-translate-y-0.5"
+                    className="group relative overflow-hidden whitespace-nowrap rounded-xl px-4 py-1.5 text-[12.5px] font-semibold text-white no-underline transition-all duration-300 hover:-translate-y-0.5"
                   >
                     <span className="absolute inset-0 rounded-xl bg-linear-to-br from-amber-400 via-orange-500 to-orange-600 shadow-[0_4px_16px_rgba(249,115,22,0.4)]" />
                     <span className="absolute inset-0 rounded-xl bg-linear-to-t from-black/10 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
@@ -413,7 +413,7 @@ export default function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`group shrink-0 flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-[12.5px] font-semibold no-underline transition-all duration-200 ${
+                    className={`group flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-[12px] font-medium no-underline transition-all duration-200 ${
                       active
                         ? "bg-linear-to-br from-orange-500 to-orange-600 text-white shadow-[0_3px_10px_rgba(249,115,22,0.3)]"
                         : "text-gray-500 hover:bg-orange-50 hover:text-orange-600"
@@ -479,7 +479,7 @@ export default function Navbar() {
               </div>
             </div>
             <div>
-              <div className="text-[15px] font-black text-gray-900 font-['Playfair_Display',serif]">
+              <div className="whitespace-nowrap text-[15px] font-bold text-gray-900 font-display">
                 Know<span className="text-orange-500">Samvidhan</span>
               </div>
               <div className="text-[9px] tracking-[0.2em] text-gray-400 uppercase">
@@ -522,7 +522,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl px-4 py-3 text-[14px] font-semibold no-underline transition-all duration-200 ${
+                  className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl px-4 py-2.75 text-[13.5px] font-medium no-underline transition-all duration-200 ${
                     active
                       ? "bg-linear-to-r from-orange-500/10 to-amber-500/5 text-orange-600"
                       : "text-gray-700 hover:bg-gray-50 hover:text-gray-900"

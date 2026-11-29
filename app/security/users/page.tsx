@@ -106,7 +106,7 @@ export default function UsersPage() {
                 <Shield size={22} />
               </span>
               <div>
-                <h1 className="text-3xl font-black text-amber-400">Security User Risk</h1>
+                <h1 className="type-page-heading text-amber-400">Security User Risk</h1>
                 <p className="mt-1 text-sm text-zinc-300">Account trust, active devices, masked PII and user-level risk posture.</p>
               </div>
             </div>

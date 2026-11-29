@@ -36,10 +36,12 @@ export async function POST(req: Request) {
       to: user.email,
       subject: "Reset your KnowSamvidhan password",
       html: `
-        <h2>Password Reset</h2>
-        <p>Click below to reset your password:</p>
-        <a href="${resetLink}">${resetLink}</a>
-        <p>This link expires in 15 minutes.</p>
+        <div style="font-family:'DM Sans',Arial,sans-serif;line-height:1.6">
+          <h2>Password Reset</h2>
+          <p>Click below to reset your password:</p>
+          <a href="${resetLink}">${resetLink}</a>
+          <p>This link expires in 15 minutes.</p>
+        </div>
       `,
     });
 

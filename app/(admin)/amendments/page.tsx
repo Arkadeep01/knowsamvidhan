@@ -276,7 +276,7 @@ export default function AmendmentsPage() {
                 Content
               </p>
 
-              <h2 className="text-4xl font-serif text-gray-900 mb-2 font-bold">
+              <h2 className="type-page-heading text-gray-900 mb-2">
                 Manage Amendments
               </h2>
 

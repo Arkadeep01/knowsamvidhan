@@ -238,10 +238,10 @@ export default function AdminSidebar() {
 
         {/* TEXT CONTENT */}
         <div className="flex flex-col">
-          <h1 className="text-xl font-black text-white leading-none tracking-tight">
+          <h1 className="whitespace-nowrap text-lg font-bold text-white leading-none tracking-tight">
             Know<span className="text-orange-500">Samvidhan</span>
           </h1>
-          <p className="text-[9px] tracking-[0.25em] uppercase text-gray-500 font-bold mt-1.5">
+          <p className="text-[9px] tracking-[0.2em] uppercase text-gray-500 font-medium mt-1.5">
             Admin Control Panel
           </p>
         </div>
@@ -402,7 +402,7 @@ export default function AdminSidebar() {
         {/* ADMINISTRATION BLOCK */}
         <div className="flex items-center gap-3 px-4 py-4 rounded-2xl bg-[#121826] border border-gray-700 shadow-inner mb-3">
           {/* AVATAR */}
-          <div className="w-11 h-11 rounded-2xl bg-lineara-to-br from-orange-500 to-orange-700 flex items-center justify-center text-white font-black text-sm shadow-lg shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-linear-to-br from-orange-500 to-orange-700 flex items-center justify-center text-white font-bold text-sm shadow-lg shrink-0">
             AD
           </div>
 
@@ -420,7 +420,7 @@ export default function AdminSidebar() {
         <button
           type="button"
           onClick={handleLogout}
-          className="group flex w-full items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-gray-400 transition-all border border-gray-700 shadow-inner hover:bg-red-500/10 hover:text-red-500"
+          className="group flex w-full items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-gray-400 transition-all border border-gray-700 shadow-inner hover:bg-red-500/10 hover:text-red-500"
         >
           <LogOut
             size={18}

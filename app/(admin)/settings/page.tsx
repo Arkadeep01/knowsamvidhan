@@ -339,7 +339,7 @@ export default function SettingsPage() {
           {/* Header */}
           <div className="mb-8">
             <p className="text-[#f59e0b] text-xs font-bold tracking-widest uppercase mb-2">Admin</p>
-            <h2 className="text-4xl font-serif text-gray-900 font-bold mb-2">Settings</h2>
+            <h2 className="type-page-heading text-gray-900 mb-2">Settings</h2>
             <p className="text-sm text-gray-500">Manage your profile, alerts and content configuration.</p>
           </div>
 

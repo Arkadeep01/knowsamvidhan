@@ -55,7 +55,7 @@ function VerifyOTPContent() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#f4f6f8]">
-      <div className="bg-white p-8 rounded-xl shadow-lg `w-[350px]` text-center">
+      <div className="w-full max-w-sm p-6 sm:p-8 bg-white rounded-xl shadow-lg text-center">
 
         <h1 className="text-2xl font-semibold mb-2">Verify OTP</h1>
         <p className="text-sm text-gray-500 mb-6">
