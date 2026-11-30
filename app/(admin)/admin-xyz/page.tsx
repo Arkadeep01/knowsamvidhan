@@ -85,7 +85,7 @@ export default function AdminLoginPage() {
           <p className="text-[#c19d60] text-sm font-semibold tracking-widest mb-4">
             SECURE GOVERNANCE PORTAL
           </p>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif leading-tight mb-6 text-gray-100">
+          <h2 className="heading-multiline font-serif mb-6 text-gray-100">
             AUTHENTICATION FOR<br />SYSTEM STEWARDSHIP
           </h2>
         </div>        

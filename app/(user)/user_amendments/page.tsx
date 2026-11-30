@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import FooterSection from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { useRouter } from "next/navigation";
@@ -220,7 +221,7 @@ export default function AmendmentsPage() {
 
         {/* Hero */}
         <section
-          className="relative overflow-hidden border-b border-[#ddd5c0] px-6 py-14 md:px-12 lg:px-16"
+          className="relative overflow-hidden border-b border-[#ddd5c0] px-6 md:px-12 lg:px-16"
           style={{ background: "linear-gradient(150deg,#f5f0e8 0%,#ede4d0 60%,#e4d8c0 100%)" }}
         >
           <div
@@ -232,19 +233,46 @@ export default function AmendmentsPage() {
             style={{ background: "radial-gradient(circle,rgba(196,130,50,.06) 0%,transparent 70%)" }}
           />
 
-          <div className="relative max-w-2xl">
-            <p className="text-[10px] font-extrabold tracking-[0.18em] uppercase text-[#c48232] mb-3">
-              Constitutional Timeline
-            </p>
-            <h1 className="type-page-heading text-[#1a1208] mb-4">
-              How the Constitution has
-              <br />
-              <span className="text-orange-900">evolved?</span>
-            </h1>
-            <p className="text-base text-[#6b5a3e] leading-relaxed max-w-md">
-              A chronological journey through the most important amendments — what changed and why it
-              matters for every Indian.
-            </p>
+          <div className="relative flex w-full flex-col items-start gap-8 md:flex-row md:items-center md:gap-10">
+            <div className="relative w-full md:w-[48%] lg:max-w-2xl">
+              <p className="text-[10px] font-extrabold tracking-[0.18em] uppercase text-[#c48232] mb-3">
+                Constitutional Timeline
+              </p>
+              <h1 className="type-page-heading heading-multiline text-[#1a1208] mb-4">
+                How the Constitution has
+                <br />
+                <span className="text-orange-900">evolved?</span>
+              </h1>
+              <p className="text-base text-[#6b5a3e] leading-relaxed max-w-md">
+                A chronological journey through the most important amendments — what changed and why it
+                matters for every Indian.
+              </p>
+            </div>
+
+            <div className="relative w-full md:w-[52%] md:max-w-80 lg:max-w-xl">
+              <div
+                className="pointer-events-none absolute left-1/2 top-1/2 h-[115%] w-[115%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+                style={{ background: "radial-gradient(ellipse,rgba(196,130,50,.12) 0%,transparent 70%)" }}
+              />
+              <Image
+                src="/image/amendments.webp"
+                alt="Illustration of India's Parliament with constitutional documents"
+                width={1200}
+                height={896}
+                unoptimized
+                priority
+                className="relative block h-auto w-full object-contain"
+                style={{
+                  mixBlendMode: "multiply",
+                  maskImage:
+                    "linear-gradient(to right, transparent 0%, #000 16%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to right, transparent 0%, #000 16%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%)",
+                  maskComposite: "intersect",
+                  WebkitMaskComposite: "source-in",
+                }}
+              />
+            </div>
           </div>
         </section>
 

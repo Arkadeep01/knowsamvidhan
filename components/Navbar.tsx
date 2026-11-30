@@ -210,7 +210,7 @@ export default function Navbar() {
 
             {/* ══ DESKTOP NAV (lg+) ══ */}
             <div className="hidden items-center lg:flex">
-              <div className="relative flex items-center rounded-2xl border border-gray-200/60 bg-gray-50/80 px-1 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_2px_8px_rgba(0,0,0,0.04)]">
+              <div className="relative flex items-center gap-1.5 rounded-2xl border border-gray-200/60 bg-gray-50/80 px-1 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_2px_8px_rgba(0,0,0,0.04)]">
                 {navLinks.map((link) => {
                   const active = pathname === link.href;
                   return (

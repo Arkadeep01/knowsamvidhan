@@ -1,7 +1,6 @@
 "use client";
 
 import FooterSection from "@/components/Footer";
-import Navbar from "@/components/Navbar";
 import SpeakButton from "@/components/speak";
 import { useEffect, useState } from "react";
 import { PreambleVerbatim } from "./PreambleVerbatim";
@@ -75,7 +74,7 @@ function KeywordCard({ word, meaning, icon }: Keyword) {
       <p className="font-extrabold text-lg text-[#1a1208] font-serif mb-2 relative z-10">
         {word}
       </p>
-      <p className="text-sm text-[#7a6a50] leading-relaxed relative z-10">
+      <p className="font-serif text-sm text-[#7a6a50] leading-relaxed relative z-10">
         {meaning}
       </p>
     </div>
@@ -176,8 +175,6 @@ export default function PreamblePage() {
 
   return (
     <>
-      <Navbar />
-
       <div className="font-sans bg-[#faf7f2] min-h-screen text-[#1a1208] pt-16">
         {/* ── Hero ── */}
         <section className="relative bg-gradient-to-br from-[#fdf6ec] via-[#f5ede0] to-[#ede8df] border-b border-[#d6c7a8] overflow-hidden">
@@ -199,7 +196,7 @@ export default function PreamblePage() {
               <br />
               Preamble
             </h1>
-            <p className="text-sm sm:text-base md:text-lg text-[#7a6a50] leading-relaxed max-w-xl mb-8">
+            <p className="font-serif text-sm sm:text-base md:text-lg text-[#7a6a50] leading-relaxed max-w-xl mb-8">
               The soul of the Constitution — a single paragraph that declares
               who we are, what we believe, and what we promise each other as a
               nation.
@@ -233,7 +230,7 @@ export default function PreamblePage() {
                 <div className="overflow-hidden rounded-3xl border border-[#d9c9a9] bg-white shadow-[0_6px_24px_-12px_rgba(74,60,40,0.14)]">
                   <div className="h-1 w-full bg-gradient-to-r from-[#d9c9a9]/40 via-[#c48232]/70 to-[#d9c9a9]/40" />
 
-                  <div className="px-6 py-7 sm:px-9 sm:py-8">
+                  <div className="px-6 py-7 sm:px-10 sm:py-10">
                     {dataError && (
                       <div
                         role="alert"
@@ -262,7 +259,7 @@ export default function PreamblePage() {
                       </div>
                     )}
 
-                    <div className="mt-7 flex flex-col gap-4 border-t border-[#ecdfc4] pt-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="mt-8 flex flex-col gap-4 border-t border-[#ecdfc4] pt-5 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex min-w-0 items-center gap-3">
                         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#c48232]/70 bg-[#fcf9f2]">
                           <span className="text-[10px] font-bold tracking-tight text-[#c48232]">IN</span>
@@ -375,7 +372,7 @@ export default function PreamblePage() {
                               </button>
                             </div>
                             {selectedConceptData ? (
-                              <div className="space-y-3 text-sm leading-7 text-[#4a3c28]">
+                              <div className="space-y-3 font-serif text-sm leading-7 text-[#4a3c28]">
                                 <div>
                                   <p className="text-[10px] font-bold uppercase tracking-wider text-[#c48232]">
                                     Meaning
@@ -486,7 +483,7 @@ export default function PreamblePage() {
                                 <span className="text-[11px] font-bold text-[#c48232] tracking-widest">
                                   {item.year}
                                 </span>
-                                <p className="text-sm text-[#4a3c28] leading-relaxed mt-0.5">
+                                <p className="font-serif text-sm text-[#4a3c28] leading-relaxed mt-0.5">
                                   {item.event}
                                 </p>
                               </div>
@@ -522,18 +519,18 @@ export default function PreamblePage() {
                     Retry loading facts
                   </button>
                 ) : (
-                  <div className="space-y-3">
+                  <div className="space-y-4">
                     {data?.quickFacts.map(({ label, value }, index) => (
                       <div
                         key={`${label}-${index}`}
-                        className="border-b border-[#f0ece4] pb-2.5 last:border-0 last:pb-0"
+                        className="border-b border-[#f0ece4] pb-3.5 last:border-0 last:pb-0"
                       >
                         {label && (
-                          <p className="text-[10px] font-medium text-[#9e8c73]">
+                          <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#9e8c73]">
                             {label}
                           </p>
                         )}
-                        <p className="text-[12.5px] font-bold leading-snug text-[#1a1208]">
+                        <p className="mt-0.5 font-serif text-[13px] font-semibold leading-snug text-[#1a1208]">
                           {value}
                         </p>
                       </div>
@@ -563,7 +560,7 @@ export default function PreamblePage() {
                           <p className="font-bold text-sm text-[#1a1208] font-serif mb-2">
                             {lc.name}
                           </p>
-                          <p className="text-xs text-[#7a6a50] leading-relaxed">
+                          <p className="font-serif text-xs text-[#7a6a50] leading-relaxed">
                             {lc.description}
                           </p>
                         </div>
@@ -586,7 +583,7 @@ export default function PreamblePage() {
                       {amendmentNotes.map((n, i) => (
                         <p
                           key={i}
-                          className="text-sm text-[#7a5e00] leading-relaxed border-b border-amber-100 last:border-0 pb-3 last:pb-0"
+                          className="font-serif text-sm text-[#7a5e00] leading-relaxed border-b border-amber-100 last:border-0 pb-3 last:pb-0"
                         >
                           {n.text}
                         </p>
@@ -609,7 +606,7 @@ export default function PreamblePage() {
                       {didYouKnowNotes.map((n, i) => (
                         <p
                           key={i}
-                          className="text-sm text-[#4a3c28] leading-relaxed border-b border-[#f0ece4] last:border-0 pb-3 last:pb-0"
+                          className="font-serif text-sm text-[#4a3c28] leading-relaxed border-b border-[#f0ece4] last:border-0 pb-3 last:pb-0"
                         >
                           {n.text}
                         </p>

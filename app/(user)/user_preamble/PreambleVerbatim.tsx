@@ -1,6 +1,6 @@
 export function PreambleVerbatim() {
   return (
-    <div className="space-y-3 text-center font-serif text-[15px] leading-relaxed text-[#2c2216] sm:text-[16px]">
+    <div className="space-y-4 text-center font-serif text-[15px] leading-[1.9] text-[#2c2216] sm:text-[16px]">
       <p>
         <strong className="font-bold uppercase tracking-wide">We, the People of India,</strong>{" "}
         having solemnly resolved to constitute India into a

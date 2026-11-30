@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Bookmark, Share2, Tag, ChevronDown, ChevronUp } from "lucide-react";
+import { scheduleEnrichment, type EnrichedTopic, type RichBlock } from "@/data/constitutional/schedule-enrichment";
 
 interface TagDetail { tag: string; detail: string; }
 
@@ -20,7 +21,58 @@ interface Schedule {
   tagDetails: TagDetail[];
 }
 
-function TagAccordion({ index, tag, detail }: { index: number; tag: string; detail: string }) {
+function RichBlocks({ blocks }: { blocks: RichBlock[] }) {
+  return (
+    <div className="space-y-3">
+      {blocks.map((block, i) => {
+        if (block.kind === "p") {
+          return <p key={i} className="text-[14px] text-stone-600 leading-relaxed">{block.text}</p>;
+        }
+        if (block.kind === "list") {
+          return (
+            <ul key={i} className="list-disc space-y-1.5 pl-5 text-[14px] text-stone-600 leading-relaxed">
+              {block.items.map((item, j) => <li key={j}>{item}</li>)}
+            </ul>
+          );
+        }
+        if (block.kind === "facts") {
+          return (
+            <div key={i} className="rounded-lg border border-amber-200 bg-amber-50/60 p-3.5">
+              <p className="text-[10px] font-bold tracking-widest uppercase text-amber-600 mb-2">Key facts</p>
+              <ul className="list-disc space-y-1 pl-5 text-[13px] text-stone-700 leading-relaxed">
+                {block.items.map((item, j) => <li key={j}>{item}</li>)}
+              </ul>
+            </div>
+          );
+        }
+        return (
+          <div key={i} className="overflow-x-auto">
+            <table className="w-full border-collapse text-left text-[13px] text-stone-600">
+              <thead>
+                <tr>
+                  {block.head.map((cell, j) => (
+                    <th key={j} className="border-b border-amber-200 py-2 pr-3 align-top font-bold text-stone-800">{cell}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row, j) => (
+                  <tr key={j}>
+                    {row.map((cell, k) => (
+                      <td key={k} className="border-b border-stone-100 py-2 pr-3 align-top">{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function TagAccordion({ index, topic }: { index: number; topic: EnrichedTopic }) {
   const [open, setOpen] = useState(false);
   return (
     <div className={`border rounded-xl overflow-hidden transition-all duration-200 ${open ? "border-amber-300 shadow-sm shadow-amber-100" : "border-stone-200"}`}>
@@ -31,7 +83,7 @@ function TagAccordion({ index, tag, detail }: { index: number; tag: string; deta
           <span className="text-teal-600 font-bold text-sm tabular-nums w-6">
             {String(index + 1).padStart(2, "0")}
           </span>
-          <span className="font-semibold text-stone-800 text-[15px]">{tag}</span>
+          <span className="font-semibold text-stone-800 text-[15px]">{topic.title}</span>
         </div>
         {open
           ? <ChevronUp className="w-4 h-4 text-amber-600 shrink-0" />
@@ -39,7 +91,7 @@ function TagAccordion({ index, tag, detail }: { index: number; tag: string; deta
       </button>
       {open && (
         <div className="px-5 pb-5 pt-3 bg-white border-t border-stone-100">
-          <p className="text-[14px] text-stone-600 leading-relaxed">{detail}</p>
+          <RichBlocks blocks={topic.blocks} />
         </div>
       )}
     </div>
@@ -93,6 +145,12 @@ export default function ScheduleDetailPage() {
     );
   }
 
+  const enrichment = scheduleEnrichment[schedule.slug];
+  const topics: EnrichedTopic[] = enrichment?.topics ?? schedule.tagDetails.map((td) => ({
+    title: td.tag,
+    blocks: [{ kind: "p" as const, text: td.detail }],
+  }));
+  const overview = enrichment?.overview ?? [schedule.description];
   const otherSchedules = allSchedules.filter((s) => s.slug !== slug).slice(0, 5);
 
   return (
@@ -155,24 +213,54 @@ export default function ScheduleDetailPage() {
             <div className="flex-1 min-w-0">
               <div className="mb-10">
                 <h2 className="text-xl sm:text-2xl font-bold text-stone-900 font-serif mb-3">Overview</h2>
-                <p className="text-stone-600 text-[15px] leading-relaxed">{schedule.description}</p>
+                <div className="space-y-3">
+                  {overview.map((paragraph, i) => (
+                    <p key={i} className="text-stone-600 text-[15px] leading-relaxed">{paragraph}</p>
+                  ))}
+                </div>
               </div>
 
               <div className="border-t border-stone-100 mb-10" />
 
-              {schedule.tagDetails.length > 0 && (
+              {enrichment?.facts.length ? (
+                <div className="mb-10">
+                  <p className="text-[10px] font-bold tracking-widest uppercase text-amber-600 mb-2">Constitutional facts</p>
+                  <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-4">
+                    <ul className="list-disc space-y-1.5 pl-5 text-[14px] text-stone-700 leading-relaxed">
+                      {enrichment.facts.map((fact, i) => <li key={i}>{fact}</li>)}
+                    </ul>
+                  </div>
+                </div>
+              ) : null}
+
+              {topics.length > 0 && (
                 <div>
                   <h2 className="text-xl sm:text-2xl font-bold text-stone-900 font-serif mb-1">Topics covered</h2>
                   <p className="text-stone-400 text-sm mb-6">
-                    {schedule.tagDetails.length} topic{schedule.tagDetails.length !== 1 ? "s" : ""} — click to expand
+                    {topics.length} topic{topics.length !== 1 ? "s" : ""} — click to expand
                   </p>
                   <div className="flex flex-col gap-3">
-                    {schedule.tagDetails.map((td, i) => (
-                      <TagAccordion key={td.tag} index={i} tag={td.tag} detail={td.detail} />
+                    {topics.map((topic, i) => (
+                      <TagAccordion key={topic.title} index={i} topic={topic} />
                     ))}
                   </div>
                 </div>
               )}
+
+              {enrichment?.caution && (
+                <p className="mt-8 rounded-lg border border-stone-200 bg-white p-4 text-[13px] text-stone-500 leading-relaxed">
+                  <span className="font-bold text-amber-700">Note: </span>{enrichment.caution}
+                </p>
+              )}
+
+              {enrichment?.sources.length ? (
+                <div className="mt-8 border-t border-stone-100 pt-5">
+                  <p className="text-[10px] font-bold tracking-widest uppercase text-amber-600 mb-3">Sources consulted</p>
+                  <ul className="list-disc space-y-1.5 pl-5 text-[13px] text-stone-500 leading-relaxed">
+                    {enrichment.sources.map((source, i) => <li key={i}>{source}</li>)}
+                  </ul>
+                </div>
+              ) : null}
             </div>
 
             {/* Sidebar */}
@@ -183,7 +271,7 @@ export default function ScheduleDetailPage() {
                 <p className="text-stone-400 text-sm mt-1 mb-5">{schedule.schedule}</p>
                 <div className="border-t border-stone-100 pt-4 flex items-center justify-between text-sm">
                   <span className="text-stone-400">Topics</span>
-                  <span className="font-bold text-stone-800">{schedule.tagDetails.length}</span>
+                  <span className="font-bold text-stone-800">{topics.length}</span>
                 </div>
               </div>
 

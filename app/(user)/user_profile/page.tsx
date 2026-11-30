@@ -883,12 +883,8 @@ function ProfileCard({
             {/* NAME */}
             <h1
               style={{
-                fontSize: "clamp(1.75rem, 3vw, 2rem)",
-                fontWeight: 700,
-                letterSpacing: "-0.02em",
                 color: "#1b1b1b",
                 marginBottom: 8,
-                lineHeight: 1.15,
                 overflowWrap: "anywhere",
                 maxWidth: "24ch",
               }}
