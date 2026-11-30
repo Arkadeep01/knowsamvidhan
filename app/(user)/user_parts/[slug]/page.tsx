@@ -85,7 +85,7 @@ export default function PartDetailPage() {
     }).catch(() => setLoading(false));
   }, [slug]);
 
-  const otherParts = allParts.filter((p) => p.id !== slug);
+  const otherParts = allParts.filter((p) => p.id !== slug).slice(0, 6);
 
   if (loading) {
     return (
@@ -241,25 +241,31 @@ export default function PartDetailPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#c9b99a] bg-white p-5">
-                <p className="text-[10px] font-bold text-[#c48232] tracking-[1.5px] uppercase mb-4">
-                  Other Parts
-                </p>
-                <div className="space-y-2">
-                  {otherParts.map((p) => (
-                    <Link
-                      key={p.id}
-                      href={`/user_parts/${p.id}`}
-                      className="block rounded-xl border border-[#ede8df] bg-[#faf7f2] px-4 py-3 hover:border-[#c48232] hover:bg-[#fdf3e3] transition-all duration-150 group"
-                    >
-                      <p className="text-sm font-bold text-[#1a1208] group-hover:text-[#c48232] transition-colors duration-150">
-                        {p.partNumber}
-                      </p>
-                      <p className="text-xs text-[#9e8c73] mt-0.5">{p.title}</p>
-                    </Link>
-                  ))}
+              {otherParts.length > 0 && (
+                <div className="bg-white border border-stone-200 rounded-2xl p-5">
+                  <p className="text-[10px] font-bold text-amber-600 tracking-widest uppercase mb-4">
+                    Other Parts
+                  </p>
+                  <div className="flex flex-col divide-y divide-stone-100">
+                    {otherParts.map((p) => (
+                      <Link key={p.id} href={`/user_parts/${p.id}`} className="py-3 group first:pt-0 last:pb-0">
+                        <p className="text-[13px] font-semibold text-stone-800 group-hover:text-amber-700 transition-colors leading-snug">
+                          {p.partNumber}
+                        </p>
+                        <p className="text-[12px] text-stone-400 mt-0.5 leading-snug">{p.title}</p>
+                      </Link>
+                    ))}
+                  </div>
+                  <Link href="/user_parts"
+                    className="mt-4 w-full inline-flex items-center justify-center gap-1.5 text-amber-600 text-[13px] font-semibold hover:text-amber-700 transition-colors border border-amber-200 rounded-lg py-2.5 hover:bg-amber-50"
+                  >
+                    View all parts
+                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </Link>
                 </div>
-              </div>
+              )}
             </aside>
           </div>
         </div>

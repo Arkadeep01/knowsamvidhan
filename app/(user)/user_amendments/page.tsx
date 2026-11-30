@@ -238,7 +238,7 @@ export default function AmendmentsPage() {
               <p className="text-[10px] font-extrabold tracking-[0.18em] uppercase text-[#c48232] mb-3">
                 Constitutional Timeline
               </p>
-              <h1 className="type-page-heading heading-multiline text-[#1a1208] mb-4">
+              <h1 className="type-page-heading text-[#1a1208] mb-4" style={{ textAlign: "left" }}>
                 How the Constitution has
                 <br />
                 <span className="text-orange-900">evolved?</span>

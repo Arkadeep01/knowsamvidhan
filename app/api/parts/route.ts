@@ -36,8 +36,14 @@ export async function GET(req: NextRequest) {
   try {
     const parts = await prisma.part.findMany({
       orderBy: { createdAt: "asc" },
+      include: { articlesList: { select: { articleNumber: true } } },
     });
-    return NextResponse.json(parts);
+    return NextResponse.json(
+      parts.map(({ articlesList, ...part }) => ({
+        ...part,
+        articleNumbers: articlesList.map((article) => article.articleNumber),
+      })),
+    );
   } catch (error) {
     console.error("Database connection error:", error);
     return NextResponse.json(
