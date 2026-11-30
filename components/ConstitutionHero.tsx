@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import TestimonialsSection from "./TestimonialsSection";
 
@@ -404,6 +405,8 @@ export default function Hero() {
         .preamble-banner:hover { transform: translateY(-3px); box-shadow: 0 20px 60px rgba(180,100,0,0.16); }
         .preamble-banner:hover .preamble-cta { background: #ea580c !important; }
         .preamble-cta { transition: background 0.18s ease; }
+        .preamble-group-label { font-size:0.62rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#d8a24a; }
+        .preamble-image { flex-shrink:0; }
 
         /* See all link */
         .see-all { transition: all 0.18s ease; }
@@ -443,6 +446,7 @@ export default function Hero() {
           .articles-grid { grid-template-columns:repeat(2,1fr) !important; }
           .amendments-grid { grid-template-columns:repeat(2,1fr) !important; }
           .preamble-inner { flex-direction:column !important; gap:24px !important; }
+          .preamble-image { align-self:center !important; }
         }
         @media (max-width:768px) {
           .hero-h1 { font-size:40px !important; }
@@ -461,7 +465,6 @@ export default function Hero() {
           .articles-grid { grid-template-columns:1fr !important; }
           .amendments-grid { grid-template-columns:1fr !important; }
           .hero-stats { flex-direction:column !important; gap:12px !important; }
-          .preamble-quote { display:none !important; }
         }
         @media (max-width:430px) {
           .hero-h1 { font-size:28px !important; }
@@ -471,6 +474,9 @@ export default function Hero() {
         @media (max-width:375px) {
           .hero-h1 { font-size:25px !important; }
         }
+        .preamble-section { overflow-x:clip; padding-right:72px !important; }
+        @media (max-width:1023px) { .preamble-section { padding-right:56px !important; } }
+        @media (max-width:767px) { .preamble-section { padding-right:40px !important; } }
       `}</style>
 
       {modal && <DetailModal data={modal} onClose={closeModal} />}
@@ -608,54 +614,85 @@ export default function Hero() {
       {/* ══════════════════════════════════════════
            PREAMBLE SECTION
       ══════════════════════════════════════════ */}
-      <section className="section-wrap" style={{ maxWidth: 1280, margin: "0 auto", padding: "64px 32px 16px" }}>
+      <section className="section-wrap preamble-section" style={{ maxWidth: 1280, margin: "0 auto", padding: "64px 32px 16px" }}>
         <div
           className="preamble-banner"
           onClick={() => router.push("/user_preamble")}
-          style={{ position: "relative", borderRadius: 24, overflow: "hidden", background: "linear-gradient(135deg, #1c0f00 0%, #3d1f00 50%, #1c0f00 100%)", border: "1px solid #5a3a10" }}
+          style={{ position: "relative", borderRadius: 24, overflow: "visible", background: "linear-gradient(135deg, #1c0f00 0%, #3d1f00 50%, #1c0f00 100%)", border: "1px solid #5a3a10" }}
         >
-          <div style={{ position: "absolute", inset: 0, opacity: 0.1, pointerEvents: "none", backgroundImage: "radial-gradient(circle at 20% 50%, #f97316 0%, transparent 50%), radial-gradient(circle at 80% 20%, #fbbf24 0%, transparent 40%)" }} />
+          <div style={{ position: "absolute", inset: 0, borderRadius: 24, opacity: 0.1, pointerEvents: "none", backgroundImage: "radial-gradient(circle at 20% 50%, #f97316 0%, transparent 50%), radial-gradient(circle at 80% 20%, #fbbf24 0%, transparent 40%)" }} />
           <div style={{ position: "absolute", right: 32, top: "50%", transform: "translateY(-50%)", opacity: 0.06, pointerEvents: "none", userSelect: "none" }} className="hidden-mobile">
             <img src="image/ashoka.png" alt="" width={220} height={220} />
           </div>
 
           <div className="preamble-inner" style={{ position: "relative", zIndex: 10, display: "flex", alignItems: "center", gap: 48, padding: "48px" }}>
-            {/* Accent column */}
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, flexShrink: 0 }} className="preamble-accent">
-              <div style={{ width: 3, height: 60, background: "linear-gradient(to bottom, transparent, #f97316, transparent)", borderRadius: 99 }} />
-              <div style={{ width: 48, height: 48, borderRadius: "50%", border: "1.5px solid rgba(249,115,22,0.4)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <span style={{ fontSize: 22, color: "#f97316" }}>॥</span>
+            {/* Left: content */}
+            <div style={{ display: "flex", alignItems: "center", gap: 24, flex: 1, minWidth: 0 }}>
+              {/* Accent column */}
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, flexShrink: 0 }} className="preamble-accent">
+                <div style={{ width: 3, height: 60, background: "linear-gradient(to bottom, transparent, #f97316, transparent)", borderRadius: 99 }} />
+                <div style={{ width: 48, height: 48, borderRadius: "50%", border: "1.5px solid rgba(249,115,22,0.4)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <span style={{ fontSize: 22, color: "#f97316" }}>॥</span>
+                </div>
+                <div style={{ width: 3, height: 60, background: "linear-gradient(to bottom, transparent, #f97316, transparent)", borderRadius: 99 }} />
               </div>
-              <div style={{ width: 3, height: 60, background: "linear-gradient(to bottom, transparent, #f97316, transparent)", borderRadius: 99 }} />
+
+              {/* Content */}
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
+                  <div className="live-dot" style={{ width: 6, height: 6, borderRadius: "50%", background: "#f97316" }} />
+                  <span className="section-label" style={{ color: "#f97316" }}>Foundational Document</span>
+                </div>
+                <h2 style={{ fontSize: "clamp(22px,3vw,36px)", fontWeight: 700, color: "#fff", marginBottom: 12, lineHeight: 1.2, fontFamily: "var(--font-serif)" }}>
+                  Begin with the Preamble
+                </h2>
+                <p style={{ fontSize: "0.95rem", color: "#a8a29e", lineHeight: 1.7, marginBottom: 16, maxWidth: 520 }}>
+                  {loadingPreamble
+                    ? "Loading Preamble..."
+                    : (preambleData?.simpleExplanation || "A single sentence that defines who we are as a nation. Justice, Liberty, Equality, Fraternity — the four pillars every citizen must know.")}
+                </p>
+                <div style={{ marginBottom: 14, maxWidth: 560 }}>
+                  <p className="preamble-group-label" style={{ marginBottom: 8 }}>Keywords</p>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                    {["Sovereign", "Socialist", "Secular", "Democratic", "Republic"].map((keyword) => (
+                      <span key={keyword} className="inline-flex items-center rounded-full border border-amber-400/25 bg-amber-950/60 px-3.5 py-1.5 text-xs font-semibold text-amber-50 transition hover:border-amber-400/50 hover:bg-amber-900/50">{keyword}</span>
+                    ))}
+                  </div>
+                </div>
+                <div style={{ marginBottom: 20, maxWidth: 560 }}>
+                  <p className="preamble-group-label" style={{ marginBottom: 8 }}>Four Ideals</p>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                    {["Justice", "Liberty", "Equality", "Fraternity"].map((ideal) => (
+                      <span key={ideal} className="inline-flex items-center rounded-full border border-amber-400/25 bg-amber-950/60 px-3.5 py-1.5 text-xs font-semibold text-amber-50 transition hover:border-amber-400/50 hover:bg-amber-900/50">{ideal}</span>
+                    ))}
+                  </div>
+                </div>
+                <div
+                  className="preamble-cta"
+                  style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "12px 24px", borderRadius: 12, fontSize: "0.875rem", fontWeight: 600, background: "#f97316", color: "#fff" }}
+                >
+                  Explore the Preamble
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+              </div>
             </div>
 
-            {/* Content */}
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
-                <div className="live-dot" style={{ width: 6, height: 6, borderRadius: "50%", background: "#f97316" }} />
-                <span className="section-label" style={{ color: "#f97316" }}>Foundational Document</span>
-              </div>
-              <h2 style={{ fontSize: "clamp(22px,3vw,36px)", fontWeight: 700, color: "#fff", marginBottom: 12, lineHeight: 1.2, fontFamily: "var(--font-serif)" }}>
-                Begin with the Preamble
-              </h2>
-              <p style={{ fontSize: "0.95rem", color: "#a8a29e", lineHeight: 1.7, marginBottom: 20, maxWidth: 520 }}>
-                {loadingPreamble
-                  ? "Loading Preamble..."
-                  : (preambleData?.simpleExplanation || "A single sentence that defines who we are as a nation. Justice, Liberty, Equality, Fraternity — the four pillars every citizen must know.")}
-              </p>
-              <blockquote className="preamble-quote" style={{ fontSize: "0.83rem", color: "#78716c", fontStyle: "italic", lineHeight: 1.7, marginBottom: 24, paddingLeft: 16, borderLeft: "2px solid rgba(249,115,22,0.4)" }}>
-                {loadingPreamble
-                  ? "Loading..."
-                  : (preambleData?.officialText || `"WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC…"`)}
-              </blockquote>
-              <div
-                className="preamble-cta"
-                style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "12px 24px", borderRadius: 12, fontSize: "0.875rem", fontWeight: 600, background: "#f97316", color: "#fff" }}
-              >
-                Read the Preamble
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+            {/* Right: manuscript */}
+            <div className="preamble-image -my-6 -mr-6 w-[320px] max-w-full sm:-my-10 sm:-mr-10 sm:w-[380px] lg:-my-12 lg:-mr-14 lg:w-[430px]" style={{ position: "relative", flexShrink: 0 }}>
+              <div className="pointer-events-none absolute -inset-16 -z-10 rounded-full blur-3xl" style={{ background: "radial-gradient(ellipse 42% 42% at 50% 50%, rgba(217,119,6,0.22) 0%, rgba(251,191,36,0.10) 45%, transparent 100%)" }} aria-hidden="true" />
+              <div className="relative aspect-[595/745] rotate-[2.5deg] overflow-hidden rounded-[3px] shadow-[0_18px_50px_rgba(28,15,0,0.30)]">
+                <Image
+                  src="/image/Preamble.png"
+                  alt="Illuminated page from the Constitution of India showing the Preamble"
+                  width={595}
+                  height={745}
+                  unoptimized
+                  priority
+                  className="h-full w-full object-cover"
+                  style={{ transform: "scale(1.06)", mixBlendMode: "normal" }}
+                />
               </div>
             </div>
           </div>
