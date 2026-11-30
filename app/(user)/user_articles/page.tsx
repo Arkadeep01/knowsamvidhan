@@ -48,16 +48,6 @@ function SearchIcon({ className }: { className?: string }) {
   );
 }
 
-function BookmarkIcon({ filled }: { filled: boolean }) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-      fill={filled ? "currentColor" : "none"} stroke="currentColor"
-      strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
-      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-    </svg>
-  );
-}
-
 // ─── Skeleton Card ─────────────────────────────────────────────────────────────
 
 function SkeletonCard() {
@@ -74,15 +64,7 @@ function SkeletonCard() {
 
 // ─── Article Card ──────────────────────────────────────────────────────────────
 
-function ArticleCard({
-  article,
-  bookmarked,
-  onBookmark,
-}: {
-  article: Article;
-  bookmarked: boolean;
-  onBookmark: () => void;
-}) {
+function ArticleCard({ article }: { article: Article }) {
   const router = useRouter();
 
   return (
@@ -96,33 +78,22 @@ function ArticleCard({
       hover:shadow-[0_8px_24px_rgba(0,0,0,0.2)]
       hover:border-[#c48232]
     ">
-      {/* Tag + Bookmark */}
-      <div className="flex items-start justify-between gap-2 mb-1">
+      {/* Tag */}
+      <div className="mb-1">
         <span className="bg-[#fdf3e3] border border-[#e8d4a0] rounded-full
           px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-[#c48232]
           leading-5 shrink-0 max-w-[75%] truncate">
           {article.part.partNumber}
         </span>
-        <button
-          onClick={(e) => { e.stopPropagation(); onBookmark(); }}
-          aria-label={bookmarked ? "Remove bookmark" : "Bookmark article"}
-          className={`shrink-0 w-7 h-7 flex items-center justify-center rounded-full
-            transition-colors duration-150
-            ${bookmarked
-              ? "text-[#c48232] bg-[#fdf3e3]"
-              : "text-[#c9b99a] hover:text-[#c48232] hover:bg-[#fdf3e3]"}`}
-        >
-          <BookmarkIcon filled={bookmarked} />
-        </button>
       </div>
 
-      <p className="font-extrabold text-lg sm:text-xl text-[#1a1208] font-serif leading-tight">
+      <p className="font-extrabold text-lg sm:text-xl text-[#c48232] font-serif leading-tight">
         {article.articleNumber}
       </p>
 
       <p className="font-semibold text-sm text-[#4a3c28]">{article.title}</p>
 
-      <p className="text-xs text-[#7a6a50] leading-relaxed flex-1 line-clamp-2 wrap-break-words overflow-wrap-anywhere">
+      <p className="mt-2 text-xs text-[#7a6a50] leading-relaxed flex-1 line-clamp-2 wrap-break-words overflow-wrap-anywhere">
         {article.shortSummary ?? ""}
       </p>
 
@@ -147,7 +118,6 @@ export default function ArticlesPage() {
   const [activeFilter, setActiveFilter]         = useState("All");
   const [search, setSearch]                     = useState("");
   const [debouncedSearch, setDebouncedSearch]   = useState("");
-  const [bookmarks, setBookmarks]               = useState<Set<string>>(new Set());
   const [articles, setArticles]                 = useState<Article[]>([]);
   const [loading, setLoading]                   = useState(true);
   const [error, setError]                       = useState(false);
@@ -181,20 +151,6 @@ export default function ArticlesPage() {
         setLoading(false);
       });
   }, [debouncedSearch, activeFilter]);
-
-  const toggleBookmark = (num: string) => {
-    setBookmarks((prev) => {
-      const next = new Set(prev);
-  
-      if (next.has(num)) {
-        next.delete(num);
-      } else {
-        next.add(num);
-      }
-  
-      return next;
-    });
-  };
 
   return (
     <>
@@ -311,12 +267,7 @@ export default function ArticlesPage() {
           {!loading && !error && articles.length > 0 && (
             <div className="grid gap-4 md:gap-5 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-3">
               {articles.map((article) => (
-                <ArticleCard
-                  key={article.id}
-                  article={article}
-                  bookmarked={bookmarks.has(article.articleNumber)}
-                  onBookmark={() => toggleBookmark(article.articleNumber)}
-                />
+                <ArticleCard key={article.id} article={article} />
               ))}
             </div>
           )}

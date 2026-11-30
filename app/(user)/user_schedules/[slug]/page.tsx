@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Bookmark, Share2, Tag, ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowLeft, Share2, Tag, ChevronDown, ChevronUp } from "lucide-react";
 import { scheduleEnrichment, type EnrichedTopic, type RichBlock } from "@/data/constitutional/schedule-enrichment";
 
 interface TagDetail { tag: string; detail: string; }
@@ -194,10 +194,6 @@ export default function ScheduleDetailPage() {
                 ))}
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <button className="inline-flex items-center gap-1.5 border border-stone-200 bg-white text-stone-600 text-[13px] font-medium rounded-lg px-3.5 py-2 hover:bg-stone-50 transition-colors">
-                  <Bookmark className="w-4 h-4" />
-                  Save
-                </button>
                 <button className="inline-flex items-center gap-1.5 border border-stone-200 bg-white text-stone-600 text-[13px] font-medium rounded-lg px-3.5 py-2 hover:bg-stone-50 transition-colors">
                   <Share2 className="w-4 h-4" />
                   Share

@@ -22,8 +22,15 @@ export default function CustomCursor() {
             "changeCursor",
           ) === "true";
 
+        const isLoggedIn = Boolean(
+          localStorage.getItem(
+            "user",
+          ),
+        );
+
         setEnabled(
-          isAdmin || userPreference,
+          isLoggedIn &&
+            (isAdmin || userPreference),
         );
       };
 
@@ -34,9 +41,19 @@ export default function CustomCursor() {
       updateCursorState,
     );
 
+    window.addEventListener(
+      "storage",
+      updateCursorState,
+    );
+
     return () => {
       window.removeEventListener(
         "cursor-change",
+        updateCursorState,
+      );
+
+      window.removeEventListener(
+        "storage",
         updateCursorState,
       );
     };

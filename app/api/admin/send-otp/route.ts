@@ -43,7 +43,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       message: "OTP sent",
-      ...(process.env.NODE_ENV !== "production" ? { devOtp: otp } : {}),
     });
   } catch (error) {
     console.error("SEND OTP ERROR:", error);

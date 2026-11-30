@@ -37,16 +37,6 @@ interface Article {
 
 // ─── Icons ─────────────────────────────────────────────────────────────────────
 
-function BookmarkIcon({ filled }: { filled: boolean }) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-      fill={filled ? "currentColor" : "none"} stroke="currentColor"
-      strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
-      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-    </svg>
-  );
-}
-
 function ShareIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
@@ -118,6 +108,80 @@ function ArrowLeftIcon() {
   );
 }
 
+type LegalSegment = {
+  text: string;
+  kind: "body" | "clause" | "subclause" | "subsubclause" | "proviso" | "explanation" | "illustration";
+};
+
+function splitOfficialText(text: string): LegalSegment[] {
+  const boundaries = /(?:^|[.;:]\s+|\[)(\(?\s*(?:\d{1,3}|[a-zA-Z]{1,3}|[ivxlcdm]{1,8})\s*\)|Provided that\b|Explanation\b|Illustrations?\b)/g;
+  const starts: number[] = [0];
+  let match: RegExpExecArray | null;
+
+  while ((match = boundaries.exec(text)) !== null) {
+    const token = match[1];
+    const tokenAt = match.index + match[0].lastIndexOf(token);
+    const start = match[0].startsWith("[") && tokenAt > 0 ? tokenAt - 1 : tokenAt;
+    if (start > 0 && !starts.includes(start)) starts.push(start);
+  }
+
+  return starts
+    .map((start, index) =>
+      text.slice(start, index + 1 < starts.length ? starts[index + 1] : text.length).trim(),
+    )
+    .filter(Boolean)
+    .map((part) => {
+      const leading = part.trimStart().replace(/^\[/, "");
+      if (/^Provided that\b/i.test(leading)) return { text: part, kind: "proviso" as const };
+      if (/^Explanation\b/i.test(leading)) return { text: part, kind: "explanation" as const };
+      if (/^Illustrations?\b/i.test(leading)) return { text: part, kind: "illustration" as const };
+      if (/^\(\s*\d+\s*\)/.test(leading)) return { text: part, kind: "clause" as const };
+      if (/^\(\s*[ivxlcdm]{2,8}\s*\)/i.test(leading)) return { text: part, kind: "subsubclause" as const };
+      if (/^\(\s*[a-zA-Z]{1,3}\s*\)/.test(leading)) return { text: part, kind: "subclause" as const };
+      return { text: part, kind: "body" as const };
+    });
+}
+
+function OfficialText({ text }: { text: string }) {
+  const segments = splitOfficialText(text);
+
+  return (
+    <div className="space-y-3 font-serif text-[13px] leading-[1.75] text-[#2c2216] sm:text-[14px] wrap-break-words overflow-wrap-anywhere">
+      {segments.map((segment, index) => {
+        const indent =
+          segment.kind === "subsubclause"
+            ? "pl-6 sm:pl-10"
+            : segment.kind === "subclause"
+              ? "pl-3 sm:pl-6"
+              : "pl-0";
+
+        if (segment.kind === "explanation") {
+          const label = segment.text.match(/^\[?Explanation\.?\s*[—:-]?\s*/i)?.[0] ?? "";
+          return (
+            <p key={index} className="rounded-lg bg-[#faf7f2] px-3 py-2 text-[12.5px] sm:text-[13.5px]">
+              <strong className="font-bold">{label}</strong>{segment.text.slice(label.length)}
+            </p>
+          );
+        }
+
+        if (segment.kind === "proviso" || segment.kind === "illustration") {
+          return (
+            <p key={index} className={`border-l-2 border-[#c48232] pl-3 text-[#4a3c28] sm:pl-4 ${indent}`}>
+              {segment.text}
+            </p>
+          );
+        }
+
+        return (
+          <p key={index} className={indent}>
+            {segment.text}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
 // ─── Skeleton ──────────────────────────────────────────────────────────────────
 
 function SkeletonDetail() {
@@ -144,7 +208,6 @@ export default function ArticleDetailPage() {
   const [article, setArticle]   = useState<Article | null>(null);
   const [loading, setLoading]   = useState(true);
   const [notFound, setNotFound] = useState(false);
-  const [saved, setSaved]       = useState(false);
 
   useEffect(() => {
     if (!slug) return;
@@ -259,17 +322,6 @@ export default function ArticleDetailPage() {
               {/* Action buttons */}
               <div className="flex items-center gap-2 shrink-0 self-start md:self-center">
                 <button
-                  onClick={() => setSaved(!saved)}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-semibold transition-all duration-150
-                    ${saved
-                      ? "border-[#c48232] bg-[#fdf3e3] text-[#c48232]"
-                      : "border-[#d6c7a8] bg-white text-[#4a3c28] hover:border-[#c48232] hover:text-[#c48232]"
-                    }`}
-                >
-                  <BookmarkIcon filled={saved} />
-                  Save
-                </button>
-                <button
                   onClick={() => navigator.share?.({ title: article.title, url: window.location.href })}
                   className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#d6c7a8] bg-white text-[#4a3c28] text-xs font-semibold hover:border-[#c48232] hover:text-[#c48232] transition-all duration-150"
                 >
@@ -292,15 +344,13 @@ export default function ArticleDetailPage() {
               {/* Official Text */}
               {article.officialText && (
                 <div className="border border-[#e8d4a0] rounded-2xl p-5 sm:p-6 bg-white">
-                  <div className="flex items-center gap-2 mb-3">
+                  <div className="mb-4 flex items-center gap-2 border-b border-[#f0e6d2] pb-3">
                     <BookOpenIcon />
                     <span className="text-[10px] font-bold text-[#c48232] tracking-[1.5px] uppercase">
                       Official Text
                     </span>
                   </div>
-                  <p className="text-sm sm:text-base text-[#1a1208] leading-relaxed font-serif italic wrap-break-words overflow-wrap-anywhere">
-                    &quot;{article.officialText}&quot;
-                  </p>
+                  <OfficialText text={article.officialText} />
                 </div>
               )}
 

@@ -108,11 +108,7 @@ export default function RegisterPage() {
       }
 
       setStep("otp");
-      setMessage(
-        data?.devOtp
-          ? `OTP sent. Dev OTP: ${data.devOtp}`
-          : "OTP sent to your email. Enter it below to finish creating your account."
-      );
+      setMessage("OTP sent to your email. Enter it below to finish creating your account.");
     } finally {
       setSubmitting(false);
     }

@@ -137,42 +137,46 @@ function PartIcon({ icon, color }: { icon: string; color: string }) {
 // ─── Style maps ───────────────────────────────────────────────────────────────
 
 const partStyles: Record<string, { color: string; bg: string; border: string; icon: string }> = {
-  "Part I":     { color: "#f97316", bg: "#fff7ed", border: "#fed7aa", icon: "map" },
-  "Part II":    { color: "#0891b2", bg: "#ecfeff", border: "#a5f3fc", icon: "id" },
-  "Part III":   { color: "#7c3aed", bg: "#f5f3ff", border: "#ddd6fe", icon: "scale" },
-  "Part IV":    { color: "#059669", bg: "#ecfdf5", border: "#a7f3d0", icon: "scroll" },
-  "Part IV-A":  { color: "#dc2626", bg: "#fef2f2", border: "#fecaca", icon: "shield" },
-  "Part V":     { color: "#b45309", bg: "#fffbeb", border: "#fde68a", icon: "pillar" },
-  "Part VI":    { color: "#0891b2", bg: "#ecfeff", border: "#a5f3fc", icon: "pillar" },
-  "Part VII":   { color: "#7c3aed", bg: "#f5f3ff", border: "#ddd6fe", icon: "map" },
-  "Part VIII":  { color: "#f97316", bg: "#fff7ed", border: "#fed7aa", icon: "id" },
-  "Part IX":    { color: "#059669", bg: "#ecfdf5", border: "#a7f3d0", icon: "scale" },
-  "Part IX-A":  { color: "#dc2626", bg: "#fef2f2", border: "#fecaca", icon: "scroll" },
-  "Part IX-B":  { color: "#b45309", bg: "#fffbeb", border: "#fde68a", icon: "shield" },
-  "Part X":     { color: "#f97316", bg: "#fff7ed", border: "#fed7aa", icon: "pillar" },
-  "Part XI":    { color: "#0891b2", bg: "#ecfeff", border: "#a5f3fc", icon: "scale" },
-  "Part XII":   { color: "#7c3aed", bg: "#f5f3ff", border: "#ddd6fe", icon: "scroll" },
-  "Part XIII":  { color: "#059669", bg: "#ecfdf5", border: "#a7f3d0", icon: "map" },
-  "Part XIV":   { color: "#b45309", bg: "#fffbeb", border: "#fde68a", icon: "id" },
-  "Part XV":    { color: "#dc2626", bg: "#fef2f2", border: "#fecaca", icon: "pillar" },
-  "Part XVI":   { color: "#f97316", bg: "#fff7ed", border: "#fed7aa", icon: "scale" },
-  "Part XVII":  { color: "#0891b2", bg: "#ecfeff", border: "#a5f3fc", icon: "scroll" },
-  "Part XVIII": { color: "#7c3aed", bg: "#f5f3ff", border: "#ddd6fe", icon: "shield" },
-  "Part XIX":   { color: "#059669", bg: "#ecfdf5", border: "#a7f3d0", icon: "pillar" },
-  "Part XX":    { color: "#b45309", bg: "#fffbeb", border: "#fde68a", icon: "map" },
-  "Part XXI":   { color: "#dc2626", bg: "#fef2f2", border: "#fecaca", icon: "scale" },
-  "Part XXII":  { color: "#f97316", bg: "#fff7ed", border: "#fed7aa", icon: "scroll" },
+  "Part I":     { color: "#c97a6b", bg: "#fbf1ee", border: "#f1d8d1", icon: "map" },
+  "Part II":    { color: "#5f9a92", bg: "#eff7f5", border: "#d2e7e2", icon: "id" },
+  "Part III":   { color: "#8e7ba8", bg: "#f5f2fa", border: "#ded7ec", icon: "scale" },
+  "Part IV":    { color: "#a98245", bg: "#fbf6eb", border: "#eadfc7", icon: "scroll" },
+  "Part IV-A":  { color: "#b57c82", bg: "#faf1f2", border: "#ebd6d9", icon: "shield" },
+  "Part IVA":   { color: "#b57c82", bg: "#faf1f2", border: "#ebd6d9", icon: "shield" },
+  "Part V":     { color: "#c68a64", bg: "#fbf3ec", border: "#f0dac9", icon: "pillar" },
+  "Part VI":    { color: "#c97a6b", bg: "#fbf1ee", border: "#f1d8d1", icon: "pillar" },
+  "Part VII":   { color: "#5f9a92", bg: "#eff7f5", border: "#d2e7e2", icon: "map" },
+  "Part VIII":  { color: "#8e7ba8", bg: "#f5f2fa", border: "#ded7ec", icon: "id" },
+  "Part IX":    { color: "#a98245", bg: "#fbf6eb", border: "#eadfc7", icon: "scale" },
+  "Part IX-A":  { color: "#b57c82", bg: "#faf1f2", border: "#ebd6d9", icon: "scroll" },
+  "Part IXA":   { color: "#b57c82", bg: "#faf1f2", border: "#ebd6d9", icon: "scroll" },
+  "Part IX-B":  { color: "#c68a64", bg: "#fbf3ec", border: "#f0dac9", icon: "shield" },
+  "Part X":     { color: "#c97a6b", bg: "#fbf1ee", border: "#f1d8d1", icon: "pillar" },
+  "Part XI":    { color: "#5f9a92", bg: "#eff7f5", border: "#d2e7e2", icon: "scale" },
+  "Part XII":   { color: "#8e7ba8", bg: "#f5f2fa", border: "#ded7ec", icon: "scroll" },
+  "Part XIII":  { color: "#a98245", bg: "#fbf6eb", border: "#eadfc7", icon: "map" },
+  "Part XIV":   { color: "#b57c82", bg: "#faf1f2", border: "#ebd6d9", icon: "id" },
+  "Part XV":    { color: "#c68a64", bg: "#fbf3ec", border: "#f0dac9", icon: "pillar" },
+  "Part XVI":   { color: "#c97a6b", bg: "#fbf1ee", border: "#f1d8d1", icon: "scale" },
+  "Part XVII":  { color: "#5f9a92", bg: "#eff7f5", border: "#d2e7e2", icon: "scroll" },
+  "Part XVIII": { color: "#8e7ba8", bg: "#f5f2fa", border: "#ded7ec", icon: "shield" },
+  "Part XIV-A": { color: "#c68a64", bg: "#fbf3ec", border: "#f0dac9", icon: "scale" },
+  "Part XIVA":  { color: "#c68a64", bg: "#fbf3ec", border: "#f0dac9", icon: "scale" },
+  "Part XIX":   { color: "#b57c82", bg: "#faf1f2", border: "#ebd6d9", icon: "pillar" },
+  "Part XX":    { color: "#a98245", bg: "#fbf6eb", border: "#eadfc7", icon: "map" },
+  "Part XXI":   { color: "#c97a6b", bg: "#fbf1ee", border: "#f1d8d1", icon: "scale" },
+  "Part XXII":  { color: "#5f9a92", bg: "#eff7f5", border: "#d2e7e2", icon: "scroll" },
 };
 
-const fallbackStyle = { color: "#78716c", bg: "#f5f5f4", border: "#d6d3d1", icon: "scroll" };
+const fallbackStyle = { color: "#a98245", bg: "#fbf6eb", border: "#eadfc7", icon: "scroll" };
 
 const articleCardPalette = [
-  { color: "#7c3aed", text: "#4c1d95", bg: "#f5f3ff", border: "#ddd6fe", shadow: "rgba(124,58,237,0.18)" },
-  { color: "#0891b2", text: "#155e75", bg: "#ecfeff", border: "#a5f3fc", shadow: "rgba(8,145,178,0.18)" },
-  { color: "#059669", text: "#065f46", bg: "#ecfdf5", border: "#a7f3d0", shadow: "rgba(5,150,105,0.18)" },
-  { color: "#f97316", text: "#9a3412", bg: "#fff7ed", border: "#fed7aa", shadow: "rgba(249,115,22,0.20)" },
-  { color: "#e11d48", text: "#9f1239", bg: "#fff1f2", border: "#fecdd3", shadow: "rgba(225,29,72,0.18)" },
-  { color: "#b45309", text: "#92400e", bg: "#fffbeb", border: "#fde68a", shadow: "rgba(180,83,9,0.18)" },
+  { color: "#7c3aed", text: "#4c1d95", bg: "#f1eefe", border: "#ddd6fe", shadow: "rgba(124,58,237,0.18)" },
+  { color: "#0891b2", text: "#155e75", bg: "#ddfcfe", border: "#a5f3fc", shadow: "rgba(8,145,178,0.18)" },
+  { color: "#059669", text: "#065f46", bg: "#defbed", border: "#a7f3d0", shadow: "rgba(5,150,105,0.18)" },
+  { color: "#f97316", text: "#9a3412", bg: "#fff2e1", border: "#fed7aa", shadow: "rgba(249,115,22,0.20)" },
+  { color: "#e11d48", text: "#9f1239", bg: "#ffeaec", border: "#fecdd3", shadow: "rgba(225,29,72,0.18)" },
+  { color: "#b45309", text: "#92400e", bg: "#fef7d9", border: "#fde68a", shadow: "rgba(180,83,9,0.18)" },
 ];
 
 const amendmentPalette = [
@@ -205,6 +209,54 @@ function getRandomItems<T>(arr: T[], count: number): T[] {
   return [...arr].sort(() => 0.5 - Math.random()).slice(0, count);
 }
 
+function pickDistinctColoredParts(parts: any[], count: number): any[] {
+  const groups = new Map<string, any[]>();
+  parts.forEach((part) => {
+    const color = (partStyles[part.partNumber] ?? fallbackStyle).color;
+    const group = groups.get(color) ?? [];
+    group.push(part);
+    groups.set(color, group);
+  });
+  return getRandomItems([...groups.keys()], count)
+    .map((color) => getRandomItems(groups.get(color) ?? [], 1)[0])
+    .filter(Boolean);
+}
+
+const partDescriptions: Record<string, string> = {
+  "Part I": "Sets out the Union's name and territory and the process for admitting or reorganising States.",
+  "Part II": "Covers citizenship at the Constitution's commencement, migration-related claims and the continuation of citizenship rights.",
+  "Part III": "Guarantees equality before law, civil freedoms and safeguards against discrimination, with judicial remedies.",
+  "Part IV": "Sets out guiding principles for the State on welfare, social order, legal aid and local self-government.",
+  "Part IV-A": "Lists the duties expected of every citizen in the exercise of constitutional rights.",
+  "Part IVA": "Lists the duties expected of every citizen in the exercise of constitutional rights.",
+  "Part V": "Establishes the President and Vice-President, their election, powers and the Union's council of ministers.",
+  "Part VI": "Establishes the framework for State governments, their governors, executives and legislatures.",
+  "Part VIII": "Provides for the administration of Union territories and the President's power to frame regulations for them.",
+  "Part IX": "Creates the Panchayati raj system, defining gram sabhas, elected bodies, reservations and their powers.",
+  "Part IX-A": "Provides for urban local bodies, their composition, reservations, tenure and powers.",
+  "Part IXA": "Provides for urban local bodies, their composition, reservations, tenure and powers.",
+  "Part IX-B": "Provides for co-operative societies as a form of local self-government.",
+  "Part X": "Sets out special administration for scheduled and tribal areas, including autonomous councils.",
+  "Part XI": "Defines the legislative powers of Parliament and State legislatures and their respective subjects.",
+  "Part XII": "Governs public finance, taxation, funds and the sharing of revenue between the Union and the States.",
+  "Part XIII": "Ensures freedom of trade and commerce across States, subject to reasonable restrictions.",
+  "Part XIV": "Covers public services, recruitment, tenure and the working of public service commissions.",
+  "Part XIV-A": "Provides for tribunals to adjudicate service matters and other specified disputes.",
+  "Part XIVA": "Provides for tribunals to adjudicate service matters and other specified disputes.",
+  "Part XV": "Establishes the Election Commission and the framework for free and fair elections.",
+  "Part XVI": "Provides reserved representation for Scheduled Castes, Scheduled Tribes and other communities in legislatures.",
+  "Part XVII": "Deals with official languages, inter-State communication and safeguards for linguistic minorities.",
+  "Part XVIII": "Sets out emergency provisions and their effect on rights and governance.",
+  "Part XIX": "Covers immunities of constitutional officeholders, privileges and miscellaneous protections.",
+  "Part XX": "Sets out the procedure for amending the Constitution.",
+  "Part XXI": "Contains temporary and special provisions for particular States and transitional arrangements.",
+  "Part XXII": "Contains the short title, commencement, authoritative Hindi text and repeal provisions.",
+};
+
+function getPartDescription(part: any): string {
+  return partDescriptions[part.partNumber] ?? "";
+}
+
 function articleNumberToSlug(articleNumber: string): string {
   return articleNumber.toLowerCase().replace(/\s+/g, "-");
 }
@@ -227,6 +279,28 @@ function CardSkeleton() {
       <div className="h-px bg-stone-100 mb-3" />
       <div className="h-3 bg-stone-100 rounded mb-1 w-full" />
       <div className="h-3 bg-stone-100 rounded w-2/3" />
+    </div>
+  );
+}
+
+function PartCardSkeleton({ index }: { index: number }) {
+  const tones = ["#fbf1ee", "#eff7f5", "#f5f2fa", "#fbf6eb", "#faf1f2", "#fbf3ec"];
+  const borders = ["#f1d8d1", "#d2e7e2", "#ded7ec", "#eadfc7", "#ebd6d9", "#f0dac9"];
+  const accents = ["#c97a6b", "#5f9a92", "#8e7ba8", "#a98245", "#b57c82", "#c68a64"];
+  const tone = tones[index % tones.length];
+  const accent = accents[index % accents.length];
+  return (
+    <div className="animate-pulse" style={{ position: "relative", overflow: "hidden", background: "#fffdfa", border: `1px solid ${borders[index % borders.length]}`, borderRadius: 16, padding: "13px 15px 13px 20px", height: 184 }}>
+      <div aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: accent, borderTopLeftRadius: 16, borderBottomLeftRadius: 16 }} />
+      <div className="flex items-center justify-between mb-2">
+        <div className="w-[30px] h-[30px] rounded-lg" style={{ background: tone }} />
+        <div className="w-16 h-5 rounded-full" style={{ background: tone }} />
+      </div>
+      <div className="h-3 rounded mb-2 w-3/4" style={{ background: tone }} />
+      <div className="h-3 rounded mb-2 w-1/2" style={{ background: tone }} />
+      <div className="h-px mb-2" style={{ background: tone }} />
+      <div className="h-2 rounded mb-1 w-full" style={{ background: tone }} />
+      <div className="h-2 rounded w-2/3" style={{ background: tone }} />
     </div>
   );
 }
@@ -308,8 +382,8 @@ export default function Hero() {
 
   useEffect(() => {
     if (parts.length === 0) return;
-    setDisplayParts(getRandomItems(parts, 6));
-    const id = setInterval(() => setDisplayParts(getRandomItems(parts, 6)), 5 * 60 * 1000);
+    setDisplayParts(pickDistinctColoredParts(parts, 6));
+    const id = setInterval(() => setDisplayParts(pickDistinctColoredParts(parts, 6)), 5 * 60 * 1000);
     return () => clearInterval(id);
   }, [parts]);
 
@@ -380,7 +454,7 @@ export default function Hero() {
 
         /* Part cards */
         .part-card { transition: all 0.22s cubic-bezier(.4,0,.2,1); cursor:pointer; }
-        .part-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.11); border-color: #c48232 !important; }
+        .part-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(120,72,20,0.18); border-color: var(--card-accent, #b45309) !important; }
         .part-card:hover .part-arrow { transform: translateX(4px); }
         .part-arrow { transition: transform 0.2s ease; }
 
@@ -407,6 +481,53 @@ export default function Hero() {
         .preamble-cta { transition: background 0.18s ease; }
         .preamble-group-label { font-size:0.62rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#d8a24a; }
         .preamble-image { flex-shrink:0; }
+        .preamble-manuscript {
+          transform:rotate(6deg);
+          box-shadow: 0 18px 50px rgba(28,15,0,0.30), 0 0 28px rgba(251,191,36,0.18), inset 0 0 18px rgba(253,224,130,0.10);
+        }
+        .preamble-glow-outer, .preamble-glow, .preamble-glow-inner,
+        .preamble-glow-corners, .preamble-sparks {
+          position:absolute; z-index:0; pointer-events:none; border-radius:9999px;
+        }
+        .preamble-glow-outer {
+          inset:-40px; filter:blur(48px);
+          background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(251,146,60,0.12) 0%, rgba(249,115,22,0.14) 45%, rgba(252,211,77,0.24) 68%, rgba(245,158,11,0.10) 84%, transparent 100%);
+        }
+        .preamble-glow {
+          inset:-28px; filter:blur(40px);
+          background: radial-gradient(ellipse 56% 56% at 50% 50%, rgba(253,224,130,0.10) 0%, rgba(251,191,36,0.16) 50%, rgba(254,240,138,0.34) 74%, rgba(251,146,60,0.16) 88%, transparent 100%);
+        }
+        .preamble-glow-inner {
+          inset:-12px; filter:blur(26px);
+          background: radial-gradient(ellipse 58% 58% at 50% 50%, transparent 54%, rgba(254,240,138,0.26) 76%, rgba(251,191,36,0.20) 86%, transparent 100%);
+        }
+        .preamble-glow-corners {
+          inset:-24px; filter:blur(26px);
+          background:
+            radial-gradient(circle 90px at 14% 14%, rgba(255,236,170,0.20), transparent 100%),
+            radial-gradient(circle 84px at 88% 18%, rgba(253,208,110,0.18), transparent 100%),
+            radial-gradient(circle 96px at 12% 86%, rgba(251,191,36,0.16), transparent 100%),
+            radial-gradient(circle 88px at 86% 84%, rgba(255,224,140,0.20), transparent 100%);
+        }
+        .preamble-sparks {
+          inset:-28px; filter:blur(1px);
+          background:
+            radial-gradient(circle 2px at 9% 20%, rgba(255,236,170,0.85), transparent 100%),
+            radial-gradient(circle 3px at 18% 9%, rgba(255,214,130,0.70), transparent 100%),
+            radial-gradient(circle 2px at 91% 28%, rgba(255,230,150,0.80), transparent 100%),
+            radial-gradient(circle 2px at 80% 7%, rgba(255,220,140,0.60), transparent 100%),
+            radial-gradient(circle 3px at 7% 60%, rgba(253,208,110,0.70), transparent 100%),
+            radial-gradient(circle 2px at 94% 70%, rgba(255,236,170,0.75), transparent 100%),
+            radial-gradient(circle 2px at 20% 93%, rgba(255,220,140,0.60), transparent 100%),
+            radial-gradient(circle 3px at 72% 95%, rgba(253,224,130,0.65), transparent 100%);
+        }
+        @media (max-width:640px) {
+          .preamble-manuscript { transform:rotate(3deg); }
+          .preamble-glow-outer { filter:blur(48px); opacity:0.85; }
+          .preamble-glow { filter:blur(40px); opacity:0.9; }
+          .preamble-glow-inner { filter:blur(26px); opacity:0.85; }
+          .preamble-glow-corners { filter:blur(24px); opacity:0.8; }
+        }
 
         /* See all link */
         .see-all { transition: all 0.18s ease; }
@@ -421,7 +542,7 @@ export default function Hero() {
         .hero-book { width:440px; }
         .hero-container { padding:80px 40px; }
         .hero-h1   { font-size:72px; }
-        .parts-grid        { display:grid; grid-template-columns:repeat(3,1fr); }
+        .parts-grid        { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:174px; }
         .articles-grid     { display:grid; grid-template-columns:repeat(3,1fr); }
         .amendments-grid   { display:grid; grid-template-columns:repeat(4,1fr); }
         .preamble-inner    { flex-direction:row; }
@@ -442,7 +563,7 @@ export default function Hero() {
           .hero-grid { flex-direction:column !important; gap:32px; }
           .hero-h1 { font-size:46px !important; }
           .hero-book { width:280px !important; }
-          .parts-grid { grid-template-columns:repeat(2,1fr) !important; }
+          .parts-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
           .articles-grid { grid-template-columns:repeat(2,1fr) !important; }
           .amendments-grid { grid-template-columns:repeat(2,1fr) !important; }
           .preamble-inner { flex-direction:column !important; gap:24px !important; }
@@ -461,7 +582,7 @@ export default function Hero() {
           .hidden-mobile { display:none !important; }
           .hero-watermark { font-size:1.5rem; }
           .preamble-inner { padding:20px 16px !important; }
-          .parts-grid { grid-template-columns:1fr !important; }
+          .parts-grid { grid-template-columns:minmax(0,1fr) !important; }
           .articles-grid { grid-template-columns:1fr !important; }
           .amendments-grid { grid-template-columns:1fr !important; }
           .hero-stats { flex-direction:column !important; gap:12px !important; }
@@ -680,9 +801,13 @@ export default function Hero() {
             </div>
 
             {/* Right: manuscript */}
-            <div className="preamble-image -my-6 -mr-6 w-[320px] max-w-full sm:-my-10 sm:-mr-10 sm:w-[380px] lg:-my-12 lg:-mr-14 lg:w-[430px]" style={{ position: "relative", flexShrink: 0 }}>
-              <div className="pointer-events-none absolute -inset-16 -z-10 rounded-full blur-3xl" style={{ background: "radial-gradient(ellipse 42% 42% at 50% 50%, rgba(217,119,6,0.22) 0%, rgba(251,191,36,0.10) 45%, transparent 100%)" }} aria-hidden="true" />
-              <div className="relative aspect-[595/745] rotate-[2.5deg] overflow-hidden rounded-[3px] shadow-[0_18px_50px_rgba(28,15,0,0.30)]">
+            <div className="preamble-image w-[200px] max-w-full sm:w-[230px] lg:w-[265px]" style={{ position: "relative", flexShrink: 0, alignSelf: "center" }}>
+              <div className="preamble-glow-outer" aria-hidden="true" />
+              <div className="preamble-glow" aria-hidden="true" />
+              <div className="preamble-glow-inner" aria-hidden="true" />
+              <div className="preamble-glow-corners" aria-hidden="true" />
+              <div className="preamble-sparks" aria-hidden="true" />
+              <div className="preamble-manuscript relative z-10 aspect-[595/745] overflow-hidden rounded-[3px]">
                 <Image
                   src="/image/Preamble.png"
                   alt="Illuminated page from the Constitution of India showing the Preamble"
@@ -702,21 +827,21 @@ export default function Hero() {
       {/* ══════════════════════════════════════════
            BROWSE BY PARTS
       ══════════════════════════════════════════ */}
-      <section className="section-wrap" style={{ maxWidth: "100%", padding: "64px 32px 16px" }}>
-        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 32, gap: 16, flexWrap: "wrap" }}>
+      <section className="section-wrap" style={{ maxWidth: "100%", padding: "7px 20px 16px" }}>
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 18, gap: 12, flexWrap: "wrap" }}>
           <div>
-            <p className="section-label" style={{ color: "#f97316", marginBottom: 8 }}>Chapters</p>
-            <h2 style={{ fontSize: "clamp(22px,3vw,30px)", fontWeight: 700, color: "#1c1917", lineHeight: 1.2, fontFamily: "var(--font-serif)", margin: 0 }}>
+            <p className="section-label" style={{ color: "#b45309", fontSize: 8, marginBottom: 4 }}>CHAPTERS</p>
+            <h2 style={{ fontSize: "clamp(20px,2vw,22px)", fontWeight: 700, color: "#1c1917", lineHeight: 1.15, fontFamily: "var(--font-serif)", margin: 0 }}>
               Browse by Parts
             </h2>
-            <p style={{ fontSize: "0.875rem", color: "#a8a29e", marginTop: 6 }}>
-              The Constitution is organised into 22 Parts. Pick a chapter.
+            <p style={{ fontSize: "0.625rem", color: "#8a7355", lineHeight: 1.4, marginTop: 4 }}>
+              The Constitution is organised into 25 Parts. Pick a chapter.
             </p>
           </div>
           <button
             onClick={() => router.push("/user_parts")}
             className="see-all"
-            style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.875rem", fontWeight: 600, color: "#78716c", whiteSpace: "nowrap", background: "none", border: "none", cursor: "pointer", transition: "color 0.18s" }}
+            style={{ display: "flex", alignItems: "center", gap: 5, fontSize: "0.625rem", fontWeight: 700, color: "#76552d", whiteSpace: "nowrap", background: "#f5eee3", border: "1px solid #eee3d1", borderRadius: 999, cursor: "pointer", transition: "color 0.18s", padding: "5px 9px" }}
           >
             View all Parts
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -725,33 +850,51 @@ export default function Hero() {
           </button>
         </div>
 
-        <div className="parts-grid" style={{ gap: 16 }}>
+        <div className="parts-grid" style={{ gap: 14 }}>
           {loadingParts
-            ? Array.from({ length: 6 }).map((_, i) => <CardSkeleton key={i} />)
+            ? Array.from({ length: 6 }).map((_, i) => <PartCardSkeleton key={i} index={i} />)
             : displayParts.map((p) => {
                 const style = partStyles[p.partNumber] ?? fallbackStyle;
+                const description = getPartDescription(p);
                 return (
                   <div
                     key={p.id}
                     className="part-card"
-                    style={{ background: "#fff", borderRadius: 16, padding: "20px 24px", border: "1px solid #c58428" }}
+                    style={{
+                      position: "relative",
+                      overflow: "hidden",
+                      background: "#fffdfa",
+                      borderRadius: 16,
+                      padding: "13px 15px 13px 20px",
+                      border: `1px solid ${style.border}`,
+                      height: 184,
+                      display: "flex",
+                      flexDirection: "column",
+                      boxShadow: "0 1px 2px rgba(28,15,0,0.025)",
+                      "--card-accent": style.color,
+                    } as CSSProperties}
                     onClick={() => router.push(`/user_parts/${p.id}`)}
                   >
-                    <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 16 }}>
-                      <div style={{ width: 40, height: 40, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", background: style.bg, border: `1px solid ${style.border}` }}>
+                    <div aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: style.color, borderTopLeftRadius: 16, borderBottomLeftRadius: 16 }} />
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
+                      <div style={{ width: 30, height: 30, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", background: style.bg, border: `1px solid ${style.border}` }}>
                         <PartIcon icon={style.icon} color={style.color} />
                       </div>
-                      <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", padding: "4px 10px", borderRadius: 999, color: style.color, background: style.bg, border: `1px solid ${style.border}` }}>
+                      <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.04em", padding: "3px 8px", borderRadius: 999, color: style.color, background: style.bg, border: `1px solid ${style.border}` }}>
                         {p.partNumber}
                       </span>
                     </div>
-                    <h3 style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#1c1917", marginBottom: 4, lineHeight: 1.35 }}>{p.title}</h3>
-                    <p style={{ fontSize: "0.75rem", color: "#a8a29e", marginBottom: 12 }}>{p.range}</p>
-                    <div style={{ height: 1, background: "#f5f5f4", marginBottom: 12 }} />
-                    <p style={{ fontSize: "0.75rem", color: "#78716c", lineHeight: 1.6, marginBottom: 16, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-                      {p.description}
-                    </p>
-                    <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: "0.75rem", fontWeight: 600, color: style.color }}>
+                    <h3 style={{ fontSize: "0.6875rem", fontWeight: 700, color: "#1c1917", margin: "0 0 2px", lineHeight: 1.28, minHeight: 28, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", textTransform: "uppercase" }}>{p.title}</h3>
+                    <span title={p.range} style={{ alignSelf: "flex-start", flexShrink: 0, maxWidth: "100%", fontSize: "0.625rem", fontFamily: "var(--font-serif)", fontWeight: 600, color: style.color, background: style.bg, border: `1px solid ${style.border}`, borderRadius: 6, padding: "2px 7px", marginBottom: 7, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      {p.range}
+                    </span>
+                    <div style={{ height: 1, flexShrink: 0, background: style.color, marginBottom: 7, opacity: 0.4 }} />
+                    {description && (
+                      <p style={{ fontSize: "0.625rem", color: "#6f5c45", lineHeight: 1.4, margin: "0 0 8px", minHeight: 28, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                        {description}
+                      </p>
+                    )}
+                    <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: "0.625rem", fontWeight: 700, color: style.color, marginTop: "auto" }}>
                       Explore
                       <svg className="part-arrow" width="13" height="13" viewBox="0 0 14 14" fill="none">
                         <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

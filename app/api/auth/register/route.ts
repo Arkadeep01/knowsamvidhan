@@ -82,7 +82,6 @@ export async function POST(req: Request) {
     return NextResponse.json({
       message: "Verification OTP sent to your email",
       requiresOtp: true,
-      ...(process.env.NODE_ENV !== "production" ? { devOtp: otp } : {}),
     });
 
   } catch (error) {
