@@ -137,46 +137,77 @@ function PartIcon({ icon, color }: { icon: string; color: string }) {
 // ─── Style maps ───────────────────────────────────────────────────────────────
 
 const partStyles: Record<string, { color: string; bg: string; border: string; icon: string }> = {
-  "Part I":     { color: "#c97a6b", bg: "#fbf1ee", border: "#f1d8d1", icon: "map" },
-  "Part II":    { color: "#5f9a92", bg: "#eff7f5", border: "#d2e7e2", icon: "id" },
-  "Part III":   { color: "#8e7ba8", bg: "#f5f2fa", border: "#ded7ec", icon: "scale" },
-  "Part IV":    { color: "#a98245", bg: "#fbf6eb", border: "#eadfc7", icon: "scroll" },
-  "Part IV-A":  { color: "#b57c82", bg: "#faf1f2", border: "#ebd6d9", icon: "shield" },
-  "Part IVA":   { color: "#b57c82", bg: "#faf1f2", border: "#ebd6d9", icon: "shield" },
-  "Part V":     { color: "#c68a64", bg: "#fbf3ec", border: "#f0dac9", icon: "pillar" },
-  "Part VI":    { color: "#c97a6b", bg: "#fbf1ee", border: "#f1d8d1", icon: "pillar" },
-  "Part VII":   { color: "#5f9a92", bg: "#eff7f5", border: "#d2e7e2", icon: "map" },
-  "Part VIII":  { color: "#8e7ba8", bg: "#f5f2fa", border: "#ded7ec", icon: "id" },
-  "Part IX":    { color: "#a98245", bg: "#fbf6eb", border: "#eadfc7", icon: "scale" },
-  "Part IX-A":  { color: "#b57c82", bg: "#faf1f2", border: "#ebd6d9", icon: "scroll" },
-  "Part IXA":   { color: "#b57c82", bg: "#faf1f2", border: "#ebd6d9", icon: "scroll" },
-  "Part IX-B":  { color: "#c68a64", bg: "#fbf3ec", border: "#f0dac9", icon: "shield" },
-  "Part X":     { color: "#c97a6b", bg: "#fbf1ee", border: "#f1d8d1", icon: "pillar" },
-  "Part XI":    { color: "#5f9a92", bg: "#eff7f5", border: "#d2e7e2", icon: "scale" },
-  "Part XII":   { color: "#8e7ba8", bg: "#f5f2fa", border: "#ded7ec", icon: "scroll" },
-  "Part XIII":  { color: "#a98245", bg: "#fbf6eb", border: "#eadfc7", icon: "map" },
-  "Part XIV":   { color: "#b57c82", bg: "#faf1f2", border: "#ebd6d9", icon: "id" },
-  "Part XV":    { color: "#c68a64", bg: "#fbf3ec", border: "#f0dac9", icon: "pillar" },
-  "Part XVI":   { color: "#c97a6b", bg: "#fbf1ee", border: "#f1d8d1", icon: "scale" },
-  "Part XVII":  { color: "#5f9a92", bg: "#eff7f5", border: "#d2e7e2", icon: "scroll" },
-  "Part XVIII": { color: "#8e7ba8", bg: "#f5f2fa", border: "#ded7ec", icon: "shield" },
-  "Part XIV-A": { color: "#c68a64", bg: "#fbf3ec", border: "#f0dac9", icon: "scale" },
-  "Part XIVA":  { color: "#c68a64", bg: "#fbf3ec", border: "#f0dac9", icon: "scale" },
-  "Part XIX":   { color: "#b57c82", bg: "#faf1f2", border: "#ebd6d9", icon: "pillar" },
-  "Part XX":    { color: "#a98245", bg: "#fbf6eb", border: "#eadfc7", icon: "map" },
-  "Part XXI":   { color: "#c97a6b", bg: "#fbf1ee", border: "#f1d8d1", icon: "scale" },
-  "Part XXII":  { color: "#5f9a92", bg: "#eff7f5", border: "#d2e7e2", icon: "scroll" },
+  "Part I":     { color: "#f97316", bg: "#fff7ed", border: "#fed7aa", icon: "map" },
+  "Part II":    { color: "#7c3aed", bg: "#f3e8ff", border: "#ddd6fe", icon: "id" },
+  "Part III":   { color: "#0d9488", bg: "#ccfbf1", border: "#99f6e4", icon: "scale" },
+  "Part IV":    { color: "#047857", bg: "#d1fae5", border: "#a7f3d0", icon: "scroll" },
+  "Part IV-A":  { color: "#c2410c", bg: "#fff1e8", border: "#fecaca", icon: "shield" },
+  "Part V":     { color: "#b45309", bg: "#fffbeb", border: "#fde68a", icon: "pillar" },
+  "Part VI":    { color: "#7c3aed", bg: "#f3e8ff", border: "#ddd6fe", icon: "pillar" },
+  "Part VII":   { color: "#0d9488", bg: "#ccfbf1", border: "#99f6e4", icon: "map" },
+  "Part VIII":  { color: "#f97316", bg: "#fff7ed", border: "#fed7aa", icon: "id" },
+  "Part IX":    { color: "#047857", bg: "#d1fae5", border: "#a7f3d0", icon: "scale" },
+  "Part IX-A":  { color: "#c2410c", bg: "#fff1e8", border: "#fecaca", icon: "scroll" },
+  "Part IX-B":  { color: "#b45309", bg: "#fffbeb", border: "#fde68a", icon: "shield" },
+  "Part X":     { color: "#f97316", bg: "#fff7ed", border: "#fed7aa", icon: "pillar" },
+  "Part XI":    { color: "#7c3aed", bg: "#f3e8ff", border: "#ddd6fe", icon: "scale" },
+  "Part XII":   { color: "#0d9488", bg: "#ccfbf1", border: "#99f6e4", icon: "scroll" },
+  "Part XIII":  { color: "#047857", bg: "#d1fae5", border: "#a7f3d0", icon: "map" },
+  "Part XIV":   { color: "#b45309", bg: "#fffbeb", border: "#fde68a", icon: "id" },
+  "Part XV":    { color: "#c2410c", bg: "#fff1e8", border: "#fecaca", icon: "pillar" },
+  "Part XVI":   { color: "#f97316", bg: "#fff7ed", border: "#fed7aa", icon: "scale" },
+  "Part XVII":  { color: "#7c3aed", bg: "#f3e8ff", border: "#ddd6fe", icon: "scroll" },
+  "Part XVIII": { color: "#0d9488", bg: "#ccfbf1", border: "#99f6e4", icon: "shield" },
+  "Part XIX":   { color: "#047857", bg: "#d1fae5", border: "#a7f3d0", icon: "pillar" },
+  "Part XX":    { color: "#b45309", bg: "#fffbeb", border: "#fde68a", icon: "map" },
+  "Part XXI":   { color: "#c2410c", bg: "#fff1e8", border: "#fecaca", icon: "scale" },
+  "Part XXII":  { color: "#f97316", bg: "#fff7ed", border: "#fed7aa", icon: "scroll" },
 };
 
-const fallbackStyle = { color: "#a98245", bg: "#fbf6eb", border: "#eadfc7", icon: "scroll" };
+const fallbackStyle = { color: "#14b8a6", bg: "#f0fdfa", border: "#99f6e4", icon: "id" };
+
+const partDescriptions: Record<string, string> = {
+  "Part I": "Sets out the Union's name and territory and the process for admitting or reorganising States.",
+  "Part II": "Covers citizenship at the Constitution's commencement, migration-related claims and the continuation of citizenship rights.",
+  "Part III": "Guarantees equality before law, civil freedoms and safeguards against discrimination, with judicial remedies.",
+  "Part IV": "Sets out guiding principles for the State on welfare, social order, legal aid and local self-government.",
+  "Part IV-A": "Lists the duties expected of every citizen in the exercise of constitutional rights.",
+  "Part IVA": "Lists the duties expected of every citizen in the exercise of constitutional rights.",
+  "Part V": "Establishes the President and Vice-President, their election, powers and the Union's council of ministers.",
+  "Part VI": "Establishes the framework for State governments, their governors, executives and legislatures.",
+  "Part VIII": "Provides for the administration of Union territories and the President's power to frame regulations for them.",
+  "Part IX": "Creates the Panchayati raj system, defining gram sabhas, elected bodies, reservations and their powers.",
+  "Part IX-A": "Provides for urban local bodies, their composition, reservations, tenure and powers.",
+  "Part IXA": "Provides for urban local bodies, their composition, reservations, tenure and powers.",
+  "Part IX-B": "Provides for co-operative societies as a form of local self-government.",
+  "Part X": "Sets out special administration for scheduled and tribal areas, including autonomous councils.",
+  "Part XI": "Defines the legislative powers of Parliament and State legislatures and their respective subjects.",
+  "Part XII": "Governs public finance, taxation, funds and the sharing of revenue between the Union and the States.",
+  "Part XIII": "Ensures freedom of trade and commerce across States, subject to reasonable restrictions.",
+  "Part XIV": "Covers public services, recruitment, tenure and the working of public service commissions.",
+  "Part XIV-A": "Provides for tribunals to adjudicate service matters and other specified disputes.",
+  "Part XIVA": "Provides for tribunals to adjudicate service matters and other specified disputes.",
+  "Part XV": "Establishes the Election Commission and the framework for free and fair elections.",
+  "Part XVI": "Provides reserved representation for Scheduled Castes, Scheduled Tribes and other communities in legislatures.",
+  "Part XVII": "Deals with official languages, inter-State communication and safeguards for linguistic minorities.",
+  "Part XVIII": "Sets out emergency provisions and their effect on rights and governance.",
+  "Part XIX": "Covers immunities of constitutional officeholders, privileges and miscellaneous protections.",
+  "Part XX": "Sets out the procedure for amending the Constitution.",
+  "Part XXI": "Contains temporary and special provisions for particular States and transitional arrangements.",
+  "Part XXII": "Contains the short title, commencement, authoritative Hindi text and repeal provisions.",
+};
+
+function getPartDescription(part: any): string {
+  return partDescriptions[part.partNumber] ?? "";
+}
 
 const articleCardPalette = [
-  { color: "#7c3aed", text: "#4c1d95", bg: "#f1eefe", border: "#ddd6fe", shadow: "rgba(124,58,237,0.18)" },
-  { color: "#0891b2", text: "#155e75", bg: "#ddfcfe", border: "#a5f3fc", shadow: "rgba(8,145,178,0.18)" },
-  { color: "#059669", text: "#065f46", bg: "#defbed", border: "#a7f3d0", shadow: "rgba(5,150,105,0.18)" },
-  { color: "#f97316", text: "#9a3412", bg: "#fff2e1", border: "#fed7aa", shadow: "rgba(249,115,22,0.20)" },
-  { color: "#e11d48", text: "#9f1239", bg: "#ffeaec", border: "#fecdd3", shadow: "rgba(225,29,72,0.18)" },
-  { color: "#b45309", text: "#92400e", bg: "#fef7d9", border: "#fde68a", shadow: "rgba(180,83,9,0.18)" },
+  { color: "#7c3aed", text: "#4c1d95", bg: "#f5f3ff", border: "#ddd6fe", shadow: "rgba(124,58,237,0.18)" },
+  { color: "#0891b2", text: "#155e75", bg: "#ecfeff", border: "#a5f3fc", shadow: "rgba(8,145,178,0.18)" },
+  { color: "#059669", text: "#065f46", bg: "#ecfdf5", border: "#a7f3d0", shadow: "rgba(5,150,105,0.18)" },
+  { color: "#f97316", text: "#9a3412", bg: "#fff7ed", border: "#fed7aa", shadow: "rgba(249,115,22,0.20)" },
+  { color: "#e11d48", text: "#9f1239", bg: "#fff1f2", border: "#fecdd3", shadow: "rgba(225,29,72,0.18)" },
+  { color: "#b45309", text: "#92400e", bg: "#fffbeb", border: "#fde68a", shadow: "rgba(180,83,9,0.18)" },
 ];
 
 const amendmentPalette = [
@@ -222,41 +253,6 @@ function pickDistinctColoredParts(parts: any[], count: number): any[] {
     .filter(Boolean);
 }
 
-const partDescriptions: Record<string, string> = {
-  "Part I": "Sets out the Union's name and territory and the process for admitting or reorganising States.",
-  "Part II": "Covers citizenship at the Constitution's commencement, migration-related claims and the continuation of citizenship rights.",
-  "Part III": "Guarantees equality before law, civil freedoms and safeguards against discrimination, with judicial remedies.",
-  "Part IV": "Sets out guiding principles for the State on welfare, social order, legal aid and local self-government.",
-  "Part IV-A": "Lists the duties expected of every citizen in the exercise of constitutional rights.",
-  "Part IVA": "Lists the duties expected of every citizen in the exercise of constitutional rights.",
-  "Part V": "Establishes the President and Vice-President, their election, powers and the Union's council of ministers.",
-  "Part VI": "Establishes the framework for State governments, their governors, executives and legislatures.",
-  "Part VIII": "Provides for the administration of Union territories and the President's power to frame regulations for them.",
-  "Part IX": "Creates the Panchayati raj system, defining gram sabhas, elected bodies, reservations and their powers.",
-  "Part IX-A": "Provides for urban local bodies, their composition, reservations, tenure and powers.",
-  "Part IXA": "Provides for urban local bodies, their composition, reservations, tenure and powers.",
-  "Part IX-B": "Provides for co-operative societies as a form of local self-government.",
-  "Part X": "Sets out special administration for scheduled and tribal areas, including autonomous councils.",
-  "Part XI": "Defines the legislative powers of Parliament and State legislatures and their respective subjects.",
-  "Part XII": "Governs public finance, taxation, funds and the sharing of revenue between the Union and the States.",
-  "Part XIII": "Ensures freedom of trade and commerce across States, subject to reasonable restrictions.",
-  "Part XIV": "Covers public services, recruitment, tenure and the working of public service commissions.",
-  "Part XIV-A": "Provides for tribunals to adjudicate service matters and other specified disputes.",
-  "Part XIVA": "Provides for tribunals to adjudicate service matters and other specified disputes.",
-  "Part XV": "Establishes the Election Commission and the framework for free and fair elections.",
-  "Part XVI": "Provides reserved representation for Scheduled Castes, Scheduled Tribes and other communities in legislatures.",
-  "Part XVII": "Deals with official languages, inter-State communication and safeguards for linguistic minorities.",
-  "Part XVIII": "Sets out emergency provisions and their effect on rights and governance.",
-  "Part XIX": "Covers immunities of constitutional officeholders, privileges and miscellaneous protections.",
-  "Part XX": "Sets out the procedure for amending the Constitution.",
-  "Part XXI": "Contains temporary and special provisions for particular States and transitional arrangements.",
-  "Part XXII": "Contains the short title, commencement, authoritative Hindi text and repeal provisions.",
-};
-
-function getPartDescription(part: any): string {
-  return partDescriptions[part.partNumber] ?? "";
-}
-
 function articleNumberToSlug(articleNumber: string): string {
   return articleNumber.toLowerCase().replace(/\s+/g, "-");
 }
@@ -279,28 +275,6 @@ function CardSkeleton() {
       <div className="h-px bg-stone-100 mb-3" />
       <div className="h-3 bg-stone-100 rounded mb-1 w-full" />
       <div className="h-3 bg-stone-100 rounded w-2/3" />
-    </div>
-  );
-}
-
-function PartCardSkeleton({ index }: { index: number }) {
-  const tones = ["#fbf1ee", "#eff7f5", "#f5f2fa", "#fbf6eb", "#faf1f2", "#fbf3ec"];
-  const borders = ["#f1d8d1", "#d2e7e2", "#ded7ec", "#eadfc7", "#ebd6d9", "#f0dac9"];
-  const accents = ["#c97a6b", "#5f9a92", "#8e7ba8", "#a98245", "#b57c82", "#c68a64"];
-  const tone = tones[index % tones.length];
-  const accent = accents[index % accents.length];
-  return (
-    <div className="animate-pulse" style={{ position: "relative", overflow: "hidden", background: "#fffdfa", border: `1px solid ${borders[index % borders.length]}`, borderRadius: 16, padding: "13px 15px 13px 20px", height: 184 }}>
-      <div aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: accent, borderTopLeftRadius: 16, borderBottomLeftRadius: 16 }} />
-      <div className="flex items-center justify-between mb-2">
-        <div className="w-[30px] h-[30px] rounded-lg" style={{ background: tone }} />
-        <div className="w-16 h-5 rounded-full" style={{ background: tone }} />
-      </div>
-      <div className="h-3 rounded mb-2 w-3/4" style={{ background: tone }} />
-      <div className="h-3 rounded mb-2 w-1/2" style={{ background: tone }} />
-      <div className="h-px mb-2" style={{ background: tone }} />
-      <div className="h-2 rounded mb-1 w-full" style={{ background: tone }} />
-      <div className="h-2 rounded w-2/3" style={{ background: tone }} />
     </div>
   );
 }
@@ -454,7 +428,7 @@ export default function Hero() {
 
         /* Part cards */
         .part-card { transition: all 0.22s cubic-bezier(.4,0,.2,1); cursor:pointer; }
-        .part-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(120,72,20,0.18); border-color: var(--card-accent, #b45309) !important; }
+        .part-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.11); border-color: #c48232 !important; }
         .part-card:hover .part-arrow { transform: translateX(4px); }
         .part-arrow { transition: transform 0.2s ease; }
 
@@ -542,7 +516,7 @@ export default function Hero() {
         .hero-book { width:440px; }
         .hero-container { padding:80px 40px; }
         .hero-h1   { font-size:72px; }
-        .parts-grid        { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:174px; }
+        .parts-grid        { display:grid; grid-template-columns:repeat(3,1fr); }
         .articles-grid     { display:grid; grid-template-columns:repeat(3,1fr); }
         .amendments-grid   { display:grid; grid-template-columns:repeat(4,1fr); }
         .preamble-inner    { flex-direction:row; }
@@ -563,7 +537,7 @@ export default function Hero() {
           .hero-grid { flex-direction:column !important; gap:32px; }
           .hero-h1 { font-size:46px !important; }
           .hero-book { width:280px !important; }
-          .parts-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+          .parts-grid { grid-template-columns:repeat(2,1fr) !important; }
           .articles-grid { grid-template-columns:repeat(2,1fr) !important; }
           .amendments-grid { grid-template-columns:repeat(2,1fr) !important; }
           .preamble-inner { flex-direction:column !important; gap:24px !important; }
@@ -582,7 +556,7 @@ export default function Hero() {
           .hidden-mobile { display:none !important; }
           .hero-watermark { font-size:1.5rem; }
           .preamble-inner { padding:20px 16px !important; }
-          .parts-grid { grid-template-columns:minmax(0,1fr) !important; }
+          .parts-grid { grid-template-columns:1fr !important; }
           .articles-grid { grid-template-columns:1fr !important; }
           .amendments-grid { grid-template-columns:1fr !important; }
           .hero-stats { flex-direction:column !important; gap:12px !important; }
@@ -746,7 +720,7 @@ export default function Hero() {
             <img src="image/ashoka.png" alt="" width={220} height={220} />
           </div>
 
-          <div className="preamble-inner" style={{ position: "relative", zIndex: 10, display: "flex", alignItems: "center", gap: 48, padding: "48px" }}>
+          <div className="preamble-inner" style={{ position: "relative", zIndex: 10, display: "flex", alignItems: "center", gap: 36, padding: "48px" }}>
             {/* Left: content */}
             <div style={{ display: "flex", alignItems: "center", gap: 24, flex: 1, minWidth: 0 }}>
               {/* Accent column */}
@@ -801,7 +775,7 @@ export default function Hero() {
             </div>
 
             {/* Right: manuscript */}
-            <div className="preamble-image w-[200px] max-w-full sm:w-[230px] lg:w-[265px]" style={{ position: "relative", flexShrink: 0, alignSelf: "center" }}>
+            <div className="preamble-image w-[210px] max-w-full sm:w-[230px] lg:w-[260px]" style={{ position: "relative", flexShrink: 0, alignSelf: "center" }}>
               <div className="preamble-glow-outer" aria-hidden="true" />
               <div className="preamble-glow" aria-hidden="true" />
               <div className="preamble-glow-inner" aria-hidden="true" />
@@ -827,21 +801,21 @@ export default function Hero() {
       {/* ══════════════════════════════════════════
            BROWSE BY PARTS
       ══════════════════════════════════════════ */}
-      <section className="section-wrap" style={{ maxWidth: "100%", padding: "7px 20px 16px" }}>
-        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 18, gap: 12, flexWrap: "wrap" }}>
+      <section className="section-wrap" style={{ maxWidth: "100%", padding: "64px 32px 16px" }}>
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 32, gap: 16, flexWrap: "wrap" }}>
           <div>
-            <p className="section-label" style={{ color: "#b45309", fontSize: 8, marginBottom: 4 }}>CHAPTERS</p>
-            <h2 style={{ fontSize: "clamp(20px,2vw,22px)", fontWeight: 700, color: "#1c1917", lineHeight: 1.15, fontFamily: "var(--font-serif)", margin: 0 }}>
+            <p className="section-label" style={{ color: "#f97316", marginBottom: 8 }}>Chapters</p>
+            <h2 style={{ fontSize: "clamp(22px,3vw,30px)", fontWeight: 700, color: "#1c1917", lineHeight: 1.2, fontFamily: "var(--font-serif)", margin: 0 }}>
               Browse by Parts
             </h2>
-            <p style={{ fontSize: "0.625rem", color: "#8a7355", lineHeight: 1.4, marginTop: 4 }}>
-              The Constitution is organised into 25 Parts. Pick a chapter.
+            <p style={{ fontSize: "0.875rem", color: "#a8a29e", marginTop: 6 }}>
+              The Constitution is organised into 22 Parts. Pick a chapter.
             </p>
           </div>
           <button
             onClick={() => router.push("/user_parts")}
             className="see-all"
-            style={{ display: "flex", alignItems: "center", gap: 5, fontSize: "0.625rem", fontWeight: 700, color: "#76552d", whiteSpace: "nowrap", background: "#f5eee3", border: "1px solid #eee3d1", borderRadius: 999, cursor: "pointer", transition: "color 0.18s", padding: "5px 9px" }}
+            style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.875rem", fontWeight: 600, color: "#78716c", whiteSpace: "nowrap", background: "none", border: "none", cursor: "pointer", transition: "color 0.18s" }}
           >
             View all Parts
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -850,9 +824,9 @@ export default function Hero() {
           </button>
         </div>
 
-        <div className="parts-grid" style={{ gap: 14 }}>
+        <div className="parts-grid" style={{ gap: 16 }}>
           {loadingParts
-            ? Array.from({ length: 6 }).map((_, i) => <PartCardSkeleton key={i} index={i} />)
+            ? Array.from({ length: 6 }).map((_, i) => <CardSkeleton key={i} />)
             : displayParts.map((p) => {
                 const style = partStyles[p.partNumber] ?? fallbackStyle;
                 const description = getPartDescription(p);
@@ -861,44 +835,36 @@ export default function Hero() {
                     key={p.id}
                     className="part-card"
                     style={{
-                      position: "relative",
-                      overflow: "hidden",
-                      background: "#fffdfa",
+                      background: "#fff",
                       borderRadius: 16,
-                      padding: "13px 15px 13px 20px",
-                      border: `1px solid ${style.border}`,
-                      height: 184,
+                      padding: "20px 24px",
+                      border: `1px solid ${style.color}`,
                       display: "flex",
                       flexDirection: "column",
-                      boxShadow: "0 1px 2px rgba(28,15,0,0.025)",
-                      "--card-accent": style.color,
-                    } as CSSProperties}
+                    }}
                     onClick={() => router.push(`/user_parts/${p.id}`)}
                   >
-                    <div aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 5, background: style.color, borderTopLeftRadius: 16, borderBottomLeftRadius: 16 }} />
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
-                      <div style={{ width: 30, height: 30, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", background: style.bg, border: `1px solid ${style.border}` }}>
+                    <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 16 }}>
+                      <div style={{ width: 40, height: 40, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", background: style.bg, border: `1px solid ${style.border}` }}>
                         <PartIcon icon={style.icon} color={style.color} />
                       </div>
-                      <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.04em", padding: "3px 8px", borderRadius: 999, color: style.color, background: style.bg, border: `1px solid ${style.border}` }}>
+                      <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", padding: "4px 10px", borderRadius: 999, color: style.color, background: style.bg, border: `1px solid ${style.border}` }}>
                         {p.partNumber}
                       </span>
                     </div>
-                    <h3 style={{ fontSize: "0.6875rem", fontWeight: 700, color: "#1c1917", margin: "0 0 2px", lineHeight: 1.28, minHeight: 28, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", textTransform: "uppercase" }}>{p.title}</h3>
-                    <span title={p.range} style={{ alignSelf: "flex-start", flexShrink: 0, maxWidth: "100%", fontSize: "0.625rem", fontFamily: "var(--font-serif)", fontWeight: 600, color: style.color, background: style.bg, border: `1px solid ${style.border}`, borderRadius: 6, padding: "2px 7px", marginBottom: 7, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                      {p.range}
-                    </span>
-                    <div style={{ height: 1, flexShrink: 0, background: style.color, marginBottom: 7, opacity: 0.4 }} />
-                    {description && (
-                      <p style={{ fontSize: "0.625rem", color: "#6f5c45", lineHeight: 1.4, margin: "0 0 8px", minHeight: 28, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-                        {description}
-                      </p>
-                    )}
-                    <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: "0.625rem", fontWeight: 700, color: style.color, marginTop: "auto" }}>
-                      Explore
-                      <svg className="part-arrow" width="13" height="13" viewBox="0 0 14 14" fill="none">
-                        <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
+                    <h3 style={{ fontSize: "0.9375rem", fontWeight: 700, color: "#1c1917", marginBottom: 4, lineHeight: 1.35 }}>{p.title}</h3>
+                    <div style={{ height: 1, background: "#f5f5f4", marginBottom: 12 }} />
+                    <p style={{ fontSize: "0.75rem", color: "#78716c", lineHeight: 1.6, marginBottom: 16, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                      {description}
+                    </p>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 4, fontSize: "0.75rem", marginTop: "auto" }}>
+                      <span style={{ fontSize: "0.75rem", color: "#a8a29e" }}>{p.range}</span>
+                      <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: "0.75rem", fontWeight: 600, color: style.color }}>
+                        Explore
+                        <svg className="part-arrow" width="13" height="13" viewBox="0 0 14 14" fill="none">
+                          <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </div>
                     </div>
                   </div>
                 );

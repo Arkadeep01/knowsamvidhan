@@ -160,7 +160,11 @@ export default function FooterSection() {
           signal: controller.signal,
         });
 
+        const data = await response.json().catch(() => null);
         setIsRegisteredUser(response.ok);
+        if (response.ok && data?.user?.name) {
+          setName(data.user.name);
+        }
       } catch {
         if (!controller.signal.aborted) {
           setIsRegisteredUser(false);
@@ -438,6 +442,7 @@ export default function FooterSection() {
                       placeholder="e.g. Rahul Sharma"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
+                      readOnly={isRegisteredUser}
                       className={inputCls}
                     />
                   </div>

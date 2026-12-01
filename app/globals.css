@@ -8,6 +8,15 @@
   --font-descriptive: Georgia, "Times New Roman", serif;
 }
 
+/* Browser autofill: keep inputs white with dark text */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #171717 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 @layer base {
   /* Descriptive text defaults to the serif stack; headings stay independently configured. */
   h1, h2, h3, h4, h5, h6 { font-family: var(--font-sans); }

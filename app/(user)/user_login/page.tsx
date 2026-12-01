@@ -1,331 +1,292 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { library } from "@fortawesome/fontawesome-svg-core";
+import { far } from "@fortawesome/free-regular-svg-icons";
+import { fas } from "@fortawesome/free-solid-svg-icons";
+
+library.add(far, fas);
+
+const iconMap = (icons: Record<string, any>) => {
+  const result: Record<string, any> = {};
+  for (const [key, value] of Object.entries(icons)) {
+    const name = key
+      .replace(/^fa/, "")
+      .replace(/([A-Z])/g, "-$1")
+      .toLowerCase()
+      .replace(/^-/, "");
+    result[name] = value;
+  }
+  return result;
+};
+
+const byPrefixAndName = {
+  far: iconMap(far),
+  fas: iconMap(fas),
+};
+
+import BrandPanel from "@/components/auth/BrandPanel";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [step, setStep] = useState<"login" | "otp">("login");
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-  
+    setError("");
+
     if (!email || !password) {
-      alert("Please fill all fields");
+      setError("Please enter your email and password.");
       return;
     }
-  
+
+    setSubmitting(true);
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        credentials: "include", 
-        body: JSON.stringify({ email, password }),
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          password,
+        }),
       });
-  
+
       const data = await res.json();
-  
+
       if (!res.ok) {
-        alert(data?.error || "Login failed");
+        if (res.status === 202 && data.requiresOtp) {
+          setStep("otp");
+          return;
+        }
+        setError(data.error || "Invalid credentials.");
         return;
       }
-
-      localStorage.setItem("user", JSON.stringify(data.user));
 
       if (data.user.role === "ADMIN") {
         window.location.replace("/ad-dashboard");
       } else {
         window.location.replace("/");
       }
-    } catch (err) {
-      console.error(err);
-      alert("Server error");
+    } catch {
+      setError("Server error. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
+  const handleOtpBack = () => {
+    setStep("login");
+    setError("");
+  };
+
   return (
-    <div
-      className="login-layout"
-      style={{
-        display: "flex",
-        minHeight: "100vh",
-      }}
-    >
-      {/* ── LEFT PANEL ── */}
-      <div
-        className="login-brand-panel"
-        style={{
-          background: "linear-gradient(160deg, #0f1f3d 0%, #1a2e52 60%, #0f1f3d 100%)",
-          position: "relative" as const,
-          display: "flex",
-          flexDirection: "column" as const,
-          justifyContent: "space-between",
-          overflow: "hidden",
-        }}
-      >
-        {/* Decorative circle — bottom left */}
-        <div
-          style={{
-            position: "absolute" as const,
-            bottom: -120,
-            left: -80,
-            width: 480,
-            height: 480,
-            borderRadius: "50%",
-            border: "2px solid rgba(196,130,50,0.25)",
-            pointerEvents: "none" as const,
-          }}
-        />
-        <div
-          style={{
-            position: "absolute" as const,
-            bottom: -60,
-            left: -40,
-            width: 340,
-            height: 340,
-            borderRadius: "50%",
-            border: "1px solid rgba(196,130,50,0.12)",
-            pointerEvents: "none" as const,
-          }}
-        />
-        {/* Soft glow blob */}
-        <div
-          style={{
-            position: "absolute" as const,
-            bottom: 80,
-            left: 80,
-            width: 200,
-            height: 200,
-            borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(196,130,50,0.15) 0%, transparent 70%)",
-            pointerEvents: "none" as const,
-          }}
-        />
+    <main className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-[#fffdf8]">
+      <BrandPanel variant="login" />
 
-        {/* Logo */}
-        <div style={{ display: "flex", alignItems: "center", gap: 12, zIndex: 1 }}>
-          <div
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: "50%",
-              background: "#1e3a5f",
-              border: "2px solid rgba(196,130,50,0.5)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 20,
-            }}
-          >
-            🏛️
-          </div>
-          <div>
-            <div style={{ fontWeight: 700, fontSize: 18, color: "#f1f5f9", letterSpacing: -0.3 }}>
-              Know<span style={{ color: "#f97316" }}>Samvidhan</span>
-            </div>
-            <div style={{ fontSize: 9, letterSpacing: 2.5, color: "#64748b", textTransform: "uppercase" as const }}>
-              Constitution · Learn · Master
-            </div>
-          </div>
+      <div className="flex items-center justify-center p-6 sm:p-12 bg-white">
+        <div className="w-full max-w-md">
+          {step === "login" ? (
+            <LoginForm
+              email={email}
+              setEmail={setEmail}
+              password={password}
+              setPassword={setPassword}
+              rememberMe={rememberMe}
+              setRememberMe={setRememberMe}
+              submitting={submitting}
+              error={error}
+              onSubmit={handleLogin}
+            />
+          ) : (
+            <LoginOtpStep onBack={handleOtpBack} />
+          )}
         </div>
+      </div>
+    </main>
+  );
+}
 
-        {/* Hero text */}
-        <div style={{ zIndex: 1, maxWidth: 420, width: "100%" }}>
-          <div
-            style={{
-              fontSize: 11,
-              fontWeight: 700,
-              letterSpacing: 3,
-              color: "#f97316",
-              textTransform: "uppercase" as const,
-              marginBottom: 20,
-            }}
+interface LoginFormProps {
+  email: string;
+  setEmail: (v: string) => void;
+  password: string;
+  setPassword: (v: string) => void;
+  rememberMe: boolean;
+  setRememberMe: (v: boolean) => void;
+  submitting: boolean;
+  error: string;
+  onSubmit: (e: React.FormEvent) => void;
+}
+
+function LoginForm({
+  email,
+  setEmail,
+  password,
+  setPassword,
+  rememberMe,
+  setRememberMe,
+  submitting,
+  error,
+  onSubmit,
+}: LoginFormProps) {
+  const [showPassword, setShowPassword] = useState(false);
+
+  return (
+    <form onSubmit={onSubmit} className="space-y-5">
+      <h2 className="text-[26px] font-bold text-slate-900 tracking-tight">
+        Log in
+      </h2>
+      <p className="text-[14px] text-neutral-600 mb-6">
+        New here?{" "}
+        <Link
+          href="/signup"
+          className="text-[#f97316] font-semibold no-underline hover:underline"
+        >
+          Create an account
+        </Link>
+      </p>
+
+      {error && (
+        <p className="text-[12px] font-medium text-[#ef4444]" role="alert">
+          {error}
+        </p>
+      )}
+
+      <div className="space-y-1">
+        <label className="text-[13px] font-semibold text-slate-900">Email</label>
+        <div className="relative">
+          <span
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"
+            aria-hidden="true"
           >
-            Welcome Back
-          </div>
-          <h1 className="type-display" style={{ color: "#f1f5f9", margin: "0 0 16px" }}>
-            Continue your journey through the Constitution.
-          </h1>
-          <p style={{ fontSize: 16, color: "#94a3b8", lineHeight: 1.65, margin: 0 }}>
-            Pick up where you left off — your bookmarks, quiz streaks and progress are waiting.
-          </p>
-        </div>
-
-        {/* Bottom quote */}
-        <div style={{ zIndex: 1 }}>
-          <p style={{ fontSize: 13, color: "#475569", margin: 0, fontStyle: "italic" }}>
-          &quot;We the people of India...&quot; — Preamble of the Constitution
-          </p>
+            <FontAwesomeIcon icon={byPrefixAndName.far['envelope']} />
+          </span>
+          <input
+            type="email"
+            name="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
+            required
+            className="w-full rounded-lg border border-neutral-300 px-4 py-3 pl-10 text-[13px] text-slate-900 focus:border-[#f97316] focus:ring-2 focus:ring-orange-500/20 outline-none bg-white transition-all"
+          />
         </div>
       </div>
 
-      {/* ── RIGHT PANEL ── */}
-      <div
-        className="auth-form-panel"
-        style={{
-          flex: 1,
-          background: "#ffffff",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <div style={{ width: "100%", maxWidth: 420 }}>
-          {/* Heading */}
-          <h2 className="type-page-heading" style={{ color: "#0f172a", margin: "0 0 8px" }}>
-            Log in
-          </h2>
-          <p style={{ fontSize: 14, color: "#64748b", margin: "0 0 32px" }}>
-            New here?{" "}
-            <a href="/signup" style={{ color: "#f97316", fontWeight: 600, textDecoration: "none" }}>
-              Create an account
-            </a>
-          </p>
-
-          <form onSubmit={handleLogin} style={{ display: "flex", flexDirection: "column" as const, gap: 20 }}>
-
-            {/* Email */}
-            <div>
-              <label style={{ display: "block", fontSize: 14, fontWeight: 600, color: "#0f172a", marginBottom: 8 }}>
-                Email
-              </label>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 10,
-                  border: "1.5px solid #e2e8f0",
-                  borderRadius: 10,
-                  padding: "12px 14px",
-                  background: "#fff",
-                  transition: "border-color 0.15s",
-                }}
-              >
-                <span style={{ fontSize: 16, color: "#94a3b8" }}>✉</span>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  required
-                  style={{
-                    flex: 1,
-                    border: "none",
-                    outline: "none",
-                    fontSize: 14,
-                    color: "#0f172a",
-                    background: "transparent",
-                  }}
-                />
-              </div>
-            </div>
-
-            {/* Password */}
-            <div>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                <label style={{ fontSize: 14, fontWeight: 600, color: "#0f172a" }}>Password</label>
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((s) => !s)}
-                  style={{ background: "none", border: "none", fontSize: 13, color: "#64748b", cursor: "pointer" }}
-                >
-                  {showPassword ? "Hide" : "Show"}
-                </button>
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 10,
-                  border: "1.5px solid #e2e8f0",
-                  borderRadius: 10,
-                  padding: "12px 14px",
-                  background: "#fff",
-                }}
-              >
-                <span style={{ fontSize: 16, color: "#94a3b8" }}>🔒</span>
-                <input
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  required
-                  style={{
-                    flex: 1,
-                    border: "none",
-                    outline: "none",
-                    fontSize: 14,
-                    color: "#0f172a",
-                    background: "transparent",
-                    letterSpacing: showPassword ? "normal" : "0.15em",
-                  }}
-                />
-              </div>
-            </div>
-
-            {/* Remember me + Forgot password */}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <label
-                style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", fontSize: 14, color: "#475569" }}
-              >
-                <div
-                  onClick={() => setRememberMe((r) => !r)}
-                  style={{
-                    width: 18,
-                    height: 18,
-                    borderRadius: "50%",
-                    border: rememberMe ? "2px solid #f97316" : "2px solid #cbd5e1",
-                    background: rememberMe ? "#fff7ed" : "transparent",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    cursor: "pointer",
-                    flexShrink: 0,
-                    transition: "all 0.15s",
-                  }}
-                >
-                  {rememberMe && (
-                    <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#f97316" }} />
-                  )}
-                </div>
-                Remember me
-              </label>
-              <a href="/forgot-password" style={{ fontSize: 13, color: "#f97316", fontWeight: 600, textDecoration: "none" }}>
-                Forgot password?
-              </a>
-            </div>
-
-            {/* Login button */}
-            <button
-              type="submit"
-              style={{
-                width: "100%",
-                padding: "15px",
-                background: "linear-gradient(90deg, #f97316, #f59e0b)",
-                color: "#fff",
-                border: "none",
-                borderRadius: 10,
-                fontSize: 16,
-                fontWeight: 800,
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 8,
-                transition: "opacity 0.15s",
-                letterSpacing: 0.2,
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.92")}
-              onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
-            >
-              Log in →
-            </button>
-          </form>
+      <div className="space-y-1">
+        <label className="text-[13px] font-semibold text-slate-900">
+          Password
+        </label>
+        <div className="relative">
+          <span
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"
+            aria-hidden="true"
+          >
+            <FontAwesomeIcon icon={byPrefixAndName.fas['lock']} />
+          </span>
+          <input
+            type={showPassword ? "text" : "password"}
+            name="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="••••••••"
+            required
+            className="w-full rounded-lg border border-neutral-300 px-4 py-3 pl-10 pr-10 text-[13px] text-slate-900 focus:border-[#f97316] focus:ring-2 focus:ring-orange-500/20 outline-none bg-white transition-all"
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((s) => !s)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600"
+          >
+            {showPassword ? (
+              <FontAwesomeIcon icon={byPrefixAndName.far['eye-slash']} />
+            ) : (
+              <FontAwesomeIcon icon={byPrefixAndName.far['eye']} />
+            )}
+          </button>
         </div>
       </div>
+
+      <div className="flex items-center justify-between">
+        <label className="flex items-center gap-2 cursor-pointer text-[13px] text-neutral-700">
+          <input
+            type="checkbox"
+            checked={rememberMe}
+            onChange={() => setRememberMe(!rememberMe)}
+            className="w-4 h-4 rounded text-[#f97316] focus:ring-[#f97316] border-neutral-300"
+          />
+          Remember me
+        </label>
+        <Link
+          href="/forgot-password"
+          className="text-[12px] font-semibold text-[#f97316] no-underline hover:underline"
+        >
+          Forgot password?
+        </Link>
+      </div>
+
+      <button
+        type="submit"
+        disabled={submitting}
+        className={`w-full flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-[15px] font-bold text-white shadow-[0_4px_12px_rgba(249,115,22,0.30)] transition-all ${
+          submitting
+            ? "bg-[#f97316]/60 cursor-not-allowed"
+            : "bg-gradient-to-r from-[#f97316] via-[#f97316] to-[#f59e0b] hover:shadow-[0_6px_16px_rgba(249,115,22,0.35)]"
+        }`}
+      >
+        {submitting ? "Signing in..." : "Log in "}
+        <span aria-hidden="true">→</span>
+      </button>
+
+      <p className="text-[12px] text-neutral-500 text-center">
+        By continuing you agree to our Terms and Privacy Policy.
+      </p>
+    </form>
+  );
+}
+
+interface LoginOtpStepProps {
+  onBack: () => void;
+}
+
+function LoginOtpStep({ onBack }: LoginOtpStepProps) {
+  return (
+    <div className="space-y-5">
+      <div
+        className="flex items-center gap-2 cursor-pointer"
+        onClick={onBack}
+        role="button"
+        tabIndex={0}
+      >
+        <span className="text-[12px] text-neutral-400" aria-hidden="true">
+          ←
+        </span>
+        <span className="text-[12px] text-neutral-500">Back to login</span>
+      </div>
+      <h2 className="text-[26px] font-bold text-slate-900 tracking-tight">
+        Verify your identity
+      </h2>
+      <p className="text-[14px] text-neutral-600 mb-6">
+        Additional verification is required for this sign-in attempt. Please
+        check your inbox for the code.
+      </p>
+      <div className="p-4 rounded-lg border border-[#f97316]/20 bg-[#fef3e2]/50">
+        <p className="text-[13px] text-neutral-700">
+          A one-time code has been sent to your registered email. Enter it to
+          complete sign in.
+        </p>
+      </div>
+      <p className="text-[12px] text-neutral-500 text-center">
+        Didn&rsquo;t receive a code? Try again later.
+      </p>
     </div>
   );
 }
