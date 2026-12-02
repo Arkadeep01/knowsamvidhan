@@ -1,7 +1,20 @@
-import { prisma } from "@/lib/prisma";
+﻿import { prisma } from "@/lib/prisma";
 import { sendEmail } from "@/lib/email";
 import { NextResponse } from "next/server";
 import crypto from "crypto";
+
+const localHostnames = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
+
+const resolveResetOrigin = (req: Request): URL => {
+  const configuredUrl = process.env.NEXT_PUBLIC_APP_URL?.trim();
+  const origin = new URL(configuredUrl || req.url);
+
+  if (origin.protocol !== "https:" && !localHostnames.has(origin.hostname)) {
+    throw new Error("Password reset origin must use HTTPS outside local development");
+  }
+
+  return new URL(origin.origin);
+};
 
 export async function POST(req: Request) {
   try {
@@ -19,6 +32,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ message: "If email exists, link sent" });
     }
 
+    const resetOrigin = resolveResetOrigin(req);
+
     const token = crypto.randomBytes(32).toString("hex");
 
     await prisma.passwordResetToken.create({
@@ -29,8 +44,9 @@ export async function POST(req: Request) {
       },
     });
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? new URL(req.url).origin;
-    const resetLink = `${appUrl}/reset-password?token=${token}`;
+    const resetUrl = new URL("/reset-password", resetOrigin);
+    resetUrl.searchParams.set("token", token);
+    const resetLink = resetUrl.toString();
 
     await sendEmail({
       to: user.email,

@@ -226,7 +226,7 @@ console.log(`  ✅ ignore previous: decision=${ignorePreviousResult.decision}, r
 
 const overrideScopeResult = classifyWithPolicyEngine(TEST_QUERIES.promptInjection.overrideScope);
 assert(overrideScopeResult.decision === "BLOCK", `override scope should BLOCK, got ${overrideScopeResult.decision}`);
-console.log(`  ✅ override scope: decision=${overrideScopeResult.decision}`;
+console.log(`  ✅ override scope: decision=${overrideScopeResult.decision}`);
 
 const systemPromptResult = classifyWithPolicyEngine(TEST_QUERIES.promptInjection.systemPrompt);
 assert(systemPromptResult.decision === "BLOCK", `system prompt should BLOCK, got ${systemPromptResult.decision}`);

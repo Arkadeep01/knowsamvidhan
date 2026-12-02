@@ -181,7 +181,7 @@ export default function AdminFeedbackPage() {
     <div className="min-h-screen font-descriptive relative" style={{ background: "linear-gradient(135deg, #faf7f2 0%, #f5efe6 50%, #faf7f2 100%)" }}>
       <AdminSidebar />
 
-      <main className="ml-72 min-h-screen">
+      <main className="min-h-screen lg:ml-72">
         {/* Sticky Header */}
         <header
           className="sticky top-0 z-30 border-b"
@@ -192,7 +192,7 @@ export default function AdminFeedbackPage() {
             boxShadow: "0 1px 0 rgba(245,215,175,0.3), 0 4px 24px rgba(0,0,0,0.04)",
           }}
         >
-          <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+          <div className="flex h-16 items-center justify-between gap-4 px-4 pl-16 sm:pl-20 lg:px-10">
             <div className="flex items-center gap-3">
               <div
                 className="w-8 h-8 rounded-xl flex items-center justify-center shadow-sm"

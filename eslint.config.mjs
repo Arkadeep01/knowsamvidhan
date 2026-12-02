@@ -21,6 +21,19 @@ const eslintConfig = defineConfig([
       "react-hooks/set-state-in-effect": "off",
     },
   },
+  // These are standalone CommonJS Node scripts. package.json has no
+  // "type": "module", so require() is the only module syntax that runs in
+  // them; the ESM-only no-require-imports rule does not apply here.
+  {
+    files: [
+      "prisma/run_migration.js",
+      "test/quick-test.js",
+      "test/**/*.cjs",
+    ],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

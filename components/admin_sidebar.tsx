@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import {
   AlignLeft,
@@ -22,6 +22,7 @@ import {
   ScrollText,
   Settings,
   Users,
+  X,
   MessageCircle,
 } from "lucide-react";
 
@@ -144,6 +145,11 @@ const sidebarItems: SidebarItem[] = [
 
 export default function AdminSidebar() {
   const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   const handleLogout = async () => {
     try {
@@ -180,7 +186,31 @@ export default function AdminSidebar() {
   };
 
   return (
-    <aside className="fixed left-0 top-0 z-50 w-72 h-screen bg-[#0b1220] border-r border-gray-800 flex flex-col">
+    <>
+      <button
+        type="button"
+        aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+        aria-expanded={mobileOpen}
+        onClick={() => setMobileOpen((open) => !open)}
+        className="fixed left-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-xl border border-gray-700 bg-[#0b1220] text-gray-300 shadow-lg lg:hidden"
+      >
+        {mobileOpen ? <X size={20} /> : <AlignLeft size={20} />}
+      </button>
+
+      {mobileOpen && (
+        <button
+          type="button"
+          aria-label="Close navigation"
+          onClick={() => setMobileOpen(false)}
+          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+        />
+      )}
+
+      <aside
+        className={`fixed left-0 top-0 z-50 flex h-screen w-72 flex-col border-r border-gray-800 bg-[#0b1220] transition-transform duration-200 lg:translate-x-0 ${
+          mobileOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
       {/* LOGO */}
       <div className="flex items-center gap-4">
         <div className="shrink-0 p-1.5 rounded-xl">
@@ -388,6 +418,7 @@ export default function AdminSidebar() {
           <span>Log Out</span>
         </button>
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }
