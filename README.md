@@ -106,7 +106,7 @@ Infrastructure & Deployment
 
 Development & Quality
 
-<p>   <img src="https://img.shields.io/badge/ESLINT_9-4B32C3?style=for-the-badge&logo=eslint&logoColor=white" />   <img src="https://img.shields.io/badge/TYPESCRIPT_CHECK-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />   <img src="https://img.shields.io/badge/GIT-F05032?style=for-the-badge&logo=git&logoColor=white" />   <img src="https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white" />   <img src="https://img.shields.io/badge/NODE_TEST_RUNNER-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />   <img src="https://img.shields.io/badge/MERMAID-FF3670?style=for-the-badge&logo=mermaid&logoColor=white" /> </p>
+<p>   <img src="https://img.shields.io/badge/ESLINT_9-4B32C3?style=for-the-badge&logo=eslint&logoColor=white" />   <img src="https://img.shields.io/badge/TYPESCRIPT_CHECK-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />   <img src="https://img.shields.io/badge/GIT-F05032?style=for-the-badge&logo=git&logoColor=white" />   <img src="https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white" />   <img src="https://img.shields.io/badge/NODE_TEST_RUNNER-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />  
 
 ---
 
