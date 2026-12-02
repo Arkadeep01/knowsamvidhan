@@ -109,8 +109,8 @@ async function main() {
       let id;
       if (action === "insert") {
         const inserted = await client.execute({
-          sql: 'INSERT INTO Amendment (id, number, year, title, summary, whyItMatters, relatedArticles, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP) RETURNING id',
-          args: [randomUUID(), record.number, record.year, record.title, record.summary, "", ""],
+          sql: 'INSERT INTO Amendment (id, number, year, title, summary, relatedArticles, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP) RETURNING id',
+          args: [randomUUID(), record.number, record.year, record.title, record.summary, ""],
         });
         id = String(inserted.rows[0].id);
       } else if (action === "update") {

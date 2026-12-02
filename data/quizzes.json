@@ -1,0 +1,1136 @@
+[
+  {
+    "slug": "fundamental-rights",
+    "title": "Fundamental Rights Quiz",
+    "description": "Test your knowledge of Fundamental Rights and their importance.",
+    "level": "basic",
+    "timeMinutes": 8,
+    "questions": [
+      {
+        "questionText": "Which Article guarantees the Right to Equality before the law?",
+        "options": [
+          "Article 14",
+          "Article 19",
+          "Article 21",
+          "Article 32"
+        ],
+        "correctOption": 0,
+        "explanation": "Article 14 of the Constitution guarantees equality before law and equal protection of laws to all persons within the territory of India.",
+        "order": 0
+      },
+      {
+        "questionText": "Which of the following is a Fundamental Right?",
+        "options": [
+          "Right to Property",
+          "Right to Education",
+          "Right to Work",
+          "Right to Vote"
+        ],
+        "correctOption": 1,
+        "explanation": "Right to Education (Article 21A) is a Fundamental Right. Right to Property was removed as a Fundamental Right in 1978.",
+        "order": 1
+      },
+      {
+        "questionText": "The Right to Freedom includes the right to practice:",
+        "options": [
+          "Any profession",
+          "Religion only",
+          "Six freedoms under Article 19",
+          "Vote in elections"
+        ],
+        "correctOption": 2,
+        "explanation": "Article 19 guarantees six freedoms including speech, assembly, movement, residence, profession, and forming associations.",
+        "order": 2
+      },
+      {
+        "questionText": "Which Article protects citizens from being detained without any reason?",
+        "options": [
+          "Article 19",
+          "Article 20",
+          "Article 21",
+          "Article 22"
+        ],
+        "correctOption": 3,
+        "explanation": "Article 22 provides protection against arrest and detention in certain cases.",
+        "order": 3
+      },
+      {
+        "questionText": "Which Right protects citizens from exploitation?",
+        "options": [
+          "Right to Equality",
+          "Right against Exploitation",
+          "Right to Freedom",
+          "Right to Education"
+        ],
+        "correctOption": 1,
+        "explanation": "Articles 23 and 24 form the Right against Exploitation, prohibiting human trafficking, forced labor, and child labor.",
+        "order": 4
+      },
+      {
+        "questionText": "The Right to Freedom of Religion is guaranteed under:",
+        "options": [
+          "Article 25-28",
+          "Article 19-22",
+          "Article 14-18",
+          "Article 29-30"
+        ],
+        "correctOption": 0,
+        "explanation": "Articles 25 to 28 guarantee freedom of conscience and free profession, practice and propagation of religion.",
+        "order": 5
+      },
+      {
+        "questionText": "Which Article gives the Right to Constitutional Remedies?",
+        "options": [
+          "Article 19",
+          "Article 21",
+          "Article 32",
+          "Article 44"
+        ],
+        "correctOption": 2,
+        "explanation": "Article 32 gives citizens the right to move the Supreme Court for enforcement of Fundamental Rights.",
+        "order": 6
+      },
+      {
+        "questionText": "Which of the following is NOT a Fundamental Right?",
+        "options": [
+          "Right to Equality",
+          "Right to Property",
+          "Right to Freedom",
+          "Right against Exploitation"
+        ],
+        "correctOption": 1,
+        "explanation": "Right to Property was removed by the 44th Amendment Act in 1978 and is now a legal right under Article 300A.",
+        "order": 7
+      },
+      {
+        "questionText": "Which Article provides the Right to Education?",
+        "options": [
+          "Article 19",
+          "Article 21A",
+          "Article 23",
+          "Article 29"
+        ],
+        "correctOption": 1,
+        "explanation": "Article 21A, inserted by the 86th Constitutional Amendment in 2002, provides free and compulsory education to children aged 6-14 years.",
+        "order": 8
+      },
+      {
+        "questionText": "The Right to Property is a Fundamental Right.",
+        "options": [
+          "True",
+          "False",
+          "Partially True",
+          "Context Dependent"
+        ],
+        "correctOption": 1,
+        "explanation": "False. Right to Property was removed as a Fundamental Right by the 44th Amendment (1978) and is now a constitutional right under Article 300A.",
+        "order": 9
+      }
+    ]
+  },
+  {
+    "slug": "preamble",
+    "title": "Preamble & Key Features Quiz",
+    "description": "Explore the Preamble and key features of the Constitution.",
+    "level": "basic",
+    "timeMinutes": 8,
+    "questions": [
+      {
+        "questionText": "The Preamble of the Indian Constitution begins with:",
+        "options": [
+          "We the Citizens",
+          "We the People",
+          "We the Sovereign",
+          "We the Nation"
+        ],
+        "correctOption": 1,
+        "explanation": "The Preamble begins with 'We, the People of India', emphasizing that the Constitution derives its authority from the people.",
+        "order": 0
+      },
+      {
+        "questionText": "Which word was added to the Preamble by the 42nd Amendment?",
+        "options": [
+          "Sovereign",
+          "Socialist",
+          "Democratic",
+          "Republic"
+        ],
+        "correctOption": 1,
+        "explanation": "The 42nd Constitutional Amendment (1976) added 'Socialist' and 'Secular' to the Preamble.",
+        "order": 1
+      },
+      {
+        "questionText": "India is described as a 'Republic' meaning:",
+        "options": [
+          "No elections needed",
+          "Elected head of state",
+          "Monarchy with limits",
+          "Military rule"
+        ],
+        "correctOption": 1,
+        "explanation": "A Republic means the head of state is elected and not hereditary. The President of India is elected for a fixed term.",
+        "order": 2
+      },
+      {
+        "questionText": "The concept of 'Fraternity' in the Preamble means:",
+        "options": [
+          "Economic equality",
+          "Brotherhood among citizens",
+          "Freedom of speech",
+          "Right to vote"
+        ],
+        "correctOption": 1,
+        "explanation": "Fraternity means a sense of brotherhood and national unity.",
+        "order": 3
+      },
+      {
+        "questionText": "How many Schedules does the Indian Constitution have?",
+        "options": [
+          "8",
+          "10",
+          "12",
+          "15"
+        ],
+        "correctOption": 2,
+        "explanation": "The Indian Constitution originally had 8 Schedules, but now has 12 Schedules after various amendments.",
+        "order": 4
+      },
+      {
+        "questionText": "The Indian Constitution was adopted on:",
+        "options": [
+          "15 August 1947",
+          "26 January 1950",
+          "26 November 1949",
+          "2 October 1950"
+        ],
+        "correctOption": 2,
+        "explanation": "The Constitution was adopted by the Constituent Assembly on 26 November 1949. It came into force on 26 January 1950.",
+        "order": 5
+      },
+      {
+        "questionText": "Who is called the 'Father of the Indian Constitution'?",
+        "options": [
+          "Jawaharlal Nehru",
+          "Mahatma Gandhi",
+          "B.R. Ambedkar",
+          "Sardar Patel"
+        ],
+        "correctOption": 2,
+        "explanation": "Dr. B.R. Ambedkar is called the 'Father of the Indian Constitution'. He was the Chairman of the Drafting Committee.",
+        "order": 6
+      },
+      {
+        "questionText": "India follows a federal system with:",
+        "options": [
+          "Strong states",
+          "Strong centre",
+          "Equal division",
+          "No centre"
+        ],
+        "correctOption": 1,
+        "explanation": "India follows a federal system with a strong centre.",
+        "order": 7
+      },
+      {
+        "questionText": "The term 'Secular' in the Preamble means:",
+        "options": [
+          "State has its own religion",
+          "No religion for state",
+          "Hindu majority rule",
+          "Minority rights only"
+        ],
+        "correctOption": 1,
+        "explanation": "Secular means the state has no official religion. All religions are treated equally.",
+        "order": 8
+      },
+      {
+        "questionText": "Universal Adult Franchise means:",
+        "options": [
+          "Only educated can vote",
+          "All adults can vote",
+          "Only taxpayers vote",
+          "Only property owners"
+        ],
+        "correctOption": 1,
+        "explanation": "Universal Adult Franchise means every citizen above 18 years has the right to vote regardless of caste, religion, gender, or economic status.",
+        "order": 9
+      }
+    ]
+  },
+  {
+    "slug": "directive-principles",
+    "title": "Directive Principles Quiz",
+    "description": "Test your understanding of Directive Principles of State Policy.",
+    "level": "intermediate",
+    "timeMinutes": 15,
+    "questions": [
+      {
+        "questionText": "Directive Principles are contained in which Part of the Constitution?",
+        "options": [
+          "Part III",
+          "Part IV",
+          "Part V",
+          "Part VI"
+        ],
+        "correctOption": 1,
+        "explanation": "Directive Principles of State Policy are contained in Part IV (Articles 36-51) of the Indian Constitution.",
+        "order": 0
+      },
+      {
+        "questionText": "Directive Principles are:",
+        "options": [
+          "Justiciable",
+          "Non-justiciable",
+          "Partially enforceable",
+          "Criminal law"
+        ],
+        "correctOption": 1,
+        "explanation": "DPSPs are non-justiciable, meaning they cannot be enforced through courts.",
+        "order": 1
+      },
+      {
+        "questionText": "Which Article directs the state to secure equal pay for equal work?",
+        "options": [
+          "Article 39",
+          "Article 41",
+          "Article 43",
+          "Article 45"
+        ],
+        "correctOption": 0,
+        "explanation": "Article 39(d) directs the state to ensure equal pay for equal work for both men and women.",
+        "order": 2
+      },
+      {
+        "questionText": "Right to work is mentioned under:",
+        "options": [
+          "Article 38",
+          "Article 41",
+          "Article 43",
+          "Article 46"
+        ],
+        "correctOption": 1,
+        "explanation": "Article 41 directs the state to make effective provision for securing the right to work, education, and public assistance.",
+        "order": 3
+      },
+      {
+        "questionText": "The concept of Uniform Civil Code is mentioned in:",
+        "options": [
+          "Article 40",
+          "Article 44",
+          "Article 48",
+          "Article 51"
+        ],
+        "correctOption": 1,
+        "explanation": "Article 44 directs the state to endeavour to secure a Uniform Civil Code for all citizens.",
+        "order": 4
+      },
+      {
+        "questionText": "Which Article directs prohibition of slaughter of cows?",
+        "options": [
+          "Article 46",
+          "Article 47",
+          "Article 48",
+          "Article 49"
+        ],
+        "correctOption": 2,
+        "explanation": "Article 48 directs the state to organize agriculture and prohibit slaughter of cows, calves and milch cattle.",
+        "order": 5
+      },
+      {
+        "questionText": "DPSPs were borrowed from which Constitution?",
+        "options": [
+          "USA",
+          "UK",
+          "Ireland",
+          "Australia"
+        ],
+        "correctOption": 2,
+        "explanation": "The concept of Directive Principles was borrowed from the Irish Constitution of 1937.",
+        "order": 6
+      },
+      {
+        "questionText": "Which Article promotes cottage industries?",
+        "options": [
+          "Article 40",
+          "Article 43",
+          "Article 45",
+          "Article 47"
+        ],
+        "correctOption": 1,
+        "explanation": "Article 43 directs the state to endeavour to secure a living wage and conditions promoting cottage industries.",
+        "order": 7
+      },
+      {
+        "questionText": "Panchayati Raj is mentioned under:",
+        "options": [
+          "Article 38",
+          "Article 40",
+          "Article 42",
+          "Article 46"
+        ],
+        "correctOption": 1,
+        "explanation": "Article 40 directs the state to organize village panchayats and endow them with necessary powers.",
+        "order": 8
+      },
+      {
+        "questionText": "Article 45 originally directed free education up to age:",
+        "options": [
+          "10",
+          "12",
+          "14",
+          "16"
+        ],
+        "correctOption": 2,
+        "explanation": "Article 45 originally directed free and compulsory education for children up to 14 years of age.",
+        "order": 9
+      },
+      {
+        "questionText": "DPSPs aim to establish:",
+        "options": [
+          "Welfare state",
+          "Police state",
+          "Military state",
+          "Corporate state"
+        ],
+        "correctOption": 0,
+        "explanation": "DPSPs aim to establish a welfare state by providing social and economic justice to all citizens.",
+        "order": 10
+      },
+      {
+        "questionText": "Which Article directs promotion of educational interests of weaker sections?",
+        "options": [
+          "Article 44",
+          "Article 45",
+          "Article 46",
+          "Article 47"
+        ],
+        "correctOption": 2,
+        "explanation": "Article 46 directs the state to promote educational and economic interests of SCs, STs and other weaker sections.",
+        "order": 11
+      },
+      {
+        "questionText": "International peace is promoted under:",
+        "options": [
+          "Article 48A",
+          "Article 50",
+          "Article 51",
+          "Article 36"
+        ],
+        "correctOption": 2,
+        "explanation": "Article 51 directs the state to promote international peace and security.",
+        "order": 12
+      },
+      {
+        "questionText": "Which Article separates judiciary from executive?",
+        "options": [
+          "Article 48",
+          "Article 49",
+          "Article 50",
+          "Article 51"
+        ],
+        "correctOption": 2,
+        "explanation": "Article 50 directs the state to separate the judiciary from the executive in public services.",
+        "order": 13
+      },
+      {
+        "questionText": "DPSPs are meant to guide:",
+        "options": [
+          "Citizens",
+          "Judiciary",
+          "Legislature and Executive",
+          "Military"
+        ],
+        "correctOption": 2,
+        "explanation": "DPSPs are guidelines for the legislature and executive in policy making.",
+        "order": 14
+      }
+    ]
+  },
+  {
+    "slug": "fundamental-duties",
+    "title": "Fundamental Duties Quiz",
+    "description": "Learn and test the Fundamental Duties of citizens.",
+    "level": "intermediate",
+    "timeMinutes": 15,
+    "questions": [
+      {
+        "questionText": "Fundamental Duties are in which Part of the Constitution?",
+        "options": [
+          "Part III",
+          "Part IV",
+          "Part IVA",
+          "Part V"
+        ],
+        "correctOption": 2,
+        "explanation": "Fundamental Duties were added by the 42nd Amendment (1976) in Part IVA under Article 51A.",
+        "order": 0
+      },
+      {
+        "questionText": "Originally, how many Fundamental Duties were there?",
+        "options": [
+          "8",
+          "10",
+          "11",
+          "12"
+        ],
+        "correctOption": 1,
+        "explanation": "Originally 10 Fundamental Duties were added by the 42nd Amendment. An 11th was added by the 86th Amendment in 2002.",
+        "order": 1
+      },
+      {
+        "questionText": "Fundamental Duties were recommended by:",
+        "options": [
+          "Balwantrai Mehta Committee",
+          "Swaran Singh Committee",
+          "Ashok Mehta Committee",
+          "Narasimha Rao Committee"
+        ],
+        "correctOption": 1,
+        "explanation": "The Swaran Singh Committee recommended the inclusion of Fundamental Duties in 1976.",
+        "order": 2
+      },
+      {
+        "questionText": "Which Fundamental Duty requires protecting the environment?",
+        "options": [
+          "Clause (a)",
+          "Clause (g)",
+          "Clause (i)",
+          "Clause (j)"
+        ],
+        "correctOption": 1,
+        "explanation": "Article 51A(g) requires citizens to protect and improve the natural environment including forests, lakes, rivers, and wildlife.",
+        "order": 3
+      },
+      {
+        "questionText": "Fundamental Duties are inspired by which Constitution?",
+        "options": [
+          "USA",
+          "UK",
+          "USSR",
+          "France"
+        ],
+        "correctOption": 2,
+        "explanation": "Fundamental Duties in the Indian Constitution were inspired by the Constitution of erstwhile USSR.",
+        "order": 4
+      },
+      {
+        "questionText": "Which duty requires upholding national sovereignty?",
+        "options": [
+          "51A(a)",
+          "51A(b)",
+          "51A(c)",
+          "51A(d)"
+        ],
+        "correctOption": 0,
+        "explanation": "Article 51A(a) requires every citizen to abide by the Constitution and respect its ideals, institutions, national flag and anthem.",
+        "order": 5
+      },
+      {
+        "questionText": "The 11th Fundamental Duty relates to:",
+        "options": [
+          "Environmental protection",
+          "Scientific temper",
+          "Education of children",
+          "Defending country"
+        ],
+        "correctOption": 2,
+        "explanation": "The 11th Fundamental Duty under 51A(k) requires parents to provide education opportunities to children aged 6-14.",
+        "order": 6
+      },
+      {
+        "questionText": "Fundamental Duties are:",
+        "options": [
+          "Justiciable rights",
+          "Non-justiciable",
+          "Constitutional rights",
+          "Criminal obligations"
+        ],
+        "correctOption": 1,
+        "explanation": "Fundamental Duties are non-justiciable, meaning their violation cannot be directly punished by courts.",
+        "order": 7
+      },
+      {
+        "questionText": "Which Article contains all Fundamental Duties?",
+        "options": [
+          "Article 49",
+          "Article 50",
+          "Article 51",
+          "Article 51A"
+        ],
+        "correctOption": 3,
+        "explanation": "All Fundamental Duties are contained in Article 51A of the Indian Constitution.",
+        "order": 8
+      },
+      {
+        "questionText": "Duty to develop scientific temper is under:",
+        "options": [
+          "51A(e)",
+          "51A(f)",
+          "51A(h)",
+          "51A(i)"
+        ],
+        "correctOption": 2,
+        "explanation": "Article 51A(h) requires citizens to develop scientific temper, humanism and the spirit of inquiry and reform.",
+        "order": 9
+      },
+      {
+        "questionText": "Protecting public property is a duty under:",
+        "options": [
+          "51A(f)",
+          "51A(i)",
+          "51A(j)",
+          "51A(k)"
+        ],
+        "correctOption": 1,
+        "explanation": "Article 51A(i) requires every citizen to safeguard public property and to abjure violence.",
+        "order": 10
+      },
+      {
+        "questionText": "Striving towards excellence is under:",
+        "options": [
+          "51A(h)",
+          "51A(i)",
+          "51A(j)",
+          "51A(k)"
+        ],
+        "correctOption": 2,
+        "explanation": "Article 51A(j) requires citizens to strive towards excellence in all spheres of individual and collective activity.",
+        "order": 11
+      },
+      {
+        "questionText": "Duties apply to:",
+        "options": [
+          "Only adults",
+          "Only voters",
+          "All citizens",
+          "Only government employees"
+        ],
+        "correctOption": 2,
+        "explanation": "Fundamental Duties apply to all citizens of India regardless of age, gender, religion, or occupation.",
+        "order": 12
+      },
+      {
+        "questionText": "Which duty promotes harmony among all sections?",
+        "options": [
+          "51A(d)",
+          "51A(e)",
+          "51A(f)",
+          "51A(g)"
+        ],
+        "correctOption": 1,
+        "explanation": "Article 51A(e) promotes harmony and the spirit of common brotherhood among all the people of India.",
+        "order": 13
+      },
+      {
+        "questionText": "Fundamental Duties have legal sanction through:",
+        "options": [
+          "Directly enforced",
+          "Parliament legislation",
+          "Presidential orders",
+          "Supreme Court rulings"
+        ],
+        "correctOption": 1,
+        "explanation": "Parliament can pass legislation to give legal sanction to Fundamental Duties and prescribe penalties for violation.",
+        "order": 14
+      }
+    ]
+  },
+  {
+    "slug": "constitutional-amendments",
+    "title": "Constitutional Amendments Quiz",
+    "description": "Test your knowledge of constitutional amendments.",
+    "level": "advanced",
+    "timeMinutes": 20,
+    "questions": [
+      {
+        "questionText": "Which Amendment added Fundamental Duties to the Constitution?",
+        "options": [
+          "40th Amendment",
+          "42nd Amendment",
+          "44th Amendment",
+          "52nd Amendment"
+        ],
+        "correctOption": 1,
+        "explanation": "The 42nd Constitutional Amendment Act of 1976 added Fundamental Duties (Article 51A) to the Constitution during the Emergency period.",
+        "order": 0
+      },
+      {
+        "questionText": "The 44th Amendment (1978) restored which right?",
+        "options": [
+          "Right to Property removed",
+          "Right to vote restored",
+          "Right to equality",
+          "Right to speech"
+        ],
+        "correctOption": 0,
+        "explanation": "The 44th Amendment (1978) removed the Right to Property from Fundamental Rights.",
+        "order": 1
+      },
+      {
+        "questionText": "Which Amendment lowered voting age from 21 to 18?",
+        "options": [
+          "52nd",
+          "61st",
+          "73rd",
+          "86th"
+        ],
+        "correctOption": 1,
+        "explanation": "The 61st Constitutional Amendment (1988) lowered the voting age from 21 years to 18 years.",
+        "order": 2
+      },
+      {
+        "questionText": "The 73rd Amendment established:",
+        "options": [
+          "Rajya Sabha",
+          "Panchayati Raj",
+          "High Courts",
+          "State PSCs"
+        ],
+        "correctOption": 1,
+        "explanation": "The 73rd Constitutional Amendment (1992) gave constitutional status to Panchayati Raj institutions.",
+        "order": 3
+      },
+      {
+        "questionText": "Anti-defection law was added by which Amendment?",
+        "options": [
+          "42nd",
+          "44th",
+          "52nd",
+          "61st"
+        ],
+        "correctOption": 2,
+        "explanation": "The 52nd Constitutional Amendment (1985) added the Tenth Schedule providing for disqualification on ground of defection.",
+        "order": 4
+      },
+      {
+        "questionText": "Which Amendment introduced Goods and Services Tax?",
+        "options": [
+          "99th",
+          "100th",
+          "101st",
+          "102nd"
+        ],
+        "correctOption": 2,
+        "explanation": "The 101st Constitutional Amendment Act (2016) introduced the Goods and Services Tax (GST) regime in India.",
+        "order": 5
+      },
+      {
+        "questionText": "The 86th Amendment (2002) made education compulsory for age:",
+        "options": [
+          "0-6 years",
+          "6-14 years",
+          "6-18 years",
+          "14-18 years"
+        ],
+        "correctOption": 1,
+        "explanation": "The 86th Amendment inserted Article 21A making free and compulsory education a fundamental right for children aged 6-14.",
+        "order": 6
+      },
+      {
+        "questionText": "Which Amendment added 'Socialist' and 'Secular' to Preamble?",
+        "options": [
+          "40th",
+          "42nd",
+          "44th",
+          "46th"
+        ],
+        "correctOption": 1,
+        "explanation": "The 42nd Amendment (1976) inserted 'Socialist', 'Secular' and 'Integrity' into the Preamble.",
+        "order": 7
+      },
+      {
+        "questionText": "The 74th Amendment pertained to:",
+        "options": [
+          "Panchayati Raj",
+          "Urban Local Bodies",
+          "Cooperative Societies",
+          "Tribunals"
+        ],
+        "correctOption": 1,
+        "explanation": "The 74th Constitutional Amendment (1992) provided constitutional status to Municipalities (Urban Local Bodies).",
+        "order": 8
+      },
+      {
+        "questionText": "Which Amendment gave Sikkim full statehood?",
+        "options": [
+          "32nd",
+          "35th",
+          "36th",
+          "37th"
+        ],
+        "correctOption": 2,
+        "explanation": "The 36th Constitutional Amendment (1975) made Sikkim the 22nd state of India.",
+        "order": 9
+      },
+      {
+        "questionText": "The Supreme Court can be approached to amend the Constitution under:",
+        "options": [
+          "Article 356",
+          "Article 368",
+          "Article 370",
+          "Article 352"
+        ],
+        "correctOption": 1,
+        "explanation": "Article 368 empowers Parliament to amend the Constitution.",
+        "order": 10
+      },
+      {
+        "questionText": "OBC reservations were constitutionally provided by:",
+        "options": [
+          "76th Amendment",
+          "77th Amendment",
+          "127th Amendment",
+          "No Amendment"
+        ],
+        "correctOption": 2,
+        "explanation": "The 127th Constitutional Amendment (2021) restored the power of states to identify Other Backward Classes.",
+        "order": 11
+      },
+      {
+        "questionText": "National Judicial Appointments Commission was created by:",
+        "options": [
+          "98th Amendment",
+          "99th Amendment",
+          "100th Amendment",
+          "101st Amendment"
+        ],
+        "correctOption": 1,
+        "explanation": "The 99th Constitutional Amendment (2014) established the National Judicial Appointments Commission.",
+        "order": 12
+      },
+      {
+        "questionText": "Which Amendment created the National Capital Territory of Delhi?",
+        "options": [
+          "67th",
+          "69th",
+          "71st",
+          "73rd"
+        ],
+        "correctOption": 1,
+        "explanation": "The 69th Constitutional Amendment (1991) gave special status to Delhi as the National Capital Territory.",
+        "order": 13
+      },
+      {
+        "questionText": "The 7th Amendment reorganized states on the basis of:",
+        "options": [
+          "Population",
+          "Language",
+          "Religion",
+          "Geography"
+        ],
+        "correctOption": 1,
+        "explanation": "The 7th Constitutional Amendment (1956) reorganized states on linguistic basis.",
+        "order": 14
+      },
+      {
+        "questionText": "Cooperative Societies were added to Fundamental Rights by:",
+        "options": [
+          "97th Amendment",
+          "99th Amendment",
+          "100th Amendment",
+          "101st Amendment"
+        ],
+        "correctOption": 0,
+        "explanation": "The 97th Constitutional Amendment (2011) gave constitutional status to cooperative societies.",
+        "order": 15
+      },
+      {
+        "questionText": "Which Amendment is called the 'Mini Constitution'?",
+        "options": [
+          "7th Amendment",
+          "24th Amendment",
+          "42nd Amendment",
+          "44th Amendment"
+        ],
+        "correctOption": 2,
+        "explanation": "The 42nd Constitutional Amendment (1976) is called the 'Mini Constitution' as it made comprehensive changes.",
+        "order": 16
+      },
+      {
+        "questionText": "The Constitution (104th Amendment) extended reservations for SC/ST till:",
+        "options": [
+          "2020",
+          "2030",
+          "2040",
+          "Indefinitely"
+        ],
+        "correctOption": 1,
+        "explanation": "The 104th Constitutional Amendment (2020) extended reservations for SCs and STs for 10 more years till 2030.",
+        "order": 17
+      },
+      {
+        "questionText": "Emergency provisions were amended by which Amendment to prevent misuse?",
+        "options": [
+          "38th",
+          "42nd",
+          "44th",
+          "52nd"
+        ],
+        "correctOption": 2,
+        "explanation": "The 44th Amendment (1978) amended emergency provisions to prevent misuse.",
+        "order": 18
+      },
+      {
+        "questionText": "First Amendment to the Constitution was passed in:",
+        "options": [
+          "1950",
+          "1951",
+          "1952",
+          "1953"
+        ],
+        "correctOption": 1,
+        "explanation": "The First Constitutional Amendment (1951) added the Ninth Schedule to protect land reform laws from judicial review.",
+        "order": 19
+      }
+    ]
+  },
+  {
+    "slug": "landmark-cases",
+    "title": "Landmark Cases Quiz",
+    "description": "Explore important landmark cases and their impact.",
+    "level": "advanced",
+    "timeMinutes": 20,
+    "questions": [
+      {
+        "questionText": "Kesavananda Bharati case established the doctrine of:",
+        "options": [
+          "Judicial review",
+          "Basic structure",
+          "Implied powers",
+          "Federal supremacy"
+        ],
+        "correctOption": 1,
+        "explanation": "Kesavananda Bharati v. State of Kerala (1973) established the 'Basic Structure' doctrine.",
+        "order": 0
+      },
+      {
+        "questionText": "Which case established that Right to Life includes Right to Livelihood?",
+        "options": [
+          "Maneka Gandhi case",
+          "Olga Tellis case",
+          "Vishaka case",
+          "MC Mehta case"
+        ],
+        "correctOption": 1,
+        "explanation": "Olga Tellis v. Bombay Municipal Corporation (1985) held that the right to livelihood is part of the right to life under Article 21.",
+        "order": 1
+      },
+      {
+        "questionText": "Vishaka Guidelines relate to:",
+        "options": [
+          "Environmental protection",
+          "Sexual harassment at workplace",
+          "Child labor",
+          "Right to education"
+        ],
+        "correctOption": 1,
+        "explanation": "Vishaka v. State of Rajasthan (1997) laid down guidelines to prevent sexual harassment of women at the workplace.",
+        "order": 2
+      },
+      {
+        "questionText": "The Golaknath case held that Parliament:",
+        "options": [
+          "Can amend all rights",
+          "Cannot amend Fundamental Rights",
+          "Has unlimited power",
+          "Must consult states"
+        ],
+        "correctOption": 1,
+        "explanation": "Golaknath v. State of Punjab (1967) held that Parliament cannot abridge or take away Fundamental Rights.",
+        "order": 3
+      },
+      {
+        "questionText": "Maneka Gandhi case expanded Article 21 to include:",
+        "options": [
+          "Property rights",
+          "Procedural due process",
+          "Right to vote",
+          "Right to assembly"
+        ],
+        "correctOption": 1,
+        "explanation": "Maneka Gandhi v. Union of India (1978) held that the procedure for depriving a person of life and liberty must be fair, just, and reasonable.",
+        "order": 4
+      },
+      {
+        "questionText": "SR Bommai case dealt with:",
+        "options": [
+          "Freedom of press",
+          "President's Rule in States",
+          "Electoral reforms",
+          "Minority rights"
+        ],
+        "correctOption": 1,
+        "explanation": "SR Bommai v. Union of India (1994) held that floor test must be conducted before imposing President's Rule.",
+        "order": 5
+      },
+      {
+        "questionText": "Navtej Singh Johar case (2018) decriminalized:",
+        "options": [
+          "Drug use",
+          "Section 377 - same sex relations",
+          "Sedition",
+          "Blasphemy"
+        ],
+        "correctOption": 1,
+        "explanation": "Navtej Singh Johar v. Union of India (2018) decriminalized consensual same-sex relationships between adults.",
+        "order": 6
+      },
+      {
+        "questionText": "Right to Privacy was declared Fundamental Right in:",
+        "options": [
+          "KS Puttaswamy case 2017",
+          "Maneka Gandhi case 1978",
+          "NALSA case 2014",
+          "Shreya Singhal 2015"
+        ],
+        "correctOption": 0,
+        "explanation": "Justice K.S. Puttaswamy v. Union of India (2017) declared Right to Privacy as a fundamental right under Article 21.",
+        "order": 7
+      },
+      {
+        "questionText": "NALSA case (2014) recognized rights of:",
+        "options": [
+          "Minorities",
+          "Transgender persons",
+          "Disabled people",
+          "Migrant workers"
+        ],
+        "correctOption": 1,
+        "explanation": "National Legal Services Authority v. Union of India (2014) recognized transgender persons as the 'third gender'.",
+        "order": 8
+      },
+      {
+        "questionText": "Triple Talaq was declared unconstitutional in:",
+        "options": [
+          "Shayara Bano case",
+          "Shah Bano case",
+          "Mary Roy case",
+          "Sarla Mudgal case"
+        ],
+        "correctOption": 0,
+        "explanation": "Shayara Bano v. Union of India (2017) declared the practice of Triple Talaq as unconstitutional and void.",
+        "order": 9
+      },
+      {
+        "questionText": "MC Mehta cases primarily deal with:",
+        "options": [
+          "Labor rights",
+          "Environmental protection",
+          "Criminal procedure",
+          "Property rights"
+        ],
+        "correctOption": 1,
+        "explanation": "MC Mehta v. Union of India covers multiple cases primarily dealing with environmental protection.",
+        "order": 10
+      },
+      {
+        "questionText": "Shreya Singhal case struck down which Section of IT Act?",
+        "options": [
+          "Section 66A",
+          "Section 67",
+          "Section 69",
+          "Section 72"
+        ],
+        "correctOption": 0,
+        "explanation": "Shreya Singhal v. Union of India (2015) struck down Section 66A of the IT Act as unconstitutional.",
+        "order": 11
+      },
+      {
+        "questionText": "Indra Sawhney case (1992) upheld OBC reservations and capped total at:",
+        "options": [
+          "40%",
+          "49.5%",
+          "50%",
+          "60%"
+        ],
+        "correctOption": 1,
+        "explanation": "Indra Sawhney v. Union of India (1992) upheld 27% OBC reservations but held total reservations should not ordinarily exceed 50%.",
+        "order": 12
+      },
+      {
+        "questionText": "ADM Jabalpur case (1976) controversially held during Emergency that:",
+        "options": [
+          "Rights expanded",
+          "Habeas Corpus suspended",
+          "President has no power",
+          "Courts have jurisdiction"
+        ],
+        "correctOption": 1,
+        "explanation": "ADM Jabalpur v. Shivkant Shukla (1976) held that during Emergency, the right to move courts for Habeas Corpus is suspended.",
+        "order": 13
+      },
+      {
+        "questionText": "Lily Thomas case (2013) disqualified convicted MPs and MLAs under:",
+        "options": [
+          "Article 19",
+          "Article 102/191",
+          "Section 8 RPA",
+          "Article 326"
+        ],
+        "correctOption": 2,
+        "explanation": "Lily Thomas v. Union of India (2013) held that lawmakers convicted and sentenced to 2+ years are immediately disqualified.",
+        "order": 14
+      },
+      {
+        "questionText": "Common Cause case (2018) recognized:",
+        "options": [
+          "Privacy as right",
+          "Right to die with dignity",
+          "LGBTQ+ rights",
+          "Environmental rights"
+        ],
+        "correctOption": 1,
+        "explanation": "Common Cause v. Union of India (2018) recognized the right to die with dignity as part of Article 21.",
+        "order": 15
+      },
+      {
+        "questionText": "Aruna Shanbaug case dealt with:",
+        "options": [
+          "Euthanasia",
+          "Death penalty",
+          "Divorce rights",
+          "Custody"
+        ],
+        "correctOption": 0,
+        "explanation": "Aruna Ramchandra Shanbaug v. Union of India (2011) allowed passive euthanasia in extraordinary circumstances.",
+        "order": 16
+      },
+      {
+        "questionText": "Sterlite case primarily involved:",
+        "options": [
+          "Land acquisition",
+          "Industrial pollution",
+          "Water rights",
+          "Forest rights"
+        ],
+        "correctOption": 1,
+        "explanation": "The Sterlite copper plant case involved industrial pollution and public health concerns in Thoothukudi.",
+        "order": 17
+      },
+      {
+        "questionText": "Suresh Kumar Koushal case (2013) had reversed which judgment?",
+        "options": [
+          "Naz Foundation case on Section 377",
+          "Privacy judgment",
+          "Triple Talaq case",
+          "Vishaka case"
+        ],
+        "correctOption": 0,
+        "explanation": "Suresh Kumar Koushal v. Naz Foundation (2013) reversed the Delhi High Court's Naz Foundation judgment.",
+        "order": 18
+      },
+      {
+        "questionText": "Which case established guidelines for death penalty sentencing?",
+        "options": [
+          "Bachan Singh case",
+          "Machhi Singh case",
+          "Shatrughan case",
+          "Jagmohan case"
+        ],
+        "correctOption": 0,
+        "explanation": "Bachan Singh v. State of Punjab (1980) established the 'rarest of rare' doctrine for imposing the death penalty.",
+        "order": 19
+      }
+    ]
+  }
+]

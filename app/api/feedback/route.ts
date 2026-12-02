@@ -27,19 +27,7 @@ export async function POST(
     }
 
     // Determine userId - authenticated user or guest
-    let userId: string | null = null;
-    if (session) {
-      userId = session.id;
-    } else {
-      // For guest conversations, we store feedback without userId
-      // and rely on conversationId + guestSessionId tracking
-      const guestConv = await prisma.conversation.findFirst({
-        where: { id: conversationId, isGuest: true },
-        select: { guestSessionId: true },
-      });
-      // We'll store null userId for guest feedback; frontend tracks guest session
-      userId = null;
-    }
+    const userId: string | null = session ? session.id : null;
 
     // Create feedback entry
     const feedback = await prisma.feedback.create({

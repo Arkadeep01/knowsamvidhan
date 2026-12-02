@@ -27,9 +27,17 @@ function cleanText(value) {
     .trim();
 }
 
-function ordinal(value) {
-  const match = String(value).match(/^(\d+)/);
-  return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
+function normalizeArticleNumber(value) {
+  return String(value).replace(/-/g, "").toUpperCase();
+}
+
+function compareArticleNumbers(left, right) {
+  const leftMatch = normalizeArticleNumber(left).match(/^(\d+)([A-Z]*)$/);
+  const rightMatch = normalizeArticleNumber(right).match(/^(\d+)([A-Z]*)$/);
+  if (!leftMatch || !rightMatch) return String(left).localeCompare(String(right));
+  const numberDifference = Number(leftMatch[1]) - Number(rightMatch[1]);
+  if (numberDifference !== 0) return numberDifference;
+  return leftMatch[2].localeCompare(rightMatch[2]);
 }
 
 const text = await getSource();
@@ -38,8 +46,9 @@ const lines = text.split(/\r?\n/);
 const articlePartMap = new Map();
 const partTitles = new Map();
 let currentPart = null;
+const articleReferencePattern = /(?:^|\s)\[?(\d{1,3}[A-Z]{0,2}(?:-[A-Z])?)\s*\.\s+/g;
 for (let i = 0; i < 1380; i += 1) {
-  const partMatch = lines[i].match(/^\s*PART\s+([IVXA-Z]+)\s*$/);
+  const partMatch = lines[i].match(/^\s*(?:\d+\s*)?\[?\s*PART\s+([IVX]{1,5}[AB]?)\s*\]?\s*$/);
   if (partMatch) {
     currentPart = partMatch[1];
     for (let j = i + 1; j < i + 8; j += 1) {
@@ -51,35 +60,60 @@ for (let i = 0; i < 1380; i += 1) {
     continue;
   }
   if (!currentPart) continue;
-  const articleMatch = lines[i].replace(/^##\s*/, "").match(/^\[?(\d{1,3}[A-Z]?)\s*\.\s+(.+)$/);
-  if (!articleMatch) continue;
-  if (!articlePartMap.has(currentPart)) articlePartMap.set(currentPart, []);
-  articlePartMap.get(currentPart).push(articleMatch[1]);
+  articleReferencePattern.lastIndex = 0;
+  for (const articleMatch of lines[i].replace(/^##\s*/, "").matchAll(articleReferencePattern)) {
+    if (!articlePartMap.has(currentPart)) articlePartMap.set(currentPart, []);
+    articlePartMap.get(currentPart).push(normalizeArticleNumber(articleMatch[1]));
+  }
 }
 
 const contentsTitles = new Map();
+const omittedArticleNumbers = new Set();
+const contentsArticlePattern = /(?:^|\s)\[?(\d{1,3}[A-Z]{0,2}(?:-[A-Z])?)\s*\.\s+/g;
 for (let i = 0; i < 1380; i += 1) {
-  const match = lines[i].match(/^\s*\[?(\d{1,3}[A-Z]?)\s*\.\s+(.+?)\s*\]?\s*$/);
-  if (!match) continue;
-  const title = cleanText(match[2]).replace(/—Omitted\.?/gi, "").split(/\.\s+\d{1,3}[A-Z]?\s*\./)[0].replace(/\.$/, "").trim();
-  if (title && !contentsTitles.has(match[1])) contentsTitles.set(match[1], title);
+  contentsArticlePattern.lastIndex = 0;
+  const headings = [...lines[i].matchAll(contentsArticlePattern)];
+  for (let headingIndex = 0; headingIndex < headings.length; headingIndex += 1) {
+    const heading = headings[headingIndex];
+    const articleNumber = normalizeArticleNumber(heading[1]);
+    const titleStart = heading.index + heading[0].length;
+    const titleEnd = headings[headingIndex + 1]?.index ?? lines[i].length;
+    const rawTitle = lines[i].slice(titleStart, titleEnd).trim();
+    if (/omitted/i.test(rawTitle)) omittedArticleNumbers.add(articleNumber);
+    const title = cleanText(rawTitle)
+      .replace(/[-—–−⎯]\s*Omitted\.?/gi, "")
+      .replace(/\.$/, "")
+      .trim();
+    if (title && !contentsTitles.has(articleNumber)) contentsTitles.set(articleNumber, title);
+  }
 }
+
+const partTwoArticles = articlePartMap.get("II") || [];
+articlePartMap.set("II", partTwoArticles.filter((number) => number !== "12"));
+if (!articlePartMap.has("III")) articlePartMap.set("III", []);
+if (!articlePartMap.get("III").includes("12")) articlePartMap.get("III").unshift("12");
+// Articles 12 and 243 appear before their Part headings in the source contents.
+articlePartMap.set("VIII", (articlePartMap.get("VIII") || []).filter((number) => number !== "243"));
+if (!articlePartMap.has("IX")) articlePartMap.set("IX", []);
+if (!articlePartMap.get("IX").includes("243")) articlePartMap.get("IX").unshift("243");
 
 const bodyPartAt = new Map();
 let bodyPart = null;
 for (let i = 1444; i < 8680; i += 1) {
   const clean = lines[i].replace(/^##\s*/, "").trim();
-  const partMatches = clean.match(/\bPART\s+([IVX]{1,5}[AB]?)\b/g);
-  if (partMatches) bodyPart = partMatches[partMatches.length - 1].replace(/^PART\s*/, "");
+  const partMatch =
+    clean.match(/^\s*(?:\d+\s*)?\[?\s*PART\s+([IVX]{1,5}[AB]?)(?:\b.*)?$/) ||
+    clean.match(/\[\s*PART\s+([IVX]{1,5}[AB]?)\b/);
+  if (partMatch) bodyPart = partMatch[1];
   bodyPartAt.set(i, bodyPart);
 }
 
-const articleLine = /^\[?(\d{1,3}[A-Z]?)\s*\.\s*(.+)$/;
+const articleLine = /^\*?\s*(?:\[\s*)?(\d{1,3}[A-Z]{0,2}(?:-[A-Z])?)\s*\.\s*(.+)$/;
 const matches = [];
 for (let i = 1444; i < 8680; i += 1) {
   const clean = lines[i].replace(/^##\s*/, "").replace(/\s+([.,;:])/g, "$1");
   const match = clean.match(articleLine);
-  if (match) matches.push({ index: i, number: match[1], rest: match[2] });
+  if (match) matches.push({ index: i, number: normalizeArticleNumber(match[1]), rest: match[2] });
 }
 
 const byNumber = new Map();
@@ -95,12 +129,34 @@ for (let k = 0; k < matches.length; k += 1) {
   }
   const chunks = body.trim() ? [body.trim()] : [];
   const nextIndex = k + 1 < matches.length ? matches[k + 1].index : 8680;
+  let skipPartTitle = false;
   for (let i = current.index + 1; i < nextIndex; i += 1) {
     const line = lines[i].trim();
     if (!line || /^>\s/.test(line) || /^\d{1,3}$/.test(line)) continue;
-    chunks.push(line.replace(/^##\s*/, ""));
+    const cleanLine = line.replace(/^##\s*/, "").trim();
+    if (skipPartTitle) {
+      skipPartTitle = false;
+      continue;
+    }
+    if (/^\s*(?:\d+\s*)?\[?\s*PART\s+[IVX]{1,5}[AB]?\s*\]?\s*$/i.test(cleanLine)) {
+      skipPartTitle = true;
+      continue;
+    }
+    const inlinePartMarker = cleanLine.match(/\[\s*PART\s+[IVX]{1,5}[AB]?\b/i);
+    if (inlinePartMarker) {
+      const contentBeforeMarker = cleanLine.slice(0, inlinePartMarker.index).trim();
+      if (contentBeforeMarker) chunks.push(contentBeforeMarker);
+      skipPartTitle = true;
+      continue;
+    }
+    if (/^\(Part\s+[IVX]{1,5}[AB]?\./i.test(cleanLine)) continue;
+    if ([...partTitles.values()].some((partTitle) => partTitle.toLowerCase() === cleanLine.toLowerCase())) continue;
+    if (cleanLine === "General") continue;
+    chunks.push(cleanLine);
   }
-  const officialText = cleanText(chunks.join(" ").replace(/^[\s"“”\[\]—–.\-]+/u, ""));
+  const officialText = cleanText(chunks.join(" ").replace(/^[\s"“”\[\]—–.\-]+/u, ""))
+    .replace(/\s+PART\s+[IVX]{1,5}[AB]?(?:\s+[A-Z][A-Za-z ]*)?$/i, "")
+    .replace(/(?<=[.!?])\s+\d{1,3}$/, "");
   if (!officialText || /Omitted/i.test(officialText) && officialText.length < 120) continue;
   const previous = byNumber.get(current.number);
   if (!previous) {
@@ -114,21 +170,89 @@ for (let k = 0; k < matches.length; k += 1) {
   }
 }
 
-const articles = [...byNumber.values()].sort((a, b) => ordinal(a.number) - ordinal(b.number));
-const articleByNumber = new Map(articles.map((article) => [article.number, article]));
+const existingArticlePath = path.join(outputDir, "articles.json");
+const existingArticles = fs.existsSync(existingArticlePath)
+  ? JSON.parse(fs.readFileSync(existingArticlePath, "utf8"))
+  : [];
+for (const existing of existingArticles) {
+  const number = normalizeArticleNumber(
+    String(existing.articleNumber).replace(/^Article\s+/i, ""),
+  );
+  if (!byNumber.has(number)) {
+    byNumber.set(number, {
+      number,
+      existingRecord: existing,
+      partNumber: String(existing.partNumber || "").replace(/^Part\s+/i, ""),
+    });
+  }
+}
+
+for (const number of omittedArticleNumbers) {
+  if (byNumber.has(number)) {
+    byNumber.get(number).legalStatus = "OMITTED";
+  } else {
+    const existing = existingArticles.find(
+      (article) =>
+        normalizeArticleNumber(
+          String(article.articleNumber).replace(/^Article\s+/i, ""),
+        ) === number,
+    );
+    if (existing) {
+      byNumber.set(number, {
+        number,
+        existingRecord: existing,
+        partNumber: String(existing.partNumber || "").replace(/^Part\s+/i, ""),
+      });
+    }
+  }
+}
+
+byNumber.set("31D", {
+  number: "31D",
+  articleNumber: "Article 31D",
+  title: "Saving of laws in respect of anti-national activities",
+  officialText: "Omitted.",
+  bodyPart: "III",
+  legalStatus: "OMITTED",
+});
+
+const articles = [...byNumber.values()].sort((a, b) => compareArticleNumbers(a.number, b.number));
 
 function extractClauses(article) {
-  const parts = article.officialText.split(/\(\d{1,2}\)\s*/).filter(Boolean);
-  if (parts.length < 2) return [];
-  return parts.slice(1).map((text, index) => ({
-    clauseNumber: String(index + 1),
-    text: cleanText(text),
+  const markers = [];
+  const pattern = /(?:^|\s)\((\d{1,2})\)\s+/g;
+  let expectedNumber = 1;
+  for (const match of article.officialText.matchAll(pattern)) {
+    const number = Number(match[1]);
+    if (number !== expectedNumber) continue;
+    markers.push({
+      clauseNumber: String(number),
+      start: match.index + (match[0].startsWith(" ") ? 1 : 0),
+      end: match.index + match[0].length,
+    });
+    expectedNumber += 1;
+  }
+  return markers.map((marker, index) => ({
+    clauseNumber: marker.clauseNumber,
+    text: cleanText(
+      article.officialText.slice(
+        marker.end,
+        markers[index + 1]?.start ?? article.officialText.length,
+      ),
+    ),
   })).filter((clause) => clause.text.length > 10);
 }
 
 const enrichedArticles = articles.map((article) => {
+  if (article.existingRecord) {
+    return {
+      ...article.existingRecord,
+      legalStatus: article.legalStatus || article.existingRecord.legalStatus || null,
+      sourceUrl: SOURCE_URL,
+    };
+  }
   const firstSentence = article.officialText.split(/(?<=\.)\s/)[0] || article.officialText;
-  const partNumber = article.bodyPart || [...articlePartMap.entries()].find(([, numbers]) => numbers.includes(article.number))?.[0] || "";
+  const partNumber = [...articlePartMap.entries()].find(([, numbers]) => numbers.includes(article.number))?.[0] || article.bodyPart || article.partNumber || "";
   const partTitle = partTitles.get(partNumber) || "Constitution of India";
   return {
     articleNumber: article.articleNumber,
@@ -142,14 +266,24 @@ const enrichedArticles = articles.map((article) => {
     partNumber: partNumber ? `Part ${partNumber}` : "",
     clauses: extractClauses(article),
     sourceUrl: SOURCE_URL,
+    legalStatus: article.legalStatus || null,
   };
 });
 
+const articleNumbersByPart = new Map();
+for (const article of enrichedArticles) {
+  const roman = String(article.partNumber || "").replace(/^Part\s+/i, "");
+  if (!roman) continue;
+  if (!articleNumbersByPart.has(roman)) articleNumbersByPart.set(roman, []);
+  articleNumbersByPart.get(roman).push(
+    normalizeArticleNumber(String(article.articleNumber).replace(/^Article\s+/i, "")),
+  );
+}
+
 const parts = [...partTitles.entries()]
-  .filter(([roman]) => (articlePartMap.get(roman) || []).some((number) => articleByNumber.has(number)))
+  .filter(([roman]) => (articleNumbersByPart.get(roman) || []).length > 0)
   .map(([roman, title]) => {
-    const numbers = (articlePartMap.get(roman) || []).filter((number) => articleByNumber.has(number));
-    const ordered = numbers.sort((a, b) => ordinal(a) - ordinal(b));
+    const ordered = (articleNumbersByPart.get(roman) || []).sort(compareArticleNumbers);
     const range = ordered.length ? `Articles ${ordered[0]}–${ordered[ordered.length - 1]}` : "";
     return {
       partNumber: `Part ${roman}`,
@@ -160,6 +294,16 @@ const parts = [...partTitles.entries()]
       sourceUrl: SOURCE_URL,
     };
   });
+
+const articleNumberSet = new Set(enrichedArticles.map((article) => article.articleNumber));
+if (articleNumberSet.size !== enrichedArticles.length) {
+  throw new Error("Duplicate constitutional Article numbers were generated.");
+}
+for (const article of enrichedArticles) {
+  if (article.articleNumber === "Article 243Z" && /\b243ZA\s+Elections to the Municipalities\./i.test(article.officialText || "")) {
+    throw new Error("Article 243Z still contains the Article 243ZA heading.");
+  }
+}
 
 const scheduleData = [
   ["I", "First Schedule", "first-schedule", "The States and the Union territories", ["The States", "The Union territories"]],

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { sortArticles } from "@/lib/article-number-sort";
 
 export async function GET(
   _req: Request,
@@ -9,16 +10,16 @@ export async function GET(
 
   const part = await prisma.part.findUnique({
     where: { id: slug },
-    include: {
-      articlesList: {
-        orderBy: { articleNumber: "asc" },
-      },
-    },
+    include: { articlesList: true },
   });
 
   if (!part) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
-  return NextResponse.json(part);
+  return NextResponse.json({
+    ...part,
+    articles: part.articlesList.length,
+    articlesList: sortArticles(part.articlesList),
+  });
 }

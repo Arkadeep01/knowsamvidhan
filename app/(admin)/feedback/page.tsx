@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import AdminSidebar from "@/components/admin_sidebar";
+import { displayName } from "@/lib/feedback-display";
 import {
   MessageSquare,
   Star,
@@ -18,7 +19,7 @@ import {
 
 interface Feedback {
   id: string;
-  name: string;
+  name: string | null;
   rating: number;
   comment: string;
   createdAt: string;
@@ -418,11 +419,11 @@ export default function AdminFeedbackPage() {
                             className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold text-white shrink-0 shadow-sm"
                             style={{ background: `hsl(${hue}, 60%, 52%)` }}
                           >
-                            {(f.name || "A").charAt(0).toUpperCase()}
+                            {displayName(f.name).charAt(0).toUpperCase()}
                           </div>
                           <div className="min-w-0">
                             <div className="text-sm font-bold text-stone-900 truncate leading-tight">
-                              {f.name || "Anonymous"}
+                              {displayName(f.name)}
                             </div>
                             <div className="text-[11px] text-stone-400 mt-0.5">
                               {new Date(f.createdAt).toLocaleDateString("en-IN", {

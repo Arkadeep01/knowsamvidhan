@@ -11,8 +11,8 @@ import {
   KeyRound,
   FilePenLine,
   UserCog,
+  ChevronLeft,
   ChevronRight,
-  BadgeCheck,
   LucideIcon,
 } from "lucide-react";
 
@@ -48,22 +48,16 @@ interface TopActor {
   value: number;
 }
 
-interface ComplianceData {
-  enabled: boolean;
-  retentionDays: number;
-  exportEnabled: boolean;
-}
-
 interface AuditApiResponse {
   success: boolean;
-
   metrics: AuditMetrics;
-
   logs: AuditLog[];
-
+  pagination: {
+    page: number;
+    totalPages: number;
+    total: number;
+  };
   topActors: TopActor[];
-
-  compliance: ComplianceData;
 }
 
 // ───────────────── STYLES ─────────────────
@@ -143,6 +137,7 @@ const StatCard = ({
 
 export default function AuditLogsPage() {
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   const [metrics, setMetrics] = useState<AuditMetrics>({
     totalEvents24h: 0,
@@ -152,40 +147,44 @@ export default function AuditLogsPage() {
   });
 
   const [logs, setLogs] = useState<AuditLog[]>([]);
-
   const [topActors, setTopActors] = useState<TopActor[]>([]);
-
-  const [compliance, setCompliance] = useState<ComplianceData>({
-    enabled: false,
-    retentionDays: 365,
-    exportEnabled: false,
-  });
+  const [search, setSearch] = useState("");
+  const [scope, setScope] = useState("");
+  const [severity, setSeverity] = useState("");
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
 
   useEffect(() => {
     async function fetchAuditLogs() {
       try {
-        const res = await fetch("/api/admin/audit-logs");
-
+        const params = new URLSearchParams({
+          page: String(page),
+          limit: "20",
+          ...(search.trim() && { search: search.trim() }),
+          ...(scope && { scope }),
+          ...(severity && { severity }),
+        });
+        const res = await fetch(`/api/audit_logs?${params.toString()}`);
         const data: AuditApiResponse = await res.json();
 
-        if (!data.success) return;
-
+        if (!res.ok || !data.success) {
+          throw new Error("error" in data ? String(data.error) : "Failed to fetch audit logs");
+        }
         setMetrics(data.metrics);
-
         setLogs(data.logs);
-
         setTopActors(data.topActors);
-
-        setCompliance(data.compliance);
+        setTotalPages(Math.max(1, data.pagination.totalPages));
+        setError(null);
       } catch (error) {
         console.error(error);
+        setError(error instanceof Error ? error.message : "Failed to fetch audit logs");
       } finally {
         setLoading(false);
       }
     }
 
     fetchAuditLogs();
-  }, []);
+  }, [page, search, scope, severity]);
 
   if (loading) {
     return (
@@ -196,6 +195,17 @@ export default function AuditLogsPage() {
           <p className="text-sm text-gray-400 font-medium">
             Loading audit logs...
           </p>
+        </main>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen flex bg-[#F5F5F5] font-descriptive">
+        <AdminSidebar />
+        <main className="pl-72 flex-1 flex items-center justify-center">
+          <p role="alert" className="text-sm font-medium text-red-600">{error}</p>
         </main>
       </div>
     );
@@ -219,7 +229,7 @@ export default function AuditLogsPage() {
                 </h2>
 
                 <p className="text-sm text-gray-400 mt-1">
-                  AI-flagged events with real-time frequency analysis.
+                  Recorded administrative and platform events.
                 </p>
               </div>
 
@@ -273,6 +283,51 @@ export default function AuditLogsPage() {
                 <h2 className="text-[18px] font-semibold text-gray-900 tracking-[-0.02em]">
                   Action history
                 </h2>
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(event) => {
+                    setSearch(event.target.value);
+                    setPage(1);
+                  }}
+                  placeholder="Search action, actor, or target"
+                  className="mt-4 w-full rounded-xl border border-gray-200 px-4 py-2 text-sm outline-none focus:border-orange-400"
+                />
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <select
+                    value={scope}
+                    onChange={(event) => {
+                      setScope(event.target.value);
+                      setPage(1);
+                    }}
+                    className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                    aria-label="Filter by audit scope"
+                  >
+                    <option value="">All scopes</option>
+                    <option value="IAM">IAM</option>
+                    <option value="SECURITY">Security</option>
+                    <option value="DATABASE">Database</option>
+                    <option value="CONTENT">Content</option>
+                    <option value="SETTINGS">Settings</option>
+                    <option value="SYSTEM">System</option>
+                  </select>
+                  <select
+                    value={severity}
+                    onChange={(event) => {
+                      setSeverity(event.target.value);
+                      setPage(1);
+                    }}
+                    className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                    aria-label="Filter by audit severity"
+                  >
+                    <option value="">All severities</option>
+                    <option value="INFO">Info</option>
+                    <option value="LOW">Low</option>
+                    <option value="MEDIUM">Medium</option>
+                    <option value="HIGH">High</option>
+                    <option value="CRITICAL">Critical</option>
+                  </select>
+                </div>
               </div>
 
               {/* TABLE HEADER */}
@@ -292,6 +347,9 @@ export default function AuditLogsPage() {
               {/* SCROLLABLE ROWS */}
 
               <div className="overflow-y-auto max-h-205">
+                {logs.length === 0 && (
+                  <p className="px-8 py-10 text-sm text-gray-500">No audit events found.</p>
+                )}
                 {logs.map((log) => {
                   const Icon = scopeIcons[log.scope] || Activity;
 
@@ -334,6 +392,29 @@ export default function AuditLogsPage() {
                     </div>
                   );
                 })}
+              </div>
+              <div className="flex items-center justify-between border-t border-gray-100 px-8 py-4">
+                <span className="text-sm text-gray-500">Page {page} of {totalPages}</span>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    disabled={page <= 1}
+                    onClick={() => setPage((current) => Math.max(1, current - 1))}
+                    className="rounded-lg border border-gray-200 p-2 disabled:opacity-40"
+                    aria-label="Previous audit log page"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={page >= totalPages}
+                    onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
+                    className="rounded-lg border border-gray-200 p-2 disabled:opacity-40"
+                    aria-label="Next audit log page"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -379,61 +460,6 @@ export default function AuditLogsPage() {
                 </div>
               </div>
 
-              {/* COMPLIANCE */}
-              <div className="bg-white rounded-3xl border border-[#E5E7EB] p-7">
-                <h3 className="text-2xl font-bold text-gray-900 mb-8">
-                  Compliance
-                </h3>
-
-                <div className="space-y-6">
-                  <div className="flex items-center justify-between">
-                    <span className="text-gray-500 font-medium">Retention</span>
-
-                    <span className="text-gray-900 font-semibold">
-                      {compliance.retentionDays} days
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <span className="text-gray-500 font-medium">
-                      Tamper-evident
-                    </span>
-
-                    <div className="px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 text-sm font-bold">
-                      {compliance.enabled ? "Enabled" : "Disabled"}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <span className="text-gray-500 font-medium">Export</span>
-
-                    <div className="flex items-center gap-1 text-gray-900 font-semibold">
-                      {compliance.exportEnabled ? "Available" : "Unavailable"}
-
-                      <ChevronRight className="w-4 h-4 text-gray-400" />
-                    </div>
-                  </div>
-
-                  <div className="pt-5 border-t border-gray-100">
-                    <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
-                        <BadgeCheck className="w-6 h-6 text-emerald-600" />
-                      </div>
-
-                      <div>
-                        <p className="font-bold text-gray-900">
-                          Audit integrity verified
-                        </p>
-
-                        <p className="text-sm text-gray-400 mt-1 leading-relaxed">
-                          No suspicious log tampering or integrity violations
-                          detected.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
           </section>
         </div>

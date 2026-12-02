@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Share2, Tag, ChevronDown, ChevronUp } from "lucide-react";
-import { scheduleEnrichment, type EnrichedTopic, type RichBlock } from "@/data/constitutional/schedule-enrichment";
+import type { EnrichedTopic, RichBlock, ScheduleEnrichment } from "@/lib/schedule-content";
 
 interface TagDetail { tag: string; detail: string; }
 
@@ -19,6 +19,7 @@ interface Schedule {
   description: string;
   topics: string[];
   tagDetails: TagDetail[];
+  enrichment: ScheduleEnrichment | null;
 }
 
 function RichBlocks({ blocks }: { blocks: RichBlock[] }) {
@@ -145,7 +146,7 @@ export default function ScheduleDetailPage() {
     );
   }
 
-  const enrichment = scheduleEnrichment[schedule.slug];
+  const enrichment = schedule.enrichment;
   const topics: EnrichedTopic[] = enrichment?.topics ?? schedule.tagDetails.map((td) => ({
     title: td.tag,
     blocks: [{ kind: "p" as const, text: td.detail }],

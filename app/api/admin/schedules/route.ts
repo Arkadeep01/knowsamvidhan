@@ -1,15 +1,19 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getActiveAdminSession } from "@/lib/admin-auth";
+import { recordAdminAudit } from "@/lib/admin-audit";
+import { parseScheduleContent, parseScheduleTagDetails } from "@/lib/schedule-content";
 
 function formatTopics(topics: string): string[] {
   return topics.split(",").map((t: string) => t.trim()).filter(Boolean);
 }
 
-function parseTagDetails(raw: string): { tag: string; detail: string }[] {
-  try { return JSON.parse(raw); } catch { return []; }
-}
-
 export async function GET() {
+  const session = await getActiveAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   const schedules = await prisma.schedule.findMany({
     orderBy: { createdAt: "asc" },
   });
@@ -22,13 +26,19 @@ export async function GET() {
     title:       s.title,
     description: s.description ?? "",
     topics:      formatTopics(s.topics),
-    tagDetails:  parseTagDetails(s.tagDetails),
+    tagDetails:  parseScheduleTagDetails(s.tagDetails),
+    enrichment:  parseScheduleContent(s.richContent),
   }));
 
   return NextResponse.json({ schedules: formatted });
 }
 
 export async function POST(req: Request) {
+  const session = await getActiveAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   const body = await req.json();
 
   const topics = Array.isArray(body.topics)
@@ -39,16 +49,28 @@ export async function POST(req: Request) {
     Array.isArray(body.tagDetails) ? body.tagDetails : []
   );
 
-  const created = await prisma.schedule.create({
-    data: {
-      shortId:     body.shortId,
-      schedule:    body.schedule,
-      slug:        body.slug,
-      title:       body.title,
-      description: body.description ?? "",
-      topics,
-      tagDetails,
-    },
+  const created = await prisma.$transaction(async (transaction) => {
+    const schedule = await transaction.schedule.create({
+      data: {
+        shortId: body.shortId,
+        schedule: body.schedule,
+        slug: body.slug,
+        title: body.title,
+        description: body.description ?? "",
+        topics,
+        tagDetails,
+      },
+    });
+    await recordAdminAudit(transaction, {
+      actor: session,
+      action: "SCHEDULE_CREATED",
+      entityType: "Schedule",
+      entityId: schedule.id,
+      entityLabel: `${schedule.shortId} — ${schedule.title}`,
+      changedFields: ["shortId", "schedule", "slug", "title", "description", "topics", "tagDetails"],
+      idempotencyPayload: { shortId: body.shortId, schedule: body.schedule, slug: body.slug, title: body.title },
+    });
+    return schedule;
   });
 
   return NextResponse.json({
@@ -60,7 +82,8 @@ export async function POST(req: Request) {
       title:       created.title,
       description: created.description ?? "",
       topics:      formatTopics(created.topics),
-      tagDetails:  parseTagDetails(created.tagDetails),
+      tagDetails:  parseScheduleTagDetails(created.tagDetails),
+      enrichment:  parseScheduleContent(created.richContent),
     }
   }, { status: 201 });
 }

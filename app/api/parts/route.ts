@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { sanitizeInput, createSecurityMiddleware } from "@/lib/security";
 import { recordSecurityAudit } from "@/lib/security-engine";
+import { compareArticleNumbers } from "@/lib/article-number-sort";
 
 const securityMiddleware = createSecurityMiddleware();
 
@@ -41,7 +42,10 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(
       parts.map(({ articlesList, ...part }) => ({
         ...part,
-        articleNumbers: articlesList.map((article) => article.articleNumber),
+        articles: articlesList.length,
+        articleNumbers: articlesList
+          .map((article) => article.articleNumber)
+          .sort(compareArticleNumbers),
       })),
     );
   } catch (error) {

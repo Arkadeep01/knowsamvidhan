@@ -166,7 +166,7 @@ function LoginForm({
             className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"
             aria-hidden="true"
           >
-            <FontAwesomeIcon icon={byPrefixAndName.far['envelope']} />
+            <FontAwesomeIcon icon={byPrefixAndName.far['envelope']}  className="text-orange-400"/>
           </span>
           <input
             type="email"
@@ -189,7 +189,7 @@ function LoginForm({
             className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"
             aria-hidden="true"
           >
-            <FontAwesomeIcon icon={byPrefixAndName.fas['lock']} />
+            <FontAwesomeIcon icon={byPrefixAndName.fas['lock']} className="text-orange-400" />
           </span>
           <input
             type={showPassword ? "text" : "password"}

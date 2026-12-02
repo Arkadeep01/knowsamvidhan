@@ -1,18 +1,28 @@
 import { NextResponse } from "next/server";
+import type { Prisma } from "@prisma/client";
+import {
+  isValidArticleCreateData,
+  parseArticleWriteData,
+  positiveInteger,
+} from "@/lib/admin-article-write";
+import { getActiveAdminSession } from "@/lib/admin-auth";
+import { recordAdminAudit } from "@/lib/admin-audit";
+import { syncPartArticleCount } from "@/lib/part-article-counts";
 import { prisma } from "@/lib/prisma";
+import { sortArticles } from "@/lib/article-number-sort";
 
-// GET articles — supports ?search=, ?partId=, ?page=, ?limit=
 export async function GET(req: Request) {
-  const { searchParams } = new URL(req.url);
+  const session = await getActiveAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
 
+  const { searchParams } = new URL(req.url);
   const search = searchParams.get("search")?.trim() ?? "";
   const partId = searchParams.get("partId") ?? "";
-  const page = Math.max(1, parseInt(searchParams.get("page") ?? "1", 10));
-  const limit = Math.min(100, Math.max(1, parseInt(searchParams.get("limit") ?? "10", 10)));
-  const skip = (page - 1) * limit;
-
-  // Build the where clause dynamically
-  const where: Record<string, unknown> = {};
+  const page = positiveInteger(searchParams.get("page"), 1);
+  const limit = Math.min(100, positiveInteger(searchParams.get("limit"), 10));
+  const where: Prisma.ArticleWhereInput = {};
 
   if (search) {
     where.OR = [
@@ -20,44 +30,65 @@ export async function GET(req: Request) {
       { title: { contains: search } },
     ];
   }
+  if (partId) where.partId = partId;
 
-  if (partId) {
-    where.partId = partId;
-  }
-
-  // Run count + data in parallel for speed
-  const [total, articles] = await Promise.all([
+  const [total, matchingArticles] = await Promise.all([
     prisma.article.count({ where }),
-    prisma.article.findMany({
-      where,
-      include: { part: true },
-      orderBy: { articleNumber: "asc" },
-      skip,
-      take: limit,
-    }),
+    prisma.article.findMany({ where, include: { part: true } }),
   ]);
+  const articles = sortArticles(matchingArticles).slice(
+    (page - 1) * limit,
+    page * limit,
+  );
+  const totalPages = Math.ceil(total / limit);
 
-  return NextResponse.json({ articles, total });
+  return NextResponse.json({
+    articles,
+    total,
+    page,
+    limit,
+    totalPages,
+    hasNextPage: page < totalPages,
+    hasPreviousPage: page > 1,
+  });
 }
 
-// CREATE article
 export async function POST(req: Request) {
-  const body = await req.json();
+  const session = await getActiveAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
 
-  const article = await prisma.article.create({
-    data: {
-      articleNumber: body.articleNumber,
-      title: body.title,
-      shortSummary: body.shortSummary,
-      officialText: body.officialText,
-      simpleExplanation: body.simpleExplanation,
-      example: body.example,
-      tags: body.tags,
-      featured: body.featured,
-      partId: body.partId,
-    },
-    include: { part: true },
-  });
+  const data = parseArticleWriteData(await req.json());
+  if (!data || !isValidArticleCreateData(data)) {
+    return NextResponse.json(
+      { error: "articleNumber, title, and partId are required" },
+      { status: 400 },
+    );
+  }
 
-  return NextResponse.json(article, { status: 201 });
+  try {
+    const article = await prisma.$transaction(async (transaction) => {
+      const created = await transaction.article.create({
+        data,
+        include: { part: true },
+      });
+      await syncPartArticleCount(transaction, created.partId);
+      await recordAdminAudit(transaction, {
+        actor: session,
+        action: "ARTICLE_CREATED",
+        entityType: "Article",
+        entityId: created.id,
+        entityLabel: `${created.articleNumber} — ${created.title}`,
+        changedFields: Object.keys(data),
+        idempotencyPayload: data,
+      });
+      return created;
+    });
+
+    return NextResponse.json(article, { status: 201 });
+  } catch (error) {
+    console.error("Admin article POST error:", error);
+    return NextResponse.json({ error: "Failed to create article" }, { status: 500 });
+  }
 }

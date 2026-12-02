@@ -222,38 +222,51 @@ export default function ArticlesPage() {
     };
     try {
       if (editingId) {
-        await fetch(`/api/admin/articles/${editingId}`, {
+        const response = await fetch(`/api/admin/articles/${editingId}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
+        if (!response.ok) {
+          const result = await response.json();
+          throw new Error(result.error || "Failed to update Article");
+        }
         showToast("Article updated successfully.");
       } else {
-        await fetch("/api/admin/articles", {
+        const response = await fetch("/api/admin/articles", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
+        if (!response.ok) {
+          const result = await response.json();
+          throw new Error(result.error || "Failed to create Article");
+        }
         showToast("Article created successfully.");
       }
       handleCloseModal();
       await fetchArticles();
     } catch (err) {
       console.error("Save failed:", err);
-      showToast("Something went wrong. Please try again.");
+      showToast(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     }
   };
 
   const toggleFeatured = async (id: string, currentValue: boolean) => {
     try {
-      await fetch(`/api/admin/articles/${id}`, {
+      const response = await fetch(`/api/admin/articles/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ featured: !currentValue }),
       });
+      if (!response.ok) {
+        const result = await response.json();
+        throw new Error(result.error || "Failed to update featured status");
+      }
       await fetchArticles();
     } catch (error) {
       console.error("Error updating featured:", error);
+      showToast(error instanceof Error ? error.message : "Failed to update featured status");
     }
   };
 
@@ -262,7 +275,11 @@ export default function ArticlesPage() {
   const confirmDelete = async () => {
     if (!deleteId) return;
     try {
-      await fetch(`/api/admin/articles/${deleteId}`, { method: "DELETE" });
+      const response = await fetch(`/api/admin/articles/${deleteId}`, { method: "DELETE" });
+      if (!response.ok) {
+        const result = await response.json();
+        throw new Error(result.error || "Failed to delete Article");
+      }
       showToast("Article deleted.");
       setDeleteId(null);
       if (articles.length === 1 && currentPage > 1) {
@@ -272,6 +289,7 @@ export default function ArticlesPage() {
       }
     } catch (err) {
       console.error("Delete failed:", err);
+      showToast(err instanceof Error ? err.message : "Failed to delete Article");
     }
   };
 

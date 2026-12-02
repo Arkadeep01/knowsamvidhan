@@ -2,9 +2,16 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma"; // adjust import path as needed
+import { getActiveAdminSession } from "@/lib/admin-auth";
+import { recordAdminAudit } from "@/lib/admin-audit";
 
 // GET /api/admin/quizzes  — list all quizzes with pagination + filter
 export async function GET(req: NextRequest) {
+  const session = await getActiveAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
     const { searchParams } = new URL(req.url);
     const level = searchParams.get("level"); // "basic" | "intermediate" | "advanced" | null
@@ -54,6 +61,11 @@ export async function GET(req: NextRequest) {
 
 // POST /api/admin/quizzes — create a new quiz with questions
 export async function POST(req: NextRequest) {
+  const session = await getActiveAdminSession();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
     const body = await req.json();
     const { title, level, questions } = body;
@@ -69,7 +81,14 @@ export async function POST(req: NextRequest) {
     // Validate each question
     for (let i = 0; i < questions.length; i++) {
       const q = questions[i];
-      if (!q.questionText || !q.optionA || !q.optionB || !q.optionC || !q.optionD || !q.correctAnswer) {
+      if (
+        !q.questionText ||
+        !q.optionA ||
+        !q.optionB ||
+        !q.optionC ||
+        !q.optionD ||
+        !["A", "B", "C", "D"].includes(q.correctAnswer)
+      ) {
         return NextResponse.json(
           { error: `Question ${i + 1} is missing required fields` },
           { status: 400 }
@@ -77,8 +96,9 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const quiz = await prisma.quiz.create({
-      data: {
+    const quiz = await prisma.$transaction(async (transaction) => {
+      const created = await transaction.quiz.create({
+        data: {
         title,
         level,
         status: "published",
@@ -100,10 +120,29 @@ export async function POST(req: NextRequest) {
             correctAnswer: q.correctAnswer,
             explanation: q.explanation || null,
             order: idx,
+            options: {
+              create: [
+                { label: "A", text: q.optionA, isCorrect: q.correctAnswer === "A" },
+                { label: "B", text: q.optionB, isCorrect: q.correctAnswer === "B" },
+                { label: "C", text: q.optionC, isCorrect: q.correctAnswer === "C" },
+                { label: "D", text: q.optionD, isCorrect: q.correctAnswer === "D" },
+              ],
+            },
           })),
         },
-      },
-      include: { _count: { select: { questions: true } } },
+        },
+        include: { _count: { select: { questions: true } } },
+      });
+      await recordAdminAudit(transaction, {
+        actor: session,
+        action: "QUIZ_CREATED",
+        entityType: "Quiz",
+        entityId: created.id,
+        entityLabel: created.title,
+        changedFields: ["title", "level", "status", "questions"],
+        idempotencyPayload: { title, level, questions },
+      });
+      return created;
     });
 
     return NextResponse.json({

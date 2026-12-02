@@ -13,7 +13,6 @@ import {
   Check,
   Loader2,
   BookMarked,
-  Lightbulb,
 } from "lucide-react";
 
 // ─────────────────────────────────────────────
@@ -26,7 +25,6 @@ interface Amendment {
   year: string;
   title: string;
   summary: string;
-  whyItMatters: string;
   relatedArticles: string;
 }
 
@@ -35,7 +33,6 @@ interface FormData {
   year: string;
   title: string;
   summary: string;
-  whyItMatters: string;
   relatedArticles: string;
 }
 
@@ -48,7 +45,6 @@ const EMPTY_FORM: FormData = {
   year: "",
   title: "",
   summary: "",
-  whyItMatters: "",
   relatedArticles: "",
 };
 
@@ -139,7 +135,6 @@ export default function AmendmentsPage() {
       year: amendment.year,
       title: amendment.title,
       summary: amendment.summary,
-      whyItMatters: amendment.whyItMatters,
       relatedArticles: amendment.relatedArticles,
     });
 
@@ -355,23 +350,6 @@ export default function AmendmentsPage() {
                       {amendment.summary}
                     </p>
                   </div>
-
-                  {/* WHY */}
-                  {amendment.whyItMatters && (
-                    <div className="bg-amber-50 border border-amber-100 rounded-xl p-4 flex gap-3">
-                      <Lightbulb className="w-4 h-4 text-[#f59e0b] shrink-0 mt-0.5" />
-
-                      <div>
-                        <p className="text-[10px] font-bold tracking-widest text-[#f59e0b] uppercase mb-1">
-                          Why it matters
-                        </p>
-
-                        <p className="text-sm text-amber-900 leading-relaxed wrap-break-word">
-                          {amendment.whyItMatters}
-                        </p>
-                      </div>
-                    </div>
-                  )}
 
                   {/* RELATED */}
                   {amendment.relatedArticles && (

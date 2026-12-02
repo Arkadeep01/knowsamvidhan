@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import {
-  Activity,
   AlignLeft,
   BarChart3,
   Bell,
@@ -19,13 +18,9 @@ import {
   History,
   Landmark,
   LayoutDashboard,
-  Lock,
   LogOut,
   ScrollText,
   Settings,
-  ShieldAlert,
-  ShieldCheck,
-  Siren,
   Users,
   MessageCircle,
 } from "lucide-react";
@@ -96,43 +91,6 @@ const sidebarItems: SidebarItem[] = [
       
     ],
   },
-
-{
-        title: "Security",
-        icon: ShieldAlert,
-
-        children: [
-          {
-            title: "Threat Analysis",
-            href: "/security/threat_analysis",
-            icon: Siren,
-          },
-
-          {
-            title: "Fraud Monitoring",
-            href: "/security/fraud-monitoring",
-            icon: ShieldCheck,
-          },
-
-          {
-            title: "Authentication Logs",
-            href: "/security/auth-logs",
-            icon: Lock,
-          },
-
-          {
-            title: "User Activity",
-            href: "/security/users",
-            icon: Activity,
-          },
-
-          {
-            title: "Rate Limiting",
-            href: "/security/rate-limiting",
-            icon: Activity,
-          },
-        ],
-      },
 
   {
     title: "Analytics Dashboard",

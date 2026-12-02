@@ -3,7 +3,6 @@ export type AmendmentInput = {
   year: string;
   title: string;
   summary: string;
-  whyItMatters: string;
   relatedArticles: string;
 };
 

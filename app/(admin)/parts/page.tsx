@@ -50,7 +50,7 @@ export default function PartsPage() {
   const [deleteIndex, setDeleteIndex] =
     useState<number | null>(null);
 
-  const [toastMessage] =
+  const [toastMessage, setToastMessage] =
     useState<string | null>(null);
 
   const [formData, setFormData] =
@@ -59,7 +59,6 @@ export default function PartsPage() {
       title: "",
       range: "",
       description: "",
-      articles: 0,
     });
 
   // ─────────────────────────────────────────
@@ -101,7 +100,6 @@ export default function PartsPage() {
         range: parts[index].range,
         description:
           parts[index].description || "",
-        articles: parts[index].articles,
       });
 
       setEditingIndex(index);
@@ -113,7 +111,6 @@ export default function PartsPage() {
         title: "",
         range: "",
         description: "",
-        articles: 0,
       });
 
       setEditingIndex(null);
@@ -130,40 +127,6 @@ export default function PartsPage() {
   };
 
   // ─────────────────────────────────────────
-  // ARTICLE CALCULATOR
-  // ─────────────────────────────────────────
-
-  const calculateArticlesFromRange = (
-    rangeText: string
-  ) => {
-
-    const rangeMatch =
-      rangeText.match(
-        /(\d+)\s*[-–]\s*(\d+)/
-      );
-
-    if (rangeMatch) {
-
-      const start =
-        parseInt(rangeMatch[1], 10);
-
-      const end =
-        parseInt(rangeMatch[2], 10);
-
-      return Math.abs(end - start) + 1;
-    }
-
-    const singleMatch =
-      rangeText.match(/(\d+)/);
-
-    if (singleMatch) {
-      return 1;
-    }
-
-    return 0;
-  };
-
-  // ─────────────────────────────────────────
   // SAVE
   // ─────────────────────────────────────────
 
@@ -173,79 +136,43 @@ export default function PartsPage() {
 
     e.preventDefault();
 
-    const autoCalculatedArticles =
-      calculateArticlesFromRange(
-        formData.range
-      );
-
     const finalData = {
       partNumber: formData.id,
       title: formData.title,
       range: formData.range,
       description:
         formData.description,
-      articles:
-        autoCalculatedArticles,
     };
 
-    // UPDATE
-    if (editingIndex !== null) {
-
-      const part =
-        parts[editingIndex];
-
-      await fetch(
-        `/api/admin/parts/${part.id}`,
+    try {
+      const part = editingIndex !== null
+        ? parts[editingIndex]
+        : null;
+      const response = await fetch(
+        part ? `/api/admin/parts/${part.id}` : "/api/admin/parts",
         {
-          method: "PUT",
-          headers: {
-            "Content-Type":
-              "application/json",
-          },
-          body: JSON.stringify(
-            finalData
-          ),
-        }
+          method: part ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(finalData),
+        },
       );
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || "Failed to save Part");
+      }
 
-    }
-
-    // CREATE
-    else {
-
-      await fetch(
-        "/api/admin/parts",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type":
-              "application/json",
-          },
-          body: JSON.stringify(
-            finalData
-          ),
-        }
-      );
-    }
-
-    // RELOAD
-    const res = await fetch(
-      "/api/admin/parts"
-    );
-
-    const data = await res.json();
-
-    const fixedData = data.map(
-      (item: Part) => ({
+      const res = await fetch("/api/admin/parts");
+      if (!res.ok) throw new Error("Failed to refresh Parts");
+      const data: Part[] = await res.json();
+      setParts(data.map((item) => ({
         ...item,
-        description:
-          item.description || "",
-      })
-    );
-
-    setParts(fixedData);
-
-    handleCloseModal();
+        description: item.description || "",
+      })));
+      handleCloseModal();
+    } catch (error) {
+      setToastMessage(error instanceof Error ? error.message : "Failed to save Part");
+      setTimeout(() => setToastMessage(null), 4000);
+    }
   };
 
   // ─────────────────────────────────────────
@@ -266,12 +193,18 @@ export default function PartsPage() {
       const part =
         parts[deleteIndex];
 
-      await fetch(
+      const response = await fetch(
         `/api/admin/parts/${part.id}`,
         {
           method: "DELETE",
         }
       );
+      if (!response.ok) {
+        const error = await response.json();
+        setToastMessage(error.error || "Failed to delete Part");
+        setTimeout(() => setToastMessage(null), 4000);
+        return;
+      }
 
       const res = await fetch(
         "/api/admin/parts"
@@ -280,7 +213,10 @@ export default function PartsPage() {
       const data =
         await res.json();
 
-      setParts(data);
+      setParts(data.map((item: Part) => ({
+        ...item,
+        description: item.description || "",
+      })));
 
       setDeleteIndex(null);
     }

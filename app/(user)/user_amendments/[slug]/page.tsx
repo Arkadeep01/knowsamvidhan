@@ -12,8 +12,8 @@ interface Amendment {
   year: string;
   title: string;
   summary: string;
-  whyItMatters: string;
   relatedArticles: string;
+  relatedArticleRecords: Article[];
 }
 
 interface Article {
@@ -92,26 +92,7 @@ export default function AmendmentDetailPage() {
         const a: Amendment | null = detail.error ? null : detail;
         setAmendment(a);
         setAllAmendments(Array.isArray(all) ? all : (all.amendments ?? []));
-
-        if (a?.relatedArticles) {
-          const refs = a.relatedArticles
-            .split(",")
-            .map((s: string) => s.trim())
-            .filter(Boolean);
-
-          const fetched = await Promise.all(
-            refs.map((ref: string) =>
-              fetch(`/api/articles/${ref}`)
-                .then((r) => r.json())
-                .catch(() => null),
-            ),
-          );
-          setRelatedArticles(
-            fetched.filter((article): article is Article => {
-              return Boolean(article) && !("error" in article);
-            }),
-          );
-        }
+        setRelatedArticles(a?.relatedArticleRecords ?? []);
 
         setLoading(false);
       })
@@ -277,32 +258,6 @@ export default function AmendmentDetailPage() {
         <div className="max-w-full mx-auto px-6 md:px-12 lg:px-16 py-10 flex flex-col lg:flex-row gap-8 items-start overflow-hidden">
           {/* Left column */}
           <div className="flex-1 min-w-0 space-y-5 overflow-hidden">
-            {/* Why it matters */}
-            {amendment.whyItMatters && (
-              <div className="bg-white border border-[#ede8df] rounded-2xl p-7 overflow-hidden">
-                <div className="flex items-center gap-2 mb-4 text-[11px] font-bold tracking-[0.12em] uppercase text-[#c48232]">
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2.5}
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M12 8v4l3 3" />
-                  </svg>
-                  Why it matters
-                </div>
-                <p
-                  className="text-xl md:text-2xl font-bold text-[#1a1208] leading-snug font-serif"
-                  style={proseStyle}
-                >
-                  {amendment.whyItMatters}
-                </p>
-              </div>
-            )}
-
             {/* Summary */}
             <div className="bg-white border border-[#ede8df] rounded-2xl p-7 overflow-hidden">
               <div className="flex items-center gap-2 mb-4 text-[11px] font-bold tracking-[0.12em] uppercase text-[#c48232]">

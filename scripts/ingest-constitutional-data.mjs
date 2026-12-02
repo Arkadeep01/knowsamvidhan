@@ -30,9 +30,20 @@ function validate() {
     }
   }
   for (const article of articles) {
-    if (!/^Article \d{1,3}[A-Z]?$/.test(article.articleNumber) || !article.title || article.officialText.length < 20) {
+    const validArticleNumber = /^Article \d{1,3}[A-Z]{0,2}$/.test(article.articleNumber);
+    const validOmittedArticle = article.legalStatus === "OMITTED" && Boolean(article.officialText);
+    if (!validArticleNumber || !article.title || (article.officialText.length < 20 && !validOmittedArticle)) {
       errors.push(`Invalid article ${article.articleNumber}`);
     }
+  }
+  const articleNumbers = new Set(articles.map((article) => article.articleNumber));
+  for (const suffix of "ABCDEFGHIJKLMNOPQRST") {
+    const number = `Article 243Z${suffix}`;
+    if (!articleNumbers.has(number)) errors.push(`Missing split Article ${number}`);
+  }
+  const article243z = articles.find((article) => article.articleNumber === "Article 243Z");
+  if (article243z && /243ZA\s+Elections to the Municipalities\./i.test(article243z.officialText || "")) {
+    errors.push("Article 243Z contains Article 243ZA content.");
   }
   for (const clause of clauses) {
     if (!clause.clauseNumber || !clause.text) errors.push(`Invalid clause ${clause.articleNumber}/${clause.clauseNumber}`);
@@ -69,7 +80,7 @@ for (const [name, sql] of duplicateChecks) {
 }
 
 const existingParts = await client.execute('SELECT id, partNumber, title, range, articles, description FROM "Part"');
-const existingArticles = await client.execute('SELECT id, articleNumber, title, shortSummary, officialText, simpleExplanation, example, tags, partId FROM "Article"');
+const existingArticles = await client.execute('SELECT id, articleNumber, title, shortSummary, officialText, simpleExplanation, example, tags, partId, legalStatus FROM "Article"');
 const existingClauses = await client.execute('SELECT id, articleId, clauseNumber, text FROM "Clause"');
 const existingSchedules = await client.execute('SELECT id, slug, shortId, schedule, title, description, topics, tagDetails FROM "Schedule"');
 
@@ -109,7 +120,8 @@ const articlePlan = classify(articles, "articleNumber", articleById, (record, cu
   String(current.shortSummary ?? "") !== record.shortSummary ||
   String(current.officialText ?? "") !== record.officialText ||
   String(current.simpleExplanation ?? "") !== record.simpleExplanation ||
-  String(current.tags ?? "") !== record.tags,
+  String(current.tags ?? "") !== record.tags ||
+  String(current.legalStatus ?? "") !== String(record.legalStatus ?? ""),
 );
 const articleIdByNumber = new Map(existingArticles.rows.map((row) => [String(row.articleNumber), String(row.id)]));
 let clauseInserts = 0;
@@ -168,8 +180,8 @@ for (let index = 0; index < articles.length; index += 1) {
   const partId = partIds.get(article.partNumber);
   if (!partId) throw new Error(`Missing part for ${article.articleNumber}`);
   const result = await client.execute({
-    sql: 'INSERT INTO "Article" (id, articleNumber, title, shortSummary, officialText, simpleExplanation, example, tags, featured, partId, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP) ON CONFLICT("articleNumber") DO UPDATE SET title = excluded.title, shortSummary = excluded.shortSummary, officialText = excluded.officialText, simpleExplanation = excluded.simpleExplanation, example = excluded.example, tags = excluded.tags, partId = excluded.partId RETURNING id',
-    args: [randomUUID(), article.articleNumber, article.title, article.shortSummary, article.officialText, article.simpleExplanation, article.example, article.tags, article.featured ? 1 : 0, partId],
+    sql: 'INSERT INTO "Article" (id, articleNumber, title, shortSummary, officialText, simpleExplanation, example, tags, featured, partId, legalStatus, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP) ON CONFLICT("articleNumber") DO UPDATE SET title = excluded.title, shortSummary = excluded.shortSummary, officialText = excluded.officialText, simpleExplanation = excluded.simpleExplanation, example = excluded.example, tags = excluded.tags, partId = excluded.partId, legalStatus = excluded.legalStatus RETURNING id',
+    args: [randomUUID(), article.articleNumber, article.title, article.shortSummary, article.officialText, article.simpleExplanation, article.example, article.tags, article.featured ? 1 : 0, partId, article.legalStatus ?? null],
   });
   articleIds.set(article.articleNumber, String(result.rows[0].id));
 }

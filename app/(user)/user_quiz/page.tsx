@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/Footer";
@@ -345,6 +345,7 @@ function FlagIcon({ className = "" }: { className?: string }) {
 // ── Types ──────────────────────────────────────────────────────────────────────
 
 interface Question {
+  id: string;
   q: string;
   options: string[];
   correct: number;
@@ -353,6 +354,7 @@ interface Question {
 
 interface Quiz {
   id: string;
+  level: string;
   title: string;
   description: string;
   questions: number;
@@ -382,6 +384,7 @@ interface QuizResult {
   unanswered: number;
   answers: Record<number, number>;
   date: Date;
+  questions_data: Question[];
 }
 
 type Screen = "list" | "quiz" | "results";
@@ -400,1009 +403,30 @@ function LevelIcon({
   return <BuildingIcon className={className} />;
 }
 
-// ── Data ───────────────────────────────────────────────────────────────────────
+// Level colors and labels
 
-const quizData: { levels: Level[] } = {
-  levels: [
-    {
-      id: "basic",
-      name: "Basic Level",
-      subtitle: "Strengthen your foundation with essential topics.",
-      color: "#16a34a",
-      bgColor: "#f0fdf4",
-      borderColor: "#bbf7d0",
-      twColor: "text-green-600",
-      twBg: "bg-green-50",
-      twBorder: "border-green-200",
-      twText: "text-green-700",
-      twHoverBg: "hover:bg-green-50",
-      icon: "book",
-      quizzes: [
-        {
-          id: "fundamental-rights",
-          title: "Fundamental Rights Quiz",
-          description:
-            "Test your knowledge of Fundamental Rights and their importance.",
-          questions: 10,
-          time: 8,
-          questions_data: [
-            {
-              q: "Which Article guarantees the Right to Equality before the law?",
-              options: ["Article 14", "Article 19", "Article 21", "Article 32"],
-              correct: 0,
-              explanation:
-                "Article 14 of the Constitution guarantees equality before law and equal protection of laws to all persons within the territory of India.",
-            },
-            {
-              q: "Which of the following is a Fundamental Right?",
-              options: [
-                "Right to Property",
-                "Right to Education",
-                "Right to Work",
-                "Right to Vote",
-              ],
-              correct: 1,
-              explanation:
-                "Right to Education (Article 21A) is a Fundamental Right. Right to Property was removed as a Fundamental Right in 1978.",
-            },
-            {
-              q: "The Right to Freedom includes the right to practice:",
-              options: [
-                "Any profession",
-                "Religion only",
-                "Six freedoms under Article 19",
-                "Vote in elections",
-              ],
-              correct: 2,
-              explanation:
-                "Article 19 guarantees six freedoms including speech, assembly, movement, residence, profession, and forming associations.",
-            },
-            {
-              q: "Which Article protects citizens from being detained without any reason?",
-              options: ["Article 19", "Article 20", "Article 21", "Article 22"],
-              correct: 3,
-              explanation:
-                "Article 22 provides protection against arrest and detention in certain cases.",
-            },
-            {
-              q: "Which Right protects citizens from exploitation?",
-              options: [
-                "Right to Equality",
-                "Right against Exploitation",
-                "Right to Freedom",
-                "Right to Education",
-              ],
-              correct: 1,
-              explanation:
-                "Articles 23 and 24 form the Right against Exploitation, prohibiting human trafficking, forced labor, and child labor.",
-            },
-            {
-              q: "The Right to Freedom of Religion is guaranteed under:",
-              options: [
-                "Article 25-28",
-                "Article 19-22",
-                "Article 14-18",
-                "Article 29-30",
-              ],
-              correct: 0,
-              explanation:
-                "Articles 25 to 28 guarantee freedom of conscience and free profession, practice and propagation of religion.",
-            },
-            {
-              q: "Which Article gives the Right to Constitutional Remedies?",
-              options: ["Article 19", "Article 21", "Article 32", "Article 44"],
-              correct: 2,
-              explanation:
-                "Article 32 gives citizens the right to move the Supreme Court for enforcement of Fundamental Rights.",
-            },
-            {
-              q: "Which of the following is NOT a Fundamental Right?",
-              options: [
-                "Right to Equality",
-                "Right to Property",
-                "Right to Freedom",
-                "Right against Exploitation",
-              ],
-              correct: 1,
-              explanation:
-                "Right to Property was removed by the 44th Amendment Act in 1978 and is now a legal right under Article 300A.",
-            },
-            {
-              q: "Which Article provides the Right to Education?",
-              options: [
-                "Article 19",
-                "Article 21A",
-                "Article 23",
-                "Article 29",
-              ],
-              correct: 1,
-              explanation:
-                "Article 21A, inserted by the 86th Constitutional Amendment in 2002, provides free and compulsory education to children aged 6-14 years.",
-            },
-            {
-              q: "The Right to Property is a Fundamental Right.",
-              options: ["True", "False", "Partially True", "Context Dependent"],
-              correct: 1,
-              explanation:
-                "False. Right to Property was removed as a Fundamental Right by the 44th Amendment (1978) and is now a constitutional right under Article 300A.",
-            },
-          ],
-        },
-        {
-          id: "preamble",
-          title: "Preamble & Key Features Quiz",
-          description:
-            "Explore the Preamble and key features of the Constitution.",
-          questions: 10,
-          time: 8,
-          questions_data: [
-            {
-              q: "The Preamble of the Indian Constitution begins with:",
-              options: [
-                "We the Citizens",
-                "We the People",
-                "We the Sovereign",
-                "We the Nation",
-              ],
-              correct: 1,
-              explanation:
-                "The Preamble begins with 'We, the People of India', emphasizing that the Constitution derives its authority from the people.",
-            },
-            {
-              q: "Which word was added to the Preamble by the 42nd Amendment?",
-              options: ["Sovereign", "Socialist", "Democratic", "Republic"],
-              correct: 1,
-              explanation:
-                "The 42nd Constitutional Amendment (1976) added 'Socialist' and 'Secular' to the Preamble.",
-            },
-            {
-              q: "India is described as a 'Republic' meaning:",
-              options: [
-                "No elections needed",
-                "Elected head of state",
-                "Monarchy with limits",
-                "Military rule",
-              ],
-              correct: 1,
-              explanation:
-                "A Republic means the head of state is elected and not hereditary. The President of India is elected for a fixed term.",
-            },
-            {
-              q: "The concept of 'Fraternity' in the Preamble means:",
-              options: [
-                "Economic equality",
-                "Brotherhood among citizens",
-                "Freedom of speech",
-                "Right to vote",
-              ],
-              correct: 1,
-              explanation:
-                "Fraternity means a sense of brotherhood and national unity.",
-            },
-            {
-              q: "How many Schedules does the Indian Constitution have?",
-              options: ["8", "10", "12", "15"],
-              correct: 2,
-              explanation:
-                "The Indian Constitution originally had 8 Schedules, but now has 12 Schedules after various amendments.",
-            },
-            {
-              q: "The Indian Constitution was adopted on:",
-              options: [
-                "15 August 1947",
-                "26 January 1950",
-                "26 November 1949",
-                "2 October 1950",
-              ],
-              correct: 2,
-              explanation:
-                "The Constitution was adopted by the Constituent Assembly on 26 November 1949. It came into force on 26 January 1950.",
-            },
-            {
-              q: "Who is called the 'Father of the Indian Constitution'?",
-              options: [
-                "Jawaharlal Nehru",
-                "Mahatma Gandhi",
-                "B.R. Ambedkar",
-                "Sardar Patel",
-              ],
-              correct: 2,
-              explanation:
-                "Dr. B.R. Ambedkar is called the 'Father of the Indian Constitution'. He was the Chairman of the Drafting Committee.",
-            },
-            {
-              q: "India follows a federal system with:",
-              options: [
-                "Strong states",
-                "Strong centre",
-                "Equal division",
-                "No centre",
-              ],
-              correct: 1,
-              explanation:
-                "India follows a federal system with a strong centre.",
-            },
-            {
-              q: "The term 'Secular' in the Preamble means:",
-              options: [
-                "State has its own religion",
-                "No religion for state",
-                "Hindu majority rule",
-                "Minority rights only",
-              ],
-              correct: 1,
-              explanation:
-                "Secular means the state has no official religion. All religions are treated equally.",
-            },
-            {
-              q: "Universal Adult Franchise means:",
-              options: [
-                "Only educated can vote",
-                "All adults can vote",
-                "Only taxpayers vote",
-                "Only property owners",
-              ],
-              correct: 1,
-              explanation:
-                "Universal Adult Franchise means every citizen above 18 years has the right to vote regardless of caste, religion, gender, or economic status.",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: "intermediate",
-      name: "Intermediate Level",
-      subtitle: "Deepen your understanding with core concepts.",
-      color: "#d97706",
-      bgColor: "#fffbeb",
-      borderColor: "#fde68a",
-      twColor: "text-amber-600",
-      twBg: "bg-amber-50",
-      twBorder: "border-amber-200",
-      twText: "text-amber-700",
-      twHoverBg: "hover:bg-amber-50",
-      icon: "scale",
-      quizzes: [
-        {
-          id: "directive-principles",
-          title: "Directive Principles Quiz",
-          description:
-            "Test your understanding of Directive Principles of State Policy.",
-          questions: 15,
-          time: 15,
-          questions_data: [
-            {
-              q: "Directive Principles are contained in which Part of the Constitution?",
-              options: ["Part III", "Part IV", "Part V", "Part VI"],
-              correct: 1,
-              explanation:
-                "Directive Principles of State Policy are contained in Part IV (Articles 36-51) of the Indian Constitution.",
-            },
-            {
-              q: "Directive Principles are:",
-              options: [
-                "Justiciable",
-                "Non-justiciable",
-                "Partially enforceable",
-                "Criminal law",
-              ],
-              correct: 1,
-              explanation:
-                "DPSPs are non-justiciable, meaning they cannot be enforced through courts.",
-            },
-            {
-              q: "Which Article directs the state to secure equal pay for equal work?",
-              options: ["Article 39", "Article 41", "Article 43", "Article 45"],
-              correct: 0,
-              explanation:
-                "Article 39(d) directs the state to ensure equal pay for equal work for both men and women.",
-            },
-            {
-              q: "Right to work is mentioned under:",
-              options: ["Article 38", "Article 41", "Article 43", "Article 46"],
-              correct: 1,
-              explanation:
-                "Article 41 directs the state to make effective provision for securing the right to work, education, and public assistance.",
-            },
-            {
-              q: "The concept of Uniform Civil Code is mentioned in:",
-              options: ["Article 40", "Article 44", "Article 48", "Article 51"],
-              correct: 1,
-              explanation:
-                "Article 44 directs the state to endeavour to secure a Uniform Civil Code for all citizens.",
-            },
-            {
-              q: "Which Article directs prohibition of slaughter of cows?",
-              options: ["Article 46", "Article 47", "Article 48", "Article 49"],
-              correct: 2,
-              explanation:
-                "Article 48 directs the state to organize agriculture and prohibit slaughter of cows, calves and milch cattle.",
-            },
-            {
-              q: "DPSPs were borrowed from which Constitution?",
-              options: ["USA", "UK", "Ireland", "Australia"],
-              correct: 2,
-              explanation:
-                "The concept of Directive Principles was borrowed from the Irish Constitution of 1937.",
-            },
-            {
-              q: "Which Article promotes cottage industries?",
-              options: ["Article 40", "Article 43", "Article 45", "Article 47"],
-              correct: 1,
-              explanation:
-                "Article 43 directs the state to endeavour to secure a living wage and conditions promoting cottage industries.",
-            },
-            {
-              q: "Panchayati Raj is mentioned under:",
-              options: ["Article 38", "Article 40", "Article 42", "Article 46"],
-              correct: 1,
-              explanation:
-                "Article 40 directs the state to organize village panchayats and endow them with necessary powers.",
-            },
-            {
-              q: "Article 45 originally directed free education up to age:",
-              options: ["10", "12", "14", "16"],
-              correct: 2,
-              explanation:
-                "Article 45 originally directed free and compulsory education for children up to 14 years of age.",
-            },
-            {
-              q: "DPSPs aim to establish:",
-              options: [
-                "Welfare state",
-                "Police state",
-                "Military state",
-                "Corporate state",
-              ],
-              correct: 0,
-              explanation:
-                "DPSPs aim to establish a welfare state by providing social and economic justice to all citizens.",
-            },
-            {
-              q: "Which Article directs promotion of educational interests of weaker sections?",
-              options: ["Article 44", "Article 45", "Article 46", "Article 47"],
-              correct: 2,
-              explanation:
-                "Article 46 directs the state to promote educational and economic interests of SCs, STs and other weaker sections.",
-            },
-            {
-              q: "International peace is promoted under:",
-              options: [
-                "Article 48A",
-                "Article 50",
-                "Article 51",
-                "Article 36",
-              ],
-              correct: 2,
-              explanation:
-                "Article 51 directs the state to promote international peace and security.",
-            },
-            {
-              q: "Which Article separates judiciary from executive?",
-              options: ["Article 48", "Article 49", "Article 50", "Article 51"],
-              correct: 2,
-              explanation:
-                "Article 50 directs the state to separate the judiciary from the executive in public services.",
-            },
-            {
-              q: "DPSPs are meant to guide:",
-              options: [
-                "Citizens",
-                "Judiciary",
-                "Legislature and Executive",
-                "Military",
-              ],
-              correct: 2,
-              explanation:
-                "DPSPs are guidelines for the legislature and executive in policy making.",
-            },
-          ],
-        },
-        {
-          id: "fundamental-duties",
-          title: "Fundamental Duties Quiz",
-          description: "Learn and test the Fundamental Duties of citizens.",
-          questions: 15,
-          time: 15,
-          questions_data: [
-            {
-              q: "Fundamental Duties are in which Part of the Constitution?",
-              options: ["Part III", "Part IV", "Part IVA", "Part V"],
-              correct: 2,
-              explanation:
-                "Fundamental Duties were added by the 42nd Amendment (1976) in Part IVA under Article 51A.",
-            },
-            {
-              q: "Originally, how many Fundamental Duties were there?",
-              options: ["8", "10", "11", "12"],
-              correct: 1,
-              explanation:
-                "Originally 10 Fundamental Duties were added by the 42nd Amendment. An 11th was added by the 86th Amendment in 2002.",
-            },
-            {
-              q: "Fundamental Duties were recommended by:",
-              options: [
-                "Balwantrai Mehta Committee",
-                "Swaran Singh Committee",
-                "Ashok Mehta Committee",
-                "Narasimha Rao Committee",
-              ],
-              correct: 1,
-              explanation:
-                "The Swaran Singh Committee recommended the inclusion of Fundamental Duties in 1976.",
-            },
-            {
-              q: "Which Fundamental Duty requires protecting the environment?",
-              options: ["Clause (a)", "Clause (g)", "Clause (i)", "Clause (j)"],
-              correct: 1,
-              explanation:
-                "Article 51A(g) requires citizens to protect and improve the natural environment including forests, lakes, rivers, and wildlife.",
-            },
-            {
-              q: "Fundamental Duties are inspired by which Constitution?",
-              options: ["USA", "UK", "USSR", "France"],
-              correct: 2,
-              explanation:
-                "Fundamental Duties in the Indian Constitution were inspired by the Constitution of erstwhile USSR.",
-            },
-            {
-              q: "Which duty requires upholding national sovereignty?",
-              options: ["51A(a)", "51A(b)", "51A(c)", "51A(d)"],
-              correct: 0,
-              explanation:
-                "Article 51A(a) requires every citizen to abide by the Constitution and respect its ideals, institutions, national flag and anthem.",
-            },
-            {
-              q: "The 11th Fundamental Duty relates to:",
-              options: [
-                "Environmental protection",
-                "Scientific temper",
-                "Education of children",
-                "Defending country",
-              ],
-              correct: 2,
-              explanation:
-                "The 11th Fundamental Duty under 51A(k) requires parents to provide education opportunities to children aged 6-14.",
-            },
-            {
-              q: "Fundamental Duties are:",
-              options: [
-                "Justiciable rights",
-                "Non-justiciable",
-                "Constitutional rights",
-                "Criminal obligations",
-              ],
-              correct: 1,
-              explanation:
-                "Fundamental Duties are non-justiciable, meaning their violation cannot be directly punished by courts.",
-            },
-            {
-              q: "Which Article contains all Fundamental Duties?",
-              options: [
-                "Article 49",
-                "Article 50",
-                "Article 51",
-                "Article 51A",
-              ],
-              correct: 3,
-              explanation:
-                "All Fundamental Duties are contained in Article 51A of the Indian Constitution.",
-            },
-            {
-              q: "Duty to develop scientific temper is under:",
-              options: ["51A(e)", "51A(f)", "51A(h)", "51A(i)"],
-              correct: 2,
-              explanation:
-                "Article 51A(h) requires citizens to develop scientific temper, humanism and the spirit of inquiry and reform.",
-            },
-            {
-              q: "Protecting public property is a duty under:",
-              options: ["51A(f)", "51A(i)", "51A(j)", "51A(k)"],
-              correct: 1,
-              explanation:
-                "Article 51A(i) requires every citizen to safeguard public property and to abjure violence.",
-            },
-            {
-              q: "Striving towards excellence is under:",
-              options: ["51A(h)", "51A(i)", "51A(j)", "51A(k)"],
-              correct: 2,
-              explanation:
-                "Article 51A(j) requires citizens to strive towards excellence in all spheres of individual and collective activity.",
-            },
-            {
-              q: "Duties apply to:",
-              options: [
-                "Only adults",
-                "Only voters",
-                "All citizens",
-                "Only government employees",
-              ],
-              correct: 2,
-              explanation:
-                "Fundamental Duties apply to all citizens of India regardless of age, gender, religion, or occupation.",
-            },
-            {
-              q: "Which duty promotes harmony among all sections?",
-              options: ["51A(d)", "51A(e)", "51A(f)", "51A(g)"],
-              correct: 1,
-              explanation:
-                "Article 51A(e) promotes harmony and the spirit of common brotherhood among all the people of India.",
-            },
-            {
-              q: "Fundamental Duties have legal sanction through:",
-              options: [
-                "Directly enforced",
-                "Parliament legislation",
-                "Presidential orders",
-                "Supreme Court rulings",
-              ],
-              correct: 1,
-              explanation:
-                "Parliament can pass legislation to give legal sanction to Fundamental Duties and prescribe penalties for violation.",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: "advanced",
-      name: "Advanced Level",
-      subtitle: "Challenge yourself with complex and analytical topics.",
-      color: "#dc2626",
-      bgColor: "#fef2f2",
-      borderColor: "#fecaca",
-      twColor: "text-red-600",
-      twBg: "bg-red-50",
-      twBorder: "border-red-200",
-      twText: "text-red-700",
-      twHoverBg: "hover:bg-red-50",
-      icon: "building",
-      quizzes: [
-        {
-          id: "constitutional-amendments",
-          title: "Constitutional Amendments Quiz",
-          description: "Test your knowledge of constitutional amendments.",
-          questions: 20,
-          time: 20,
-          questions_data: [
-            {
-              q: "Which Amendment added Fundamental Duties to the Constitution?",
-              options: [
-                "40th Amendment",
-                "42nd Amendment",
-                "44th Amendment",
-                "52nd Amendment",
-              ],
-              correct: 1,
-              explanation:
-                "The 42nd Constitutional Amendment Act of 1976 added Fundamental Duties (Article 51A) to the Constitution during the Emergency period.",
-            },
-            {
-              q: "The 44th Amendment (1978) restored which right?",
-              options: [
-                "Right to Property removed",
-                "Right to vote restored",
-                "Right to equality",
-                "Right to speech",
-              ],
-              correct: 0,
-              explanation:
-                "The 44th Amendment (1978) removed the Right to Property from Fundamental Rights.",
-            },
-            {
-              q: "Which Amendment lowered voting age from 21 to 18?",
-              options: ["52nd", "61st", "73rd", "86th"],
-              correct: 1,
-              explanation:
-                "The 61st Constitutional Amendment (1988) lowered the voting age from 21 years to 18 years.",
-            },
-            {
-              q: "The 73rd Amendment established:",
-              options: [
-                "Rajya Sabha",
-                "Panchayati Raj",
-                "High Courts",
-                "State PSCs",
-              ],
-              correct: 1,
-              explanation:
-                "The 73rd Constitutional Amendment (1992) gave constitutional status to Panchayati Raj institutions.",
-            },
-            {
-              q: "Anti-defection law was added by which Amendment?",
-              options: ["42nd", "44th", "52nd", "61st"],
-              correct: 2,
-              explanation:
-                "The 52nd Constitutional Amendment (1985) added the Tenth Schedule providing for disqualification on ground of defection.",
-            },
-            {
-              q: "Which Amendment introduced Goods and Services Tax?",
-              options: ["99th", "100th", "101st", "102nd"],
-              correct: 2,
-              explanation:
-                "The 101st Constitutional Amendment Act (2016) introduced the Goods and Services Tax (GST) regime in India.",
-            },
-            {
-              q: "The 86th Amendment (2002) made education compulsory for age:",
-              options: ["0-6 years", "6-14 years", "6-18 years", "14-18 years"],
-              correct: 1,
-              explanation:
-                "The 86th Amendment inserted Article 21A making free and compulsory education a fundamental right for children aged 6-14.",
-            },
-            {
-              q: "Which Amendment added 'Socialist' and 'Secular' to Preamble?",
-              options: ["40th", "42nd", "44th", "46th"],
-              correct: 1,
-              explanation:
-                "The 42nd Amendment (1976) inserted 'Socialist', 'Secular' and 'Integrity' into the Preamble.",
-            },
-            {
-              q: "The 74th Amendment pertained to:",
-              options: [
-                "Panchayati Raj",
-                "Urban Local Bodies",
-                "Cooperative Societies",
-                "Tribunals",
-              ],
-              correct: 1,
-              explanation:
-                "The 74th Constitutional Amendment (1992) provided constitutional status to Municipalities (Urban Local Bodies).",
-            },
-            {
-              q: "Which Amendment gave Sikkim full statehood?",
-              options: ["32nd", "35th", "36th", "37th"],
-              correct: 2,
-              explanation:
-                "The 36th Constitutional Amendment (1975) made Sikkim the 22nd state of India.",
-            },
-            {
-              q: "The Supreme Court can be approached to amend the Constitution under:",
-              options: [
-                "Article 356",
-                "Article 368",
-                "Article 370",
-                "Article 352",
-              ],
-              correct: 1,
-              explanation:
-                "Article 368 empowers Parliament to amend the Constitution.",
-            },
-            {
-              q: "OBC reservations were constitutionally provided by:",
-              options: [
-                "76th Amendment",
-                "77th Amendment",
-                "127th Amendment",
-                "No Amendment",
-              ],
-              correct: 2,
-              explanation:
-                "The 127th Constitutional Amendment (2021) restored the power of states to identify Other Backward Classes.",
-            },
-            {
-              q: "National Judicial Appointments Commission was created by:",
-              options: [
-                "98th Amendment",
-                "99th Amendment",
-                "100th Amendment",
-                "101st Amendment",
-              ],
-              correct: 1,
-              explanation:
-                "The 99th Constitutional Amendment (2014) established the National Judicial Appointments Commission.",
-            },
-            {
-              q: "Which Amendment created the National Capital Territory of Delhi?",
-              options: ["67th", "69th", "71st", "73rd"],
-              correct: 1,
-              explanation:
-                "The 69th Constitutional Amendment (1991) gave special status to Delhi as the National Capital Territory.",
-            },
-            {
-              q: "The 7th Amendment reorganized states on the basis of:",
-              options: ["Population", "Language", "Religion", "Geography"],
-              correct: 1,
-              explanation:
-                "The 7th Constitutional Amendment (1956) reorganized states on linguistic basis.",
-            },
-            {
-              q: "Cooperative Societies were added to Fundamental Rights by:",
-              options: [
-                "97th Amendment",
-                "99th Amendment",
-                "100th Amendment",
-                "101st Amendment",
-              ],
-              correct: 0,
-              explanation:
-                "The 97th Constitutional Amendment (2011) gave constitutional status to cooperative societies.",
-            },
-            {
-              q: "Which Amendment is called the 'Mini Constitution'?",
-              options: [
-                "7th Amendment",
-                "24th Amendment",
-                "42nd Amendment",
-                "44th Amendment",
-              ],
-              correct: 2,
-              explanation:
-                "The 42nd Constitutional Amendment (1976) is called the 'Mini Constitution' as it made comprehensive changes.",
-            },
-            {
-              q: "The Constitution (104th Amendment) extended reservations for SC/ST till:",
-              options: ["2020", "2030", "2040", "Indefinitely"],
-              correct: 1,
-              explanation:
-                "The 104th Constitutional Amendment (2020) extended reservations for SCs and STs for 10 more years till 2030.",
-            },
-            {
-              q: "Emergency provisions were amended by which Amendment to prevent misuse?",
-              options: ["38th", "42nd", "44th", "52nd"],
-              correct: 2,
-              explanation:
-                "The 44th Amendment (1978) amended emergency provisions to prevent misuse.",
-            },
-            {
-              q: "First Amendment to the Constitution was passed in:",
-              options: ["1950", "1951", "1952", "1953"],
-              correct: 1,
-              explanation:
-                "The First Constitutional Amendment (1951) added the Ninth Schedule to protect land reform laws from judicial review.",
-            },
-          ],
-        },
-        {
-          id: "landmark-cases",
-          title: "Landmark Cases Quiz",
-          description: "Explore important landmark cases and their impact.",
-          questions: 20,
-          time: 20,
-          questions_data: [
-            {
-              q: "Kesavananda Bharati case established the doctrine of:",
-              options: [
-                "Judicial review",
-                "Basic structure",
-                "Implied powers",
-                "Federal supremacy",
-              ],
-              correct: 1,
-              explanation:
-                "Kesavananda Bharati v. State of Kerala (1973) established the 'Basic Structure' doctrine.",
-            },
-            {
-              q: "Which case established that Right to Life includes Right to Livelihood?",
-              options: [
-                "Maneka Gandhi case",
-                "Olga Tellis case",
-                "Vishaka case",
-                "MC Mehta case",
-              ],
-              correct: 1,
-              explanation:
-                "Olga Tellis v. Bombay Municipal Corporation (1985) held that the right to livelihood is part of the right to life under Article 21.",
-            },
-            {
-              q: "Vishaka Guidelines relate to:",
-              options: [
-                "Environmental protection",
-                "Sexual harassment at workplace",
-                "Child labor",
-                "Right to education",
-              ],
-              correct: 1,
-              explanation:
-                "Vishaka v. State of Rajasthan (1997) laid down guidelines to prevent sexual harassment of women at the workplace.",
-            },
-            {
-              q: "The Golaknath case held that Parliament:",
-              options: [
-                "Can amend all rights",
-                "Cannot amend Fundamental Rights",
-                "Has unlimited power",
-                "Must consult states",
-              ],
-              correct: 1,
-              explanation:
-                "Golaknath v. State of Punjab (1967) held that Parliament cannot abridge or take away Fundamental Rights.",
-            },
-            {
-              q: "Maneka Gandhi case expanded Article 21 to include:",
-              options: [
-                "Property rights",
-                "Procedural due process",
-                "Right to vote",
-                "Right to assembly",
-              ],
-              correct: 1,
-              explanation:
-                "Maneka Gandhi v. Union of India (1978) held that the procedure for depriving a person of life and liberty must be fair, just, and reasonable.",
-            },
-            {
-              q: "SR Bommai case dealt with:",
-              options: [
-                "Freedom of press",
-                "President's Rule in States",
-                "Electoral reforms",
-                "Minority rights",
-              ],
-              correct: 1,
-              explanation:
-                "SR Bommai v. Union of India (1994) held that floor test must be conducted before imposing President's Rule.",
-            },
-            {
-              q: "Navtej Singh Johar case (2018) decriminalized:",
-              options: [
-                "Drug use",
-                "Section 377 - same sex relations",
-                "Sedition",
-                "Blasphemy",
-              ],
-              correct: 1,
-              explanation:
-                "Navtej Singh Johar v. Union of India (2018) decriminalized consensual same-sex relationships between adults.",
-            },
-            {
-              q: "Right to Privacy was declared Fundamental Right in:",
-              options: [
-                "KS Puttaswamy case 2017",
-                "Maneka Gandhi case 1978",
-                "NALSA case 2014",
-                "Shreya Singhal 2015",
-              ],
-              correct: 0,
-              explanation:
-                "Justice K.S. Puttaswamy v. Union of India (2017) declared Right to Privacy as a fundamental right under Article 21.",
-            },
-            {
-              q: "NALSA case (2014) recognized rights of:",
-              options: [
-                "Minorities",
-                "Transgender persons",
-                "Disabled people",
-                "Migrant workers",
-              ],
-              correct: 1,
-              explanation:
-                "National Legal Services Authority v. Union of India (2014) recognized transgender persons as the 'third gender'.",
-            },
-            {
-              q: "Triple Talaq was declared unconstitutional in:",
-              options: [
-                "Shayara Bano case",
-                "Shah Bano case",
-                "Mary Roy case",
-                "Sarla Mudgal case",
-              ],
-              correct: 0,
-              explanation:
-                "Shayara Bano v. Union of India (2017) declared the practice of Triple Talaq as unconstitutional and void.",
-            },
-            {
-              q: "MC Mehta cases primarily deal with:",
-              options: [
-                "Labor rights",
-                "Environmental protection",
-                "Criminal procedure",
-                "Property rights",
-              ],
-              correct: 1,
-              explanation:
-                "MC Mehta v. Union of India covers multiple cases primarily dealing with environmental protection.",
-            },
-            {
-              q: "Shreya Singhal case struck down which Section of IT Act?",
-              options: [
-                "Section 66A",
-                "Section 67",
-                "Section 69",
-                "Section 72",
-              ],
-              correct: 0,
-              explanation:
-                "Shreya Singhal v. Union of India (2015) struck down Section 66A of the IT Act as unconstitutional.",
-            },
-            {
-              q: "Indra Sawhney case (1992) upheld OBC reservations and capped total at:",
-              options: ["40%", "49.5%", "50%", "60%"],
-              correct: 1,
-              explanation:
-                "Indra Sawhney v. Union of India (1992) upheld 27% OBC reservations but held total reservations should not ordinarily exceed 50%.",
-            },
-            {
-              q: "ADM Jabalpur case (1976) controversially held during Emergency that:",
-              options: [
-                "Rights expanded",
-                "Habeas Corpus suspended",
-                "President has no power",
-                "Courts have jurisdiction",
-              ],
-              correct: 1,
-              explanation:
-                "ADM Jabalpur v. Shivkant Shukla (1976) held that during Emergency, the right to move courts for Habeas Corpus is suspended.",
-            },
-            {
-              q: "Lily Thomas case (2013) disqualified convicted MPs and MLAs under:",
-              options: [
-                "Article 19",
-                "Article 102/191",
-                "Section 8 RPA",
-                "Article 326",
-              ],
-              correct: 2,
-              explanation:
-                "Lily Thomas v. Union of India (2013) held that lawmakers convicted and sentenced to 2+ years are immediately disqualified.",
-            },
-            {
-              q: "Common Cause case (2018) recognized:",
-              options: [
-                "Privacy as right",
-                "Right to die with dignity",
-                "LGBTQ+ rights",
-                "Environmental rights",
-              ],
-              correct: 1,
-              explanation:
-                "Common Cause v. Union of India (2018) recognized the right to die with dignity as part of Article 21.",
-            },
-            {
-              q: "Aruna Shanbaug case dealt with:",
-              options: [
-                "Euthanasia",
-                "Death penalty",
-                "Divorce rights",
-                "Custody",
-              ],
-              correct: 0,
-              explanation:
-                "Aruna Ramchandra Shanbaug v. Union of India (2011) allowed passive euthanasia in extraordinary circumstances.",
-            },
-            {
-              q: "Sterlite case primarily involved:",
-              options: [
-                "Land acquisition",
-                "Industrial pollution",
-                "Water rights",
-                "Forest rights",
-              ],
-              correct: 1,
-              explanation:
-                "The Sterlite copper plant case involved industrial pollution and public health concerns in Thoothukudi.",
-            },
-            {
-              q: "Suresh Kumar Koushal case (2013) had reversed which judgment?",
-              options: [
-                "Naz Foundation case on Section 377",
-                "Privacy judgment",
-                "Triple Talaq case",
-                "Vishaka case",
-              ],
-              correct: 0,
-              explanation:
-                "Suresh Kumar Koushal v. Naz Foundation (2013) reversed the Delhi High Court's Naz Foundation judgment.",
-            },
-            {
-              q: "Which case established guidelines for death penalty sentencing?",
-              options: [
-                "Bachan Singh case",
-                "Machhi Singh case",
-                "Shatrughan case",
-                "Jagmohan case",
-              ],
-              correct: 0,
-              explanation:
-                "Bachan Singh v. State of Punjab (1980) established the 'rarest of rare' doctrine for imposing the death penalty.",
-            },
-          ],
-        },
-      ],
-    },
-  ],
-};
+const levelPresentation: Omit<Level, "quizzes">[] = [
+  {
+    id: "basic", name: "Basic Level", subtitle: "Strengthen your foundation with essential topics.",
+    color: "#16a34a", bgColor: "#f0fdf4", borderColor: "#bbf7d0", twColor: "text-green-600",
+    twBg: "bg-green-50", twBorder: "border-green-200", twText: "text-green-700",
+    twHoverBg: "hover:bg-green-50", icon: "book",
+  },
+  {
+    id: "intermediate", name: "Intermediate Level", subtitle: "Deepen your understanding with core concepts.",
+    color: "#d97706", bgColor: "#fffbeb", borderColor: "#fde68a", twColor: "text-amber-600",
+    twBg: "bg-amber-50", twBorder: "border-amber-200", twText: "text-amber-700",
+    twHoverBg: "hover:bg-amber-50", icon: "scale",
+  },
+  {
+    id: "advanced", name: "Advanced Level", subtitle: "Challenge yourself with complex and analytical topics.",
+    color: "#dc2626", bgColor: "#fef2f2", borderColor: "#fecaca", twColor: "text-red-600",
+    twBg: "bg-red-50", twBorder: "border-red-200", twText: "text-red-700",
+    twHoverBg: "hover:bg-red-50", icon: "building",
+  },
+];
 
-// ── Helpers ────────────────────────────────────────────────────────────────────
+// Helpers
 
 function formatTime(seconds: number): string {
   const m = Math.floor(seconds / 60)
@@ -1462,18 +486,24 @@ function CircleProgress({
 // ── QuizListScreen ─────────────────────────────────────────────────────────────
 
 function QuizListScreen({
+  levels,
   results,
+  loading,
+  error,
   onStart,
   onPreview,
 }: {
+  levels: Level[];
   results: Record<string, QuizResult>;
-  onStart: (quiz: Quiz, level: Level) => void;
+  loading: boolean;
+  error: string | null;
+  onStart: (quiz: Quiz, level: Level) => void | Promise<void>;
   onPreview: (quiz: Quiz, level: Level, res: QuizResult) => void;
 }) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
 
-  const filteredLevels = quizData.levels
+  const filteredLevels = levels
     .filter((level) => filter === "all" || level.id === filter)
     .map((level) => ({
       ...level,
@@ -1507,6 +537,22 @@ function QuizListScreen({
             className="hidden w-16 opacity-85 sm:block lg:w-20"
           />
         </div>
+
+        {error && (
+          <div role="alert" className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
+          </div>
+        )}
+        {loading && (
+          <p className="mb-6 text-sm text-gray-500" aria-live="polite">
+            Loading quizzes and your saved results…
+          </p>
+        )}
+        {!loading && !error && levels.length === 0 && (
+          <p className="mb-6 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-500">
+            No published quizzes are available yet.
+          </p>
+        )}
 
         {/* Search + Filter */}
         <div className="mb-8 flex flex-col gap-3 sm:flex-row">
@@ -1650,7 +696,7 @@ function QuizScreen({
 }: {
   quiz: Quiz;
   level: Level;
-  onFinish: (result: QuizResult) => void;
+  onFinish: (answers: Record<number, number>) => Promise<QuizResult>;
   onLeave: () => void;
 }) {
   const [current, setCurrent] = useState(0);
@@ -1659,23 +705,23 @@ function QuizScreen({
   const [timeLeft, setTimeLeft] = useState(quiz.time * 60);
   const [showConfirm, setShowConfirm] = useState(false);
   const [showSubmitConfirm, setShowSubmitConfirm] = useState(false);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submissionStarted = useRef(false);
 
-  const submitQuiz = useCallback(() => {
-    let correct = 0,
-      incorrect = 0;
-    quiz.questions_data.forEach((q, i) => {
-      if (answers[i] === undefined) return;
-      if (answers[i] === q.correct) correct++;
-      else incorrect++;
-    });
-    onFinish({
-      correct,
-      incorrect,
-      unanswered: quiz.questions - correct - incorrect,
-      answers,
-      date: new Date(),
-    });
-  }, [answers, onFinish, quiz.questions, quiz.questions_data]);
+  const submitQuiz = useCallback(async () => {
+    if (submissionStarted.current) return;
+    submissionStarted.current = true;
+    setIsSubmitting(true);
+    setSubmissionError(null);
+    try {
+      await onFinish(answers);
+    } catch (error) {
+      submissionStarted.current = false;
+      setIsSubmitting(false);
+      setSubmissionError(error instanceof Error ? error.message : "Quiz submission failed.");
+    }
+  }, [answers, onFinish]);
 
   useEffect(() => {
     if (timeLeft <= 0) {
@@ -1708,6 +754,11 @@ function QuizScreen({
   return (
     <div className="min-h-screen bg-slate-50 px-4 pb-10 pt-20 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
+        {submissionError && (
+          <div role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {submissionError}
+          </div>
+        )}
         {/* Breadcrumb */}
         <div className="mb-4 flex items-center gap-2 text-sm text-gray-500">
           <button
@@ -2060,9 +1111,10 @@ function QuizScreen({
               </button>
               <button
                 onClick={submitQuiz}
+                disabled={isSubmitting}
                 className="flex-1 rounded-xl border-none bg-green-600 py-3 text-white font-bold cursor-pointer text-sm"
               >
-                Submit
+                {isSubmitting ? "Submitting…" : "Submit"}
               </button>
             </div>
           </div>
@@ -2483,21 +1535,134 @@ export default function App() {
   const [activeQuiz, setActiveQuiz] = useState<Quiz | null>(null);
   const [activeLevel, setActiveLevel] = useState<Level | null>(null);
   const [results, setResults] = useState<Record<string, QuizResult>>({});
+  const [levels, setLevels] = useState<Level[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
-  function handleStart(quiz: Quiz, level: Level) {
-    setActiveQuiz(quiz);
-    setActiveLevel(level);
-    setScreen("quiz");
+  useEffect(() => {
+    async function loadQuizData() {
+      try {
+        const [quizResponse, attemptsResponse] = await Promise.all([
+          fetch("/api/quizzes"),
+          fetch("/api/quizzes/attempts?limit=100"),
+        ]);
+        if (!quizResponse.ok || !attemptsResponse.ok) {
+          throw new Error("Unable to load quizzes or your saved results.");
+        }
+
+        const quizData = await quizResponse.json() as {
+          quizzes: Array<{
+            id: string;
+            title: string;
+            description: string;
+            level: string;
+            timeMinutes: number;
+            questionCount: number;
+          }>;
+        };
+        const attemptsData = await attemptsResponse.json() as {
+          attempts: Array<{
+            quiz: { id: string };
+            correct: number;
+            incorrect: number;
+            unanswered: number;
+            answers: Record<number, number>;
+            date: string;
+            questions_data: Question[];
+          }>;
+        };
+
+        const fetchedLevels = levelPresentation.map((presentation) => ({
+          ...presentation,
+          quizzes: quizData.quizzes
+            .filter((quiz) => quiz.level === presentation.id)
+            .map((quiz) => ({
+              id: quiz.id,
+              title: quiz.title,
+              description: quiz.description,
+              level: quiz.level,
+              questions: quiz.questionCount,
+              time: quiz.timeMinutes,
+              questions_data: [],
+            })),
+        })).filter((level) => level.quizzes.length > 0);
+
+        const fetchedResults: Record<string, QuizResult> = {};
+        for (const attempt of attemptsData.attempts) {
+          if (fetchedResults[attempt.quiz.id]) continue;
+          fetchedResults[attempt.quiz.id] = {
+            correct: attempt.correct,
+            incorrect: attempt.incorrect,
+            unanswered: attempt.unanswered,
+            answers: attempt.answers,
+            date: new Date(attempt.date),
+            questions_data: attempt.questions_data,
+          };
+        }
+        setLevels(fetchedLevels);
+        setResults(fetchedResults);
+      } catch (error) {
+        setLoadError(error instanceof Error ? error.message : "Unable to load quizzes.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    void loadQuizData();
+  }, []);
+
+  async function handleStart(quiz: Quiz, level: Level) {
+    setLoadError(null);
+    try {
+      const response = await fetch(`/api/quizzes/${quiz.id}`);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error ?? "Unable to load this quiz.");
+      setActiveQuiz({
+        ...quiz,
+        questions_data: data.questions.map((question: {
+          id: string;
+          questionText: string;
+          options: { label: string; text: string }[];
+          explanation: string;
+        }) => ({
+          id: question.id,
+          q: question.questionText,
+          options: question.options.map((option) => option.text),
+          correct: -1,
+          explanation: question.explanation,
+        })),
+      });
+      setActiveLevel(level);
+      setScreen("quiz");
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : "Unable to load this quiz.");
+    }
   }
 
-  function handleFinish(result: QuizResult) {
-    if (!activeQuiz) return;
-    setResults((prev) => ({ ...prev, [activeQuiz.id]: result }));
+  async function handleFinish(answers: Record<number, number>): Promise<QuizResult> {
+    if (!activeQuiz) throw new Error("No active quiz is selected.");
+    const response = await fetch(`/api/quizzes/${activeQuiz.id}/attempts`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        answers: activeQuiz.questions_data.map((question, index) => ({
+          questionId: question.id,
+          selectedOption: answers[index] ?? null,
+        })),
+      }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error ?? "Unable to save quiz results.");
+
+    const attempt = data.attempt as Omit<QuizResult, "date"> & { date: string };
+    const result = { ...attempt, date: new Date(attempt.date) };
+    setResults((previous) => ({ ...previous, [activeQuiz.id]: result }));
     setScreen("results");
+    return result;
   }
 
-  function handlePreview(quiz: Quiz, level: Level) {
-    setActiveQuiz(quiz);
+  function handlePreview(quiz: Quiz, level: Level, result: QuizResult) {
+    setActiveQuiz({ ...quiz, questions_data: result.questions_data });
     setActiveLevel(level);
     setScreen("results");
   }
@@ -2534,7 +1699,10 @@ export default function App() {
   } else {
     content = (
       <QuizListScreen
+        levels={levels}
         results={results}
+        loading={loading}
+        error={loadError}
         onStart={handleStart}
         onPreview={handlePreview}
       />

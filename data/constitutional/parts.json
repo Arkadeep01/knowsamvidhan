@@ -10,24 +10,24 @@
   {
     "partNumber": "Part II",
     "title": "CITIZENSHIP",
-    "range": "Articles 5–12",
-    "articles": 8,
-    "description": "CITIZENSHIP. Articles 5–12.",
+    "range": "Articles 5–11",
+    "articles": 7,
+    "description": "CITIZENSHIP. Articles 5–11.",
     "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
   },
   {
     "partNumber": "Part III",
     "title": "FUNDAMENTAL RIGHTS",
-    "range": "Articles 13–35",
-    "articles": 26,
-    "description": "FUNDAMENTAL RIGHTS. Articles 13–35.",
+    "range": "Articles 12–35",
+    "articles": 30,
+    "description": "FUNDAMENTAL RIGHTS. Articles 12–35.",
     "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
   },
   {
     "partNumber": "Part IV",
     "title": "DIRECTIVE PRINCIPLES OF STATE POLICY",
     "range": "Articles 36–51",
-    "articles": 18,
+    "articles": 20,
     "description": "DIRECTIVE PRINCIPLES OF STATE POLICY. Articles 36–51.",
     "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
   },
@@ -43,7 +43,7 @@
     "partNumber": "Part V",
     "title": "THE UNION CHAPTER I. ⎯THE EXECUTIVE",
     "range": "Articles 52–151",
-    "articles": 106,
+    "articles": 107,
     "description": "THE UNION CHAPTER I. ⎯THE EXECUTIVE. Articles 52–151.",
     "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
   },
@@ -51,32 +51,40 @@
     "partNumber": "Part VI",
     "title": "THE STATES CHAPTER I. ⎯ GENERAL",
     "range": "Articles 152–237",
-    "articles": 88,
+    "articles": 90,
     "description": "THE STATES CHAPTER I. ⎯ GENERAL. Articles 152–237.",
     "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
   },
   {
     "partNumber": "Part VIII",
     "title": "THE UNION TERRITORIES",
-    "range": "Articles 239–243",
-    "articles": 5,
-    "description": "THE UNION TERRITORIES. Articles 239–243.",
+    "range": "Articles 239–241",
+    "articles": 7,
+    "description": "THE UNION TERRITORIES. Articles 239–241.",
     "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
   },
   {
     "partNumber": "Part IX",
     "title": "THE PANCHAYATS (xv)",
-    "range": "Articles 243A–243N",
-    "articles": 7,
-    "description": "THE PANCHAYATS (xv). Articles 243A–243N.",
+    "range": "Articles 243–243O",
+    "articles": 16,
+    "description": "THE PANCHAYATS (xv). Articles 243–243O.",
     "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
   },
   {
     "partNumber": "Part IXA",
     "title": "THE MUNICIPALITIES",
-    "range": "Articles 243P–243Z",
-    "articles": 6,
-    "description": "THE MUNICIPALITIES. Articles 243P–243Z.",
+    "range": "Articles 243P–243ZG",
+    "articles": 18,
+    "description": "THE MUNICIPALITIES. Articles 243P–243ZG.",
+    "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
+  },
+  {
+    "partNumber": "Part IXB",
+    "title": "THE CO-OPERATIVE SOCIETIES",
+    "range": "Articles 243ZH–243ZT",
+    "articles": 13,
+    "description": "THE CO-OPERATIVE SOCIETIES. Articles 243ZH–243ZT.",
     "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
   },
   {
@@ -91,7 +99,7 @@
     "partNumber": "Part XI",
     "title": "RELATIONS BETWEEN THE UNION AND THE STATES",
     "range": "Articles 245–263",
-    "articles": 21,
+    "articles": 22,
     "description": "RELATIONS BETWEEN THE UNION AND THE STATES. Articles 245–263.",
     "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
   },
@@ -99,7 +107,7 @@
     "partNumber": "Part XII",
     "title": "FINANCE, PROPERTY, CONTRACTS AND SUITS CHAPTER I. ⎯FINANCE",
     "range": "Articles 264–300A",
-    "articles": 40,
+    "articles": 42,
     "description": "FINANCE, PROPERTY, CONTRACTS AND SUITS CHAPTER I. ⎯FINANCE. Articles 264–300A.",
     "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
   },
@@ -107,7 +115,7 @@
     "partNumber": "Part XIII",
     "title": "TRADE, COMMERCE AND INTERCOURSE WITHIN THE TERRITORY OF INDIA",
     "range": "Articles 301–307",
-    "articles": 6,
+    "articles": 7,
     "description": "TRADE, COMMERCE AND INTERCOURSE WITHIN THE TERRITORY OF INDIA. Articles 301–307.",
     "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
   },
@@ -122,9 +130,9 @@
   {
     "partNumber": "Part XIVA",
     "title": "TRIBUNALS",
-    "range": "Articles 323A–323A",
-    "articles": 1,
-    "description": "TRIBUNALS. Articles 323A–323A.",
+    "range": "Articles 323A–323B",
+    "articles": 2,
+    "description": "TRIBUNALS. Articles 323A–323B.",
     "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
   },
   {
@@ -138,16 +146,16 @@
   {
     "partNumber": "Part XVI",
     "title": "SPECIAL PROVISIONS RELATING TO CERTAIN CLASSES",
-    "range": "Articles 331–342A",
-    "articles": 11,
-    "description": "SPECIAL PROVISIONS RELATING TO CERTAIN CLASSES. Articles 331–342A.",
+    "range": "Articles 330–342A",
+    "articles": 19,
+    "description": "SPECIAL PROVISIONS RELATING TO CERTAIN CLASSES. Articles 330–342A.",
     "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
   },
   {
     "partNumber": "Part XVII",
     "title": "OFFICIAL LANGUAGE CHAPTER I. —LANGUAGE OF THE UNION",
     "range": "Articles 343–351",
-    "articles": 10,
+    "articles": 11,
     "description": "OFFICIAL LANGUAGE CHAPTER I. —LANGUAGE OF THE UNION. Articles 343–351.",
     "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
   },
@@ -163,7 +171,7 @@
     "partNumber": "Part XIX",
     "title": "MISCELLANEOUS",
     "range": "Articles 361–367",
-    "articles": 9,
+    "articles": 10,
     "description": "MISCELLANEOUS. Articles 361–367.",
     "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
   },
@@ -179,7 +187,7 @@
     "partNumber": "Part XXI",
     "title": "TEMPORARY, TRANSITIONAL AND SPECIAL PROVISIONS",
     "range": "Articles 369–392",
-    "articles": 31,
+    "articles": 36,
     "description": "TEMPORARY, TRANSITIONAL AND SPECIAL PROVISIONS. Articles 369–392.",
     "sourceUrl": "https://www.legislative.gov.in/static/uploads/2025/07/95ef471035ee0b5e4e5b1cac3d3584c1.pdf"
   },

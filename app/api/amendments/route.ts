@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { sanitizeInput, createSecurityMiddleware } from "@/lib/security";
 import { recordSecurityAudit } from "@/lib/security-engine";
 import { ordinalValue } from "@/lib/amendments/validation.mjs";
+import { compareArticleNumbers } from "@/lib/article-number-sort";
 
 const securityMiddleware = createSecurityMiddleware();
 
@@ -35,12 +36,24 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const amendments = await prisma.amendment.findMany();
+    const amendments = await prisma.amendment.findMany({
+      include: {
+        articleLinks: {
+          include: { article: { select: { articleNumber: true } } },
+        },
+      },
+    });
     amendments.sort((a, b) => {
       const ordinalDifference = ordinalValue(a.number) - ordinalValue(b.number);
       return ordinalDifference !== 0 ? ordinalDifference : a.year.localeCompare(b.year);
     });
-    return NextResponse.json(amendments);
+    return NextResponse.json(amendments.map(({ articleLinks, ...amendment }) => ({
+      ...amendment,
+      relatedArticles: articleLinks
+        .map((link) => link.article.articleNumber.replace(/^Article\s*/i, ""))
+        .sort(compareArticleNumbers)
+        .join(", "),
+    })));
   } catch (error) {
     console.error("GET /api/amendments error:", error);
     return NextResponse.json({ error: "Failed to fetch amendments" }, { status: 500 });

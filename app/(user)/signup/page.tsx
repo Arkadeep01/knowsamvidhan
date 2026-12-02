@@ -268,7 +268,7 @@ function DetailsForm({
               className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
               aria-hidden="true"
             >
-              <FontAwesomeIcon icon={byPrefixAndName.far['envelope']} />
+              <FontAwesomeIcon icon={byPrefixAndName.far['envelope']} className="text-orange-400" />
             </span>
           <input
             type="email"

@@ -110,19 +110,34 @@ export default function ClausesPage() {
 
   // ─── Fetch articles for dropdown (once) ──────────────────────────────────
   useEffect(() => {
-    fetch('/api/admin/articles?limit=200')
-      .then((res) => res.json())
-      .then((data) => {
-        const list = data.articles ?? data;
-        const formatted = list.map((item: ArticleOption) => ({
-          id: item.id,
-          articleNumber: item.articleNumber,
-          title: item.title,
-          label: `${item.articleNumber} — ${item.title}`,
-        }));
-        setAvailableArticles(formatted);
-      })
-      .catch(console.error);
+    const fetchAllArticles = async () => {
+      const firstResponse = await fetch('/api/admin/articles?page=1&limit=100');
+      if (!firstResponse.ok) throw new Error('Failed to fetch article options');
+      const firstPage = await firstResponse.json();
+      const pages = await Promise.all(
+        Array.from({ length: Math.max(0, firstPage.totalPages - 1) }, (_, index) =>
+          fetch(`/api/admin/articles?page=${index + 2}&limit=100`).then((response) => {
+            if (!response.ok) throw new Error('Failed to fetch article options');
+            return response.json();
+          }),
+        ),
+      );
+      const list = [
+        ...(firstPage.articles ?? []),
+        ...pages.flatMap((page) => page.articles ?? []),
+      ];
+      const formatted = list.map((item: ArticleOption) => ({
+        id: item.id,
+        articleNumber: item.articleNumber,
+        title: item.title,
+        label: `${item.articleNumber} — ${item.title}`,
+      }));
+      setAvailableArticles(formatted);
+    };
+
+    fetchAllArticles().catch((error) => {
+      console.error('Failed to fetch article options:', error);
+    });
   }, []);
 
   useEffect(() => {

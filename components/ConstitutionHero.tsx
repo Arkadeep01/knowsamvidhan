@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import TestimonialsSection from "./TestimonialsSection";
+import { sortArticles } from "@/lib/article-number-sort";
 
 // ─── Detail Modal ─────────────────────────────────────────────────────────────
 
@@ -905,10 +906,7 @@ export default function Hero() {
                 No featured articles yet. Mark some as featured from the admin panel.
               </p>
             )
-            : featuredArticles
-                .slice()
-                .sort((a, b) => a.articleNumber.localeCompare(b.articleNumber))
-                .map((a, idx) => {
+            : sortArticles(featuredArticles).map((a, idx) => {
                 const theme  = articleCardPalette[idx % articleCardPalette.length];
                 const color  = theme.color;
                 const bg     = theme.bg;

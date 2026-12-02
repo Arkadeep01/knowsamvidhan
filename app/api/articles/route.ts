@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { sanitizeInput, createSecurityMiddleware } from "@/lib/security";
 import { recordSecurityAudit } from "@/lib/security-engine";
+import { sortArticles } from "@/lib/article-number-sort";
 
 const securityMiddleware = createSecurityMiddleware();
 
@@ -53,8 +54,7 @@ export async function GET(req: NextRequest) {
   const articles = await prisma.article.findMany({
     where,
     include: { part: true },
-    orderBy: { articleNumber: "asc" },
   });
 
-  return NextResponse.json(articles);
+  return NextResponse.json(sortArticles(articles));
 }

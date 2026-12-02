@@ -31,6 +31,7 @@ interface Article {
   example: string | null;
   tags: string | null;
   featured: boolean;
+  legalStatus: string | null;
   part: Part;
   clauses: Clause[];
 }
@@ -66,18 +67,6 @@ function BookOpenIcon() {
       className="w-4 h-4">
       <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
       <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-    </svg>
-  );
-}
-
-function LightbulbIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-      stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"
-      className="w-4 h-4">
-      <line x1="12" y1="2" x2="12" y2="3" />
-      <path d="M12 6a6 6 0 0 1 6 6c0 2.22-1.21 4.16-3 5.2V19a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-1.8C7.21 16.16 6 14.22 6 12a6 6 0 0 1 6-6z" />
-      <line x1="8" y1="22" x2="16" y2="22" />
     </svg>
   );
 }
@@ -267,6 +256,9 @@ export default function ArticleDetailPage() {
   const tagList     = article.tags
     ? article.tags.split(",").map((t) => t.trim()).filter(Boolean)
     : [];
+  const explanationParagraphs = article.simpleExplanation
+    ? article.simpleExplanation.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+    : [];
 
   return (
     <>
@@ -312,6 +304,11 @@ export default function ArticleDetailPage() {
                   text-2xl sm:text-3xl md:text-4xl lg:text-5xl wrap-break-words overflow-wrap-anywhere">
                   {article.title}
                 </h1>
+                {article.legalStatus === "OMITTED" && (
+                  <p className="mb-3 inline-flex rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">
+                    Omitted constitutional provision
+                  </p>
+                )}
                 {article.shortSummary && (
                   <p className="text-sm sm:text-base text-[#7a6a50] leading-relaxed max-w-2xl wrap-break-words overflow-wrap-anywhere">
                     {article.shortSummary}
@@ -356,29 +353,33 @@ export default function ArticleDetailPage() {
 
               {/* In Plain English */}
               {article.simpleExplanation && (
-                <div>
-                  <h2 className="font-extrabold text-[#1a1208] text-xl sm:text-2xl font-serif mb-3 sm:mb-4">
-                    In plain English
-                  </h2>
-                  <p className="text-sm sm:text-base text-[#4a3c28] leading-relaxed mb-4 wrap-break-words overflow-wrap-anywhere">
-                    {article.simpleExplanation}
-                  </p>
+                <section>
+                  <div className="mb-5 flex items-center gap-2">
+                    <span className="text-[10px] font-bold text-[#c48232] tracking-[2px] uppercase">
+                      In Plain English
+                    </span>
+                    <div className="h-px flex-1 bg-[#e8d4a0]" />
+                  </div>
 
-                  {/* Example */}
-                  {article.example && (
-                    <div className="border border-[#b6e8c8] rounded-2xl p-4 sm:p-5 bg-[#f0faf4]">
-                      <div className="flex items-center gap-2 mb-2">
-                        <LightbulbIcon />
-                        <span className="text-[10px] font-bold text-emerald-700 tracking-[1.5px] uppercase">
-                          Example
-                        </span>
-                      </div>
-                      <p className="text-sm text-[#2e5c3a] leading-relaxed wrap-break-words overflow-wrap-anywhere">
-                        {article.example}
-                      </p>
+                  <div className="rounded-2xl border border-[#c9b99a] bg-white p-6 sm:p-8">
+                    <div className="space-y-3 font-serif text-[15px] leading-relaxed text-[#2c2216] sm:text-[16px] wrap-break-words overflow-wrap-anywhere">
+                      {explanationParagraphs.map((paragraph, i) => (
+                        <p key={i}>{paragraph}</p>
+                      ))}
                     </div>
-                  )}
-                </div>
+
+                    {article.example && (
+                      <div className="mt-5 border-t border-[#f0ece4] pt-5">
+                        <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-[#c48232]">
+                          Practical example
+                        </p>
+                        <blockquote className="rounded-lg border-l-4 border-[#c48232] bg-[#fdf3e3] px-3 py-2 font-serif text-[13px] italic text-[#4a3c28] wrap-break-words overflow-wrap-anywhere">
+                          {article.example}
+                        </blockquote>
+                      </div>
+                    )}
+                  </div>
+                </section>
               )}
 
               {/* Clauses */}
@@ -386,7 +387,7 @@ export default function ArticleDetailPage() {
                 <div>
                   <div className="flex items-center gap-2 mb-4">
                     <ListIcon />
-                    <h2 className="font-extrabold text-[#1a1208] text-xl sm:text-2xl font-serif">
+                    <h2 className="font-extrabold text-[#4b2c05] text-xl sm:text-2xl font-serif">
                       Clauses
                     </h2>
                     <span className="ml-auto text-[11px] font-semibold text-[#9e8c73] bg-[#f0ece4] px-2.5 py-0.5 rounded-full">
@@ -416,7 +417,7 @@ export default function ArticleDetailPage() {
               {/* Tags */}
               {tagList.length > 0 && (
                 <div>
-                  <h3 className="font-bold text-sm text-[#7a6a50] mb-3">Tags</h3>
+                  <span className="text-[10px] font-bold text-[#c48232] tracking-[2px] uppercase mb-3">Tags</span>
                   <div className="flex flex-wrap gap-2">
                     {tagList.map((tag, i) => (
                       <span

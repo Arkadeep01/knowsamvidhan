@@ -71,10 +71,14 @@ model Article {
   example           String?
   tags              String?
   featured          Boolean  @default(false)
+  legalStatus       String?
   partId            String
   createdAt         DateTime @default(now())
   part              Part     @relation(fields: [partId], references: [id], onDelete: Cascade)
   clauses           Clause[]
+  amendmentLinks    AmendmentArticle[]
+
+  @@index([partId])
 }
 
 model Clause {
@@ -99,6 +103,7 @@ model Schedule {
   updatedAt   DateTime @updatedAt
   slug        String   @unique
   tagDetails  String   @default("[]")
+  richContent String?
 }
 
 model Amendment {
@@ -107,14 +112,27 @@ model Amendment {
   year            String
   title           String
   summary         String
-  whyItMatters    String?
   relatedArticles String?
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+  articleLinks    AmendmentArticle[]
+}
+
+model AmendmentArticle {
+  id           String    @id @default(uuid())
+  amendmentId  String
+  articleId    String
+  createdAt    DateTime  @default(now())
+  amendment    Amendment @relation(fields: [amendmentId], references: [id], onDelete: Cascade)
+  article      Article   @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@unique([amendmentId, articleId])
+  @@index([articleId])
 }
 
 model Quiz {
   id          String            @id @default(uuid())
+  slug        String?           @unique
   title       String
   level       String
   status      String            @default("draft")
@@ -124,6 +142,8 @@ model Quiz {
   timeMinutes Int               @default(10)
   questions   Question[]
   attempts    UserQuizAttempt[]
+
+  @@index([status, level])
 }
 
 model Question {
@@ -139,6 +159,23 @@ model Question {
   createdAt     DateTime @default(now())
   quizId        String
   quiz          Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  options       QuestionOption[]
+  attemptAnswers UserQuizAnswer[]
+
+  @@unique([quizId, order])
+}
+
+model QuestionOption {
+  id         String            @id @default(uuid())
+  questionId String
+  label      String
+  text       String
+  isCorrect  Boolean           @default(false)
+  question   Question          @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  answers    UserQuizAnswer[]
+
+  @@unique([questionId, label])
+  @@index([questionId])
 }
 
 model UserQuizAttempt {
@@ -149,12 +186,27 @@ model UserQuizAttempt {
   totalQ      Int
   answers     String
   submittedAt DateTime @default(now())
+  attemptAnswers UserQuizAnswer[]
   quiz        Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([userId, quizId])
-  
-  
+  @@index([userId, submittedAt])
+  @@index([quizId])
+}
+
+model UserQuizAnswer {
+  id          String           @id @default(uuid())
+  attemptId   String
+  questionId  String
+  optionId    String?
+  isCorrect   Boolean          @default(false)
+  attempt     UserQuizAttempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question    Question         @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  option      QuestionOption?  @relation(fields: [optionId], references: [id], onDelete: SetNull)
+
+  @@unique([attemptId, questionId])
+  @@index([questionId])
+  @@index([optionId])
 }
 
 model Feedback {
@@ -202,13 +254,13 @@ model Session {
   refreshTokens RefreshToken[]
   user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  
-  
-  
+  @@index([createdAt])
+  @@index([userId, createdAt])
 }
 
 model PageView {
   id        String   @id @default(uuid())
+  eventKey  String?  @unique
   path      String
   visitorId String?
   ipAddress String?
@@ -216,8 +268,9 @@ model PageView {
   source    String?
   visitedAt DateTime @default(now())
 
-  
-  
+  @@index([visitedAt])
+  @@index([path, visitedAt])
+  @@index([source, visitedAt])
 }
 
 model TrafficSource {
@@ -265,6 +318,9 @@ conversation Conversation @relation(fields: [conversationId], references: [id], 
   editedAt DateTime?
   isEdited Boolean @default(false)
   parentMessageId String?
+
+  @@index([createdAt])
+  @@index([conversationId, createdAt])
 }
 
 model EvaluationRun {
@@ -331,102 +387,6 @@ model ChatbotQuery {
   
 }
 
-model RateLimitEvent {
-  id          String   @id @default(uuid())
-  key         String
-  ipAddress   String?
-  userId      String?
-  endpoint    String?
-  attempts    Int
-  delayMs     Int      @default(0)
-  blockedUntil DateTime?
-  fingerprint String?
-  createdAt   DateTime @default(now())
-
-  @@index([key])
-  @@index([ipAddress])
-  @@index([blockedUntil])
-  @@index([createdAt])
-}
-
-model ThreatIntelligenceEvent {
-  id         String   @id @default(uuid())
-  type       String
-  severity   String
-  confidence Int
-  ipAddress  String?
-  country    String?
-  endpoint   String?
-  payloadHash String?
-  prediction String?
-  mitigated  Boolean  @default(false)
-  createdAt  DateTime @default(now())
-
-  @@index([type])
-  @@index([severity])
-  @@index([ipAddress])
-  @@index([createdAt])
-}
-
-model DeviceTrust {
-  id            String   @id @default(uuid())
-  userId        String
-  deviceId      String
-  trustScore    Int      @default(50)
-  userAgentHash String?
-  ipPrefix      String?
-  country       String?
-  lastSeenAt    DateTime @default(now())
-  trustedUntil  DateTime?
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-
-  @@unique([userId, deviceId])
-  @@index([trustScore])
-  @@index([lastSeenAt])
-}
-
-model SecurityIncident {
-  id              String   @id @default(uuid())
-  incidentNumber  String   @unique
-  title           String
-  severity        String
-  status          String   @default("Investigating")
-  rootCause       String?
-  timeline        String   @default("[]")
-  recoveryPercent Int      @default(0)
-  openedAt        DateTime @default(now())
-  resolvedAt      DateTime?
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
-
-  @@index([severity])
-  @@index([status])
-  @@index([openedAt])
-}
-
-model SecurityRiskAssessment {
-  id           String   @id @default(uuid())
-  userId       String?
-  emailHash    String?
-  ipAddress    String?
-  country      String?
-  deviceId     String?
-  userAgent    String?
-  riskScore    Int
-  trustScore   Int
-  decision     String
-  signals      String
-  behaviorScore Int     @default(0)
-  modelVersion String   @default("cyberguard-v4.2")
-  createdAt    DateTime @default(now())
-
-  @@index([userId])
-  @@index([ipAddress])
-  @@index([decision])
-  @@index([createdAt])
-}
-
 model AuditLog {
   id          String        @id @default(uuid())
   actorId     String?
@@ -444,13 +404,12 @@ model AuditLog {
   userAgent   String?
   metadata String?
   createdAt   DateTime      @default(now())
+  eventKey    String?       @unique
   actor       User? @relation(fields: [actorId], references: [id])
 
-  
-  
-  
-  
-  
+  @@index([createdAt])
+  @@index([scope, createdAt])
+  @@index([actorEmail, createdAt])
 }
 
 model Alert {

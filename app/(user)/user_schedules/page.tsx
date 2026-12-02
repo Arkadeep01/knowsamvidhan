@@ -4,7 +4,7 @@ import FooterSection from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { scheduleCardSummaries, scheduleCardTags } from "@/data/constitutional/schedule-enrichment";
+import type { ScheduleEnrichment } from "@/lib/schedule-content";
 
 interface Schedule {
   id: string;
@@ -14,11 +14,12 @@ interface Schedule {
   title: string;
   description: string;
   topics: string[];
+  enrichment: ScheduleEnrichment | null;
 }
 
 function ScheduleCard({ schedule }: { schedule: Schedule }) {
-  const summary = scheduleCardSummaries[schedule.slug] || schedule.description;
-  const tags = scheduleCardTags[schedule.slug] || schedule.topics;
+  const summary = schedule.enrichment?.cardSummary ?? schedule.description;
+  const tags = schedule.enrichment?.cardTags ?? schedule.topics;
   return (
     <div className="group flex min-h-[236px] flex-col rounded-2xl border border-[#e6bc82] bg-[#fffdfa] p-4 shadow-[0_2px_10px_rgba(120,72,20,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(120,72,20,0.12)]">
       <div className="mb-3 flex items-center gap-2.5">

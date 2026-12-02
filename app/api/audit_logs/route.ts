@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import type { Prisma } from "@prisma/client";
+import { getActiveAdminSession } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 type AuditScope = "IAM" | "SECURITY" | "DATABASE" | "CONTENT" | "SETTINGS" | "SYSTEM";
 type AuditSeverity = "INFO" | "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
@@ -46,13 +48,46 @@ function formatTimeAgo(date: Date): string {
 }
 
 
-export async function GET() {
+export async function GET(req: Request) {
+  const session = await getActiveAdminSession();
+  if (!session) {
+    return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
+    const { searchParams } = new URL(req.url);
+    const parsedPage = Number(searchParams.get("page") ?? "1");
+    const parsedLimit = Number(searchParams.get("limit") ?? "20");
+    const page = Number.isSafeInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+    const limit = Number.isSafeInteger(parsedLimit) && parsedLimit > 0
+      ? Math.min(parsedLimit, 100)
+      : 20;
+    const search = searchParams.get("search")?.trim() ?? "";
+    const scope = searchParams.get("scope");
+    const severity = searchParams.get("severity");
+    const where: Prisma.AuditLogWhereInput = {};
+
+    if (search) {
+      where.OR = [
+        { action: { contains: search } },
+        { actorEmail: { contains: search } },
+        { entityLabel: { contains: search } },
+        { entityType: { contains: search } },
+      ];
+    }
+    if (scope && ["IAM", "SECURITY", "DATABASE", "CONTENT", "SETTINGS", "SYSTEM"].includes(scope)) {
+      where.scope = scope;
+    }
+    if (severity && ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"].includes(severity)) {
+      where.severity = severity;
+    }
+
     const now = new Date();
 
     const last24Hours = new Date(
       now.getTime() - HOURS_24
     );
+    const last30Days = new Date(now.getTime() - 30 * 24 * HOURS_24);
 
 
     const [
@@ -103,24 +138,25 @@ export async function GET() {
     ]);
 
 
-    const logsRaw = await prisma.auditLog.findMany({
-      orderBy: {
-        createdAt: "desc",
-      },
-
-      take: 20,
-
-      select: {
-        id: true,
-        action: true,
-        entityLabel: true,
-        scope: true,
-        severity: true,
-        createdAt: true,
-        actorEmail: true,
-        actorName: true,
-      },
-    });
+    const [total, logsRaw] = await Promise.all([
+      prisma.auditLog.count({ where }),
+      prisma.auditLog.findMany({
+        where,
+        orderBy: { createdAt: "desc" },
+        skip: (page - 1) * limit,
+        take: limit,
+        select: {
+          id: true,
+          action: true,
+          entityLabel: true,
+          scope: true,
+          severity: true,
+          createdAt: true,
+          actorEmail: true,
+          actorName: true,
+        },
+      }),
+    ]);
 
     const logs: AuditLogResponse[] = logsRaw.map(
       (log) => ({
@@ -154,6 +190,7 @@ export async function GET() {
       },
 
       where: {
+        createdAt: { gte: last30Days },
         actorEmail: {
           not: null,
         },
@@ -176,13 +213,6 @@ export async function GET() {
       }));
 
 
-    const integrityStatus = {
-      enabled: true,
-      retentionDays: 365,
-      exportEnabled: true,
-    };
-
-
     return NextResponse.json({
       success: true,
 
@@ -194,10 +224,15 @@ export async function GET() {
       },
 
       logs,
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+        hasNextPage: page * limit < total,
+      },
 
       topActors,
-
-      compliance: integrityStatus,
     });
   } catch (error) {
     console.error(

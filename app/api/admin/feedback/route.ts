@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { resolveFeedbackName } from "@/lib/feedback-display";
 
 export async function GET() {
   try {
@@ -22,9 +23,15 @@ export async function GET() {
     // ✅ Fetch ALL feedback (admins see everything, not just shown)
     const feedbacks = await prisma.feedback.findMany({
       orderBy: { createdAt: "desc" },
+      include: { user: { select: { name: true } } },
     });
 
-    return NextResponse.json({ feedbacks });
+    return NextResponse.json({
+      feedbacks: feedbacks.map(({ user, ...feedback }) => ({
+        ...feedback,
+        name: resolveFeedbackName({ name: feedback.name, user }),
+      })),
+    });
   } catch (error) {
     console.error("Admin feedback GET error:", error);
     return NextResponse.json(

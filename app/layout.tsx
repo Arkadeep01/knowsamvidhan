@@ -2,6 +2,7 @@ import { AudioProvider } from "@/context/AudioContext";
 import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
 import CustomCursor from "@/components/cursor";
+import PageViewTracker from "@/components/PageViewTracker";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -38,6 +39,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <CustomCursor />
+        <PageViewTracker />
         <AudioProvider>{children}</AudioProvider>
       </body>
     </html>

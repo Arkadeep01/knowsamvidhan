@@ -201,7 +201,7 @@ export default function FooterSection() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
-        body: JSON.stringify({ rating, name, comment }),
+        body: JSON.stringify({ rating, comment }),
       });
 
       const data = await response.json();

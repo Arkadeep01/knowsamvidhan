@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { displayName, hasUsableComment, selectTestimonials } from "@/lib/feedback-display";
 
 interface Testimonial {
   id: string;
-  name: string;
+  name: string | null;
   rating: number;
-  comment: string;
+  comment: string | null;
   createdAt: string;
   showOnSite: boolean;
 }
@@ -46,10 +47,10 @@ export default function TestimonialsSection() {
   useEffect(() => {
     const fetchTestimonials = async () => {
       try {
-        const res = await fetch("/api/feedback/public");
+        const res = await fetch("/api/feedback/public", { cache: "no-store" });
         if (!res.ok) throw new Error("Failed");
         const data = await res.json();
-        setTestimonials(data.feedbacks || []);
+        setTestimonials(selectTestimonials(data.feedbacks || []));
       } catch {
         setError(true);
       } finally {
@@ -79,7 +80,9 @@ export default function TestimonialsSection() {
     );
   }
 
-  if (error || testimonials.length === 0) return null;
+  const visibleTestimonials = selectTestimonials(testimonials);
+
+  if (error || visibleTestimonials.length === 0) return null;
 
   return (
     <section className="max-w-full  px-6 sm:px-8 pt-16 pb-4">
@@ -102,8 +105,8 @@ export default function TestimonialsSection() {
           <div>
             <div className="font-serif text-3xl font-bold text-stone-900 leading-none">
               {(
-                testimonials.reduce((acc, t) => acc + t.rating, 0) /
-                testimonials.length
+                visibleTestimonials.reduce((acc, t) => acc + t.rating, 0) /
+                visibleTestimonials.length
               ).toFixed(1)}
             </div>
             <div className="text-[10px] text-stone-400 font-sans mt-0.5">
@@ -113,13 +116,13 @@ export default function TestimonialsSection() {
           <div>
             <StarDisplay
               rating={Math.round(
-                testimonials.reduce((acc, t) => acc + t.rating, 0) /
-                  testimonials.length
+                visibleTestimonials.reduce((acc, t) => acc + t.rating, 0) /
+                  visibleTestimonials.length
               )}
               size={16}
             />
             <div className="text-[10px] text-stone-400 font-sans mt-1">
-              {testimonials.length} review{testimonials.length !== 1 ? "s" : ""}
+              {visibleTestimonials.length} review{visibleTestimonials.length !== 1 ? "s" : ""}
             </div>
           </div>
         </div>
@@ -127,7 +130,7 @@ export default function TestimonialsSection() {
 
       {/* Cards grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {testimonials.map((t, idx) => (
+        {visibleTestimonials.map((t, idx) => (
           <div
             key={t.id}
             className="group relative bg-white rounded-2xl border border-[#f1cf9e] p-6 flex flex-col gap-4 hover:border-[#c48232] hover:shadow-[0_16px_48px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-200"
@@ -148,9 +151,13 @@ export default function TestimonialsSection() {
             </div>
 
             {/* Comment */}
-            <p className="text-sm text-stone-600 leading-relaxed font-descriptive flex-1 line-clamp-4">
-              {t.comment || "No comment provided."}
-            </p>
+            {hasUsableComment(t.comment) ? (
+              <p className="text-sm text-stone-600 leading-relaxed font-descriptive flex-1 line-clamp-4">
+                {t.comment?.trim()}
+              </p>
+            ) : (
+              <div className="flex-1" />
+            )}
 
             {/* Divider */}
             <div className="h-px bg-stone-100" />
@@ -163,11 +170,11 @@ export default function TestimonialsSection() {
                   background: `hsl(${(idx * 47 + 20) % 360}, 70%, 55%)`,
                 }}
               >
-                {(t.name || "A").charAt(0).toUpperCase()}
+                {displayName(t.name).charAt(0).toUpperCase()}
               </div>
               <div>
                 <div className="text-sm font-semibold text-stone-800 font-sans">
-                  {t.name || "Anonymous"}
+                  {displayName(t.name)}
                 </div>
                 <div className="text-[11px] text-stone-400 font-sans">
                   {new Date(t.createdAt).toLocaleDateString("en-IN", {

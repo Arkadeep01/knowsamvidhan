@@ -147,13 +147,12 @@ function ProfileTab({ showToast }: { showToast: (m: string) => void }) {
 // ══════════════════════════════════════════════════════════
 // TAB 2 — NOTIFICATIONS
 // ══════════════════════════════════════════════════════════
-type NotifKey = "newUser" | "userBlocked" | "quizAttempt" | "lowScore" | "feedbackReceived" | "articleCreated" | "amendmentAdded" | "adminLogin" | "failedLogin";
+type NotifKey = "newUser" | "userBlocked" | "quizAttempt" | "lowScore" | "feedbackReceived" | "articleCreated" | "amendmentAdded";
 
 function NotificationsTab({ showToast }: { showToast: (m: string) => void }) {
   const [notifs, setNotifs] = useState<Record<NotifKey, boolean>>({
     newUser: true, userBlocked: true, quizAttempt: false, lowScore: true,
     feedbackReceived: true, articleCreated: false, amendmentAdded: true,
-    adminLogin: true, failedLogin: true,
   });
 
   const groups: { label: string; items: { key: NotifKey; title: string; desc: string }[] }[] = [
@@ -177,13 +176,6 @@ function NotificationsTab({ showToast }: { showToast: (m: string) => void }) {
         { key: "feedbackReceived", title: "New feedback submitted", desc: "When a user submits a rating or comment" },
         { key: "articleCreated", title: "Article created", desc: "When a new article is added to the database" },
         { key: "amendmentAdded", title: "Amendment added", desc: "When a new constitutional amendment is created" },
-      ],
-    },
-    {
-      label: "Security",
-      items: [
-        { key: "adminLogin", title: "Admin login", desc: "When an admin account logs in" },
-        { key: "failedLogin", title: "Failed login attempts", desc: "When multiple failed login attempts are detected" },
       ],
     },
   ];

@@ -21,8 +21,12 @@ interface AnalyticsData {
   totalFeedbacks: number;
   trafficSources: { id: string; name: string; value: number }[];
   dailyAnalytics: { id: string; date: string; dau: number; mau: number }[];
-  chatbotData: { category: string; resolved: number; unresolved: number }[];
-  totalBotQueries: number;
+  chatActivity: {
+    day: string;
+    userMessages: number;
+    assistantMessages: number;
+  }[];
+  totalUserMessages: number;
   quizData: { day: string; quizzes: number; avgScore: number }[];
   avgScorePeriod: number;
 }
@@ -120,15 +124,23 @@ const DonutTooltip = ({ active, payload }: DonutTooltipProps) => {
 export default function AnalyticsPage() {
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   useEffect(() => {
     fetch("/api/analytics")
-      .then((r) => r.json())
-      .then((json) => {
-        if (!json.error) setData(json);
+      .then(async (response) => {
+        const json = await response.json();
+        if (!response.ok) throw new Error(json.error || "Failed to fetch analytics");
+        return json;
       })
-      .catch(console.error)
+      .then((json) => {
+        setData(json);
+      })
+      .catch((caught: unknown) => {
+        console.error("Failed to fetch analytics:", caught);
+        setError(caught instanceof Error ? caught.message : "Failed to fetch analytics");
+      })
       .finally(() => setLoading(false));
   }, []);
 
@@ -138,6 +150,19 @@ export default function AnalyticsPage() {
         <AdminSidebar />
         <main className="pl-72 flex-1 flex items-center justify-center">
           <p className="text-gray-400 text-sm font-medium">Loading analytics…</p>
+        </main>
+      </div>
+    );
+  }
+
+  if (error || !data) {
+    return (
+      <div className="min-h-screen flex bg-[#F5F5F5] font-descriptive">
+        <AdminSidebar />
+        <main className="pl-72 flex-1 flex items-center justify-center">
+          <p role="alert" className="text-sm font-medium text-red-600">
+            {error || "Analytics are unavailable."}
+          </p>
         </main>
       </div>
     );
@@ -176,7 +201,7 @@ export default function AnalyticsPage() {
               <StatCard icon={Users}         label="Total Registered Users" value={fmt(data?.totalUsers ?? 0)} sub="Cumulative all time" />
               <StatCard icon={UserPlus}      label="New Users Today"        value={fmt(data?.newUsersToday ?? 0)} />
               <StatCard icon={LogIn}         label="Active Logins Today"    value={fmt(data?.activeLoginsToday ?? 0)} />
-              <StatCard icon={Eye}           label="Anonymous Visitors"     value={fmt(data?.pageViewsToday ?? 0)} sub="Page views today" />
+              <StatCard icon={Eye}           label="Page Views Today"       value={fmt(data?.pageViewsToday ?? 0)} sub="Recorded page views" />
               <StatCard icon={MessageSquare} label="Total Feedbacks"        value={fmt(data?.totalFeedbacks ?? 0)} action="View All" />
             </div>
           </section>
@@ -187,7 +212,7 @@ export default function AnalyticsPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-2">
 
               {/* Donut Chart – Traffic Sources */}
-              <CardShell title="Traffic Sources" subtitle="Distribution by acquisition channel">
+              <CardShell title="Traffic Sources" subtitle="Observed page-view referrer host or direct/unknown">
                 <div className="flex items-center justify-center gap-6 flex-1">
                   <ResponsiveContainer width={200} height={200}>
                     <PieChart>
@@ -228,7 +253,7 @@ export default function AnalyticsPage() {
               </CardShell>
 
               {/* Area Chart – Retention DAU/MAU */}
-              <CardShell title="User Retention" subtitle={`DAU & MAU trend — ${dauLabel}`}>
+              <CardShell title="User Retention" subtitle={`Unique users with login sessions — ${dauLabel}`}>
                 <ResponsiveContainer width="100%" height={200}>
                   <AreaChart data={data?.dailyAnalytics ?? []} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
                     <defs>
@@ -263,21 +288,21 @@ export default function AnalyticsPage() {
             <SectionLabel>Feature-Specific Analytics</SectionLabel>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-2">
 
-              {/* Stacked Horizontal Bar – Chatbot Performance */}
-              <CardShell title="AI Chatbot Performance" subtitle="Resolved vs Unresolved queries by category">
+              {/* Stacked Horizontal Bar – Chat Activity */}
+              <CardShell title="Chat Activity" subtitle="Recorded user and assistant messages this month">
                 <div className="flex items-center gap-2 mb-4">
                   <Bot size={14} className="text-[#FF9800]" />
-                  <span className="text-[11px] text-gray-500 font-medium">Total queries this month</span>
-                  <span className="ml-auto text-sm font-bold text-gray-900">{fmt(data?.totalBotQueries ?? 0)}</span>
+                  <span className="text-[11px] text-gray-500 font-medium">User messages this month</span>
+                  <span className="ml-auto text-sm font-bold text-gray-900">{fmt(data?.totalUserMessages ?? 0)}</span>
                 </div>
                 <ResponsiveContainer width="100%" height={220}>
-                  <BarChart layout="vertical" data={data?.chatbotData ?? []} margin={{ top: 0, right: 8, left: 0, bottom: 0 }} barSize={14}>
-                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f0f0f0" />
-                    <XAxis type="number" tick={{ fontSize: 9, fill: '#aaa' }} />
-                    <YAxis dataKey="category" type="category" tick={{ fontSize: 10, fill: '#666' }} width={72} />
+                  <BarChart data={data?.chatActivity ?? []} margin={{ top: 0, right: 8, left: 0, bottom: 0 }} barSize={14}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                    <XAxis dataKey="day" tick={{ fontSize: 9, fill: '#aaa' }} />
+                    <YAxis tick={{ fontSize: 10, fill: '#666' }} />
                     <Tooltip contentStyle={{ fontSize: 11, borderRadius: 10, border: '1px solid #eee' }} />
-                    <Bar dataKey="resolved"   stackId="a" fill="#FF9800" name="Resolved"   radius={[0, 0, 0, 0]} />
-                    <Bar dataKey="unresolved" stackId="a" fill="#FFE0B2" name="Unresolved" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="userMessages" fill="#FF9800" name="User messages" radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="assistantMessages" fill="#FFE0B2" name="Assistant messages" radius={[3, 3, 0, 0]} />
                     <Legend iconType="circle" iconSize={7} wrapperStyle={{ fontSize: 10 }} />
                   </BarChart>
                 </ResponsiveContainer>

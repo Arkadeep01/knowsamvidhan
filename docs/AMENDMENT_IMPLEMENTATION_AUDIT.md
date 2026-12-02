@@ -26,7 +26,7 @@ There are no `loading.tsx`, `error.tsx` or `not-found.tsx` route files for amend
 
 The three amendment-facing components all use the same seven-field shape:
 
-- `app/(admin)/amendments/page.tsx:23-31` — `id, number, year, title, summary, whyItMatters, relatedArticles`.
+- `app/(admin)/amendments/page.tsx:23-31` — `id, number, year, title, summary, relatedArticles`.
 - `app/(user)/user_amendments/page.tsx:8-18` — same seven plus `createdAt, updatedAt` (declared, never rendered).
 - `app/(user)/user_amendments/[slug]/page.tsx:9-17` — same seven (no timestamps).
 
@@ -36,7 +36,6 @@ Usage details:
 - `year`: pill/badge on list cards (`:83-90`), breadcrumb on detail (`:233`), sidebar on detail (`:433`), home card chip (`ConstitutionHero.tsx:828`).
 - `title`: list card heading (`:101-105`), detail H1 (`:267-272`), admin card title (`:350-352`), home card (`:840`).
 - `summary`: clamped 3-line card text (list `:108-119`), full detail text (detail `:335`), admin card (`:354-356`), home card (`:844`).
-- `whyItMatters`: optional amber callout in list (`:122-146`), detail (`:281-304`), admin (`:360-374`); rendered only when truthy.
 - `relatedArticles`: comma-separated string, split/trim/filtered into chips on list (`:66-68`) and admin (`:387`), and used as **article slugs** for `/api/articles/{ref}` requests on detail (`:96-113`). `app/api/articles/[slug]/route.ts:4-13` converts `article-14` → `Article 14`, so stored values must be lowercase slugs such as `article-14`, not `Article 14`.
 - `id`: React keys, "Other Amendments" exclusion (detail `:158`), admin PUT/DELETE path param, home palette hash (`ConstitutionHero.tsx:179-183`).
 - `createdAt`: not displayed, but used by the backend for list ordering.
@@ -47,7 +46,7 @@ Related article objects consumed by detail (`[slug]/page.tsx:19-25`): `id, artic
 
 - List: horizontal scroll (`:262-324`), whole-card click → `router.push('/user_amendments/' + slugify(number))` (`:305-307`), 5 pulsing skeleton cards while loading (`:270-282`), **no empty state**, errors silently end loading (`:194`). No search/filter/sort/pagination.
 - Detail: `Promise.all` of detail + list (`:87-94`), N article fetches (`:102-113`), back button (`:195-214`), "Other Amendments" buttons (`:424-426`), article `<Link>`s (`:373-375`), 3-bar skeleton (`:122-135`), "Amendment not found" 404 view with back link (`:138-154`).
-- Admin: create/edit modal (`:407-542`), delete confirmation (`:545-577`), toast (`:258-267`), loader (`:298-303`), empty card "No amendments yet" (`:304-317`). **Form has inputs only for Number/Year/Title/Summary** (`:439-515`); `whyItMatters` and `relatedArticles` are carried in `FormData` but cannot be edited in the UI.
+- Admin: create/edit modal (`:407-542`), delete confirmation (`:545-577`), toast (`:258-267`), loader (`:298-303`), empty card "No amendments yet" (`:304-317`). **Form has inputs only for Number/Year/Title/Summary** (`:439-515`); `relatedArticles` is carried in `FormData` but cannot be edited in the UI.
 - Home hero: 4 `CardSkeleton`s (`:814`), whole-card click (`:823`), random 4 reshuffled every 5 minutes (`:195-197`, `:347-352`), empty array on fetch error (`:338-343`), no empty state.
 - Hardcoded (not backend-driven): `ERA_MAP`, colors, admin dashboard text `app/(admin)/ad-dashboard/page.tsx:190`, footer `"106+" Amendments` stat `components/Footer.tsx:107`, hero `"106 Amendments"` text `ConstitutionHero.tsx:572`, hero quick-reference text `ConstitutionHero.tsx:189`. The hero search input (`ConstitutionHero.tsx:523-527`) has no handler and is not an amendment search.
 
@@ -110,7 +109,6 @@ model Amendment {
   year            String
   title           String
   summary         String
-  whyItMatters    String?
   relatedArticles String?
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
@@ -140,7 +138,6 @@ No relations to `Article`, `Part`, `Clause`, `Schedule` or `Quiz`; no `@@unique`
 | `year` | string | pill, breadcrumb, sidebar, home | `Amendment.year` | Enactment year, 4 digits; primary chronological display value |
 | `title` | string | card/detail H1/admin/home | `Amendment.title` | Official title from the Act/Gazette, e.g. `The Constitution (First Amendment) Act, 1951` |
 | `summary` | string | list/detail/admin/home | `Amendment.summary` | Verified description of what the amendment did; also used by citation verification as `originalPassage` |
-| `whyItMatters` | string (nullable) | optional callout | `Amendment.whyItMatters` | Optional; must be `""` or null when no verified explanation exists |
 | `relatedArticles` | string (nullable) | chips + detail article fetches | `Amendment.relatedArticles` | Comma-separated **article slugs** (`article-14`, `article-21a`), because detail fetches `/api/articles/{ref}` |
 | `createdAt`/`updatedAt` | string | declared only | `Amendment.createdAt/updatedAt` | Not rendered; currently drive list ordering |
 
@@ -165,9 +162,9 @@ No relations to `Article`, `Part`, `Clause`, `Schedule` or `Quiz`; no `@@unique`
 4. **Ordering is not chronological by content:** public/admin lists order by `createdAt` (insertion order), not by amendment ordinal/year. If ingestion inserts out of order, the "chronological journey" breaks.
 5. **Empty/error states are weak:** list and home hero have no empty state; list and detail ignore non-OK responses; these are existing UI limitations to preserve, not redesign.
 6. **Static counts/text:** footer `"106+"` and hero `"106 Amendments"`/quick-reference text are hardcoded and will not reflect the ingested dataset.
-7. **Admin cannot edit `whyItMatters`/`relatedArticles`:** values exist in state and API but have no form inputs; ingestion must set them directly.
+7. **Admin cannot edit `relatedArticles`:** the value exists in state and API but has no form input; ingestion must set it directly.
 8. **Duplicate protection absent:** no unique constraint on `number`; repeated ingestion would create duplicate records and duplicate slugs.
-9. **No functional amendment tests:** existing `generator/tests/*` and `test/test-ep.js` are security/smoke tests only; `package.json:5-11` has no `test` script.
+9. **No functional amendment tests:** `test/test-ep.js` is a smoke test only; `package.json` has no `test` script.
 
 ---
 
@@ -197,7 +194,7 @@ All changes extend existing files; no parallel module or endpoint is created.
 1. `app/api/amendments/route.ts:37-39` — change ordering to a deterministic chronological order derived from stored data (numeric ordinal parsed from `number`, tie-break `year`) instead of `createdAt`, so the timeline is correct regardless of insertion order. Keep security middleware, `?q=` validation behavior and the bare-array response unchanged (no UI sends `q`; do not add filtering that no UI exposes).
 2. `app/api/amendments/[slug]/route.ts:11-17` — normalize the incoming slug (`trim().toLowerCase()`) and match against normalized `number` so list/home/detail slug generation always resolves. Keep 404 `{error:"Amendment not found"}` and the bare-object response; do not change the route shape.
 3. `app/api/random_amendments/route.ts:9-11` — keep as-is; `year` string ordering is adequate for 4-digit years, and randomization is intentionally client-side.
-4. `app/api/admin/amendments/route.ts:16-30` and `[id]/route.ts:5-30` — add lightweight validation for the six existing fields (required non-empty `number`, `year`, `title`, `summary`; normalized `number`; `relatedArticles` validated as comma-separated `article-*`/`schedule-*` slugs where applicable), map `P2002` duplicate to `409 {error:"Amendment number already exists"}`, and map missing-id `P2025` to `404`. Keep response wrappers `{amendment}`/`{amendments}`/`{success:true}`, `proxy.ts` auth, and existing 500 logging convention. Use conditional spreads (pattern from `app/api/admin/articles/[id]/route.ts:19-42`) in PUT so partial updates do not erase `whyItMatters`/`relatedArticles`.
+4. `app/api/admin/amendments/route.ts:16-30` and `[id]/route.ts:5-30` — add lightweight validation for the six existing fields (required non-empty `number`, `year`, `title`, `summary`; normalized `number`; `relatedArticles` validated as comma-separated `article-*`/`schedule-*` slugs where applicable), map `P2002` duplicate to `409 {error:"Amendment number already exists"}`, and map missing-id `P2025` to `404`. Keep response wrappers `{amendment}`/`{amendments}`/`{success:true}`, `proxy.ts` auth, and existing 500 logging convention. Use conditional spreads (pattern from `app/api/admin/articles/[id]/route.ts:19-42`) in PUT so partial updates do not erase `relatedArticles`.
 5. No new service/repository layer is introduced: ingestion validation is a shared helper used by the ingestion script and the admin routes, placed alongside existing data code (exact filename to be confirmed at implementation time, e.g. `lib/amendments/validation.ts`). It must be usable server-side only.
 6. `lib/verification.ts:190-306` — no schema change needed; it continues to match `number`/`year` and use `summary`/`title`. Verify with populated data that citations still resolve; do not rewrite it unless a concrete regression appears.
 
@@ -228,8 +225,8 @@ All changes extend existing files; no parallel module or endpoint is created.
 ### 8.3 Ingestion design (to implement only after approval)
 
 1. Introduce a versioned, human-reviewable source manifest (e.g. `data/amendments/verified-amendments.json`) containing **only** the seven UI fields per record plus `sourceUrl` and `sourceNotes` for provenance. Provenance stays server-side; the public API returns only the seven fields.
-2. Populate records incrementally: no record is added unless its title, year, summary and `whyItMatters` can be tied to an official source URL in the manifest. For amendments whose full text cannot be fetched/verified, either omit them or include only the verified title/year with an empty summary and an explicit `sourceNotes` marker — never invent a summary.
-3. Validate before insert/update: required fields non-empty (except `whyItMatters`/`relatedArticles`), canonical ordinal format, 4-digit year, official title matches the source, `relatedArticles` only contains slugs resolvable by `app/api/articles/[slug]/route.ts:4-13`, and no duplicate `number`.
+2. Populate records incrementally: no record is added unless its title, year and summary can be tied to an official source URL in the manifest. For amendments whose full text cannot be fetched/verified, either omit them or include only the verified title/year with an empty summary and an explicit `sourceNotes` marker — never invent a summary.
+3. Validate before insert/update: required fields non-empty (except `relatedArticles`), canonical ordinal format, 4-digit year, official title matches the source, `relatedArticles` only contains slugs resolvable by `app/api/articles/[slug]/route.ts:4-13`, and no duplicate `number`.
 4. Idempotency: upsert keyed on `number` (backed by the proposed unique index) or skip-if-present when no migration is approved. Re-running ingestion must not create duplicates or change deliberately curated admin edits unless explicitly requested.
 5. Apply via a script using the existing libSQL client pattern (`lib/prisma.ts` / `scripts/apply-turso-schema.mjs`), with a dry-run mode that prints planned inserts/updates and fails on validation errors before any write.
 6. Respect reuse terms: attribute Legislative Department/India Code in the manifest; do not bulk-scrape India Code; do not expose source tokens or `.env` values to the browser.
@@ -244,7 +241,7 @@ Keep all layouts, styling, components, animations and interactions. Changes are 
 2. After ingestion is verified, replace hardcoded amendment counts (`components/Footer.tsx:107` `"106+"`, `components/ConstitutionHero.tsx:572` `"106 Amendments"`) with a count derived from the existing `/api/amendments` or `/api/random_amendments` response, preserving identical markup and text style. Only do this after the endpoint returns the verified dataset.
 3. Review `components/ConstitutionHero.tsx:189` hardcoded "Recent Amendments" quick-reference text. Either verify each statement against an official source in the manifest or derive the same text from DB records; do not leave unverified claims presented as current data.
 4. Do **not** add search/filter/sort/pagination — the existing UI has none and the task forbids redesign. Keep the inert `?q=` behavior in the API as-is.
-5. Do not add admin form inputs for `whyItMatters`/`relatedArticles` unless separately approved; ingestion sets these fields directly.
+5. Do not add admin form inputs for `relatedArticles` unless separately approved; ingestion sets this field directly.
 6. Leave `const era = ...` in the list page (`:65`) unused; do not alter the visual era/color logic.
 7. No secrets or backend configuration in client code; source URLs in the manifest are server-side only.
 
@@ -259,7 +256,7 @@ Keep all layouts, styling, components, animations and interactions. Changes are 
 - **Unique index:** if any environment already has duplicate `number` rows, migration fails. Live DB is empty, but staging/production must be checked first.
 - **Migration mechanism mismatch:** production has no `_prisma_migrations`; `migration_lock.toml` says postgresql while schema says sqlite. A new migration must be applied deliberately (manual SQL via the libSQL client or a documented `db:init:turso` path), not assumed to run via `prisma migrate deploy`.
 - **No destructive DB operations:** do not delete/rebuild the `Amendment` table or any unrelated table; do not drop the `Article` table.
-- **Baseline lint:** prior `npm run lint` run in this workspace reports 7 pre-existing errors unrelated to amendments (socketio route, hooks, prisma runner, two test files) and many pre-existing warnings. Evaluate lint against that baseline rather than treating it as a new regression.
+- **Baseline lint:** pre-existing errors in the Prisma runner and test files, plus many pre-existing warnings. Evaluate lint against that baseline rather than treating it as a new regression. Socket.IO route/hook errors were removed with the Security module.
 - **Stale generated Next types:** deleting/adding route files requires clearing `.next/types` and `.next/dev/types` before `tsc --noEmit`/build; no route files are planned to be deleted here.
 
 ---
@@ -286,10 +283,10 @@ Commands/checks to run after approval (baseline: no code has been changed):
 - `curl /api/amendments`, `curl /api/amendments/42nd`, `curl /api/amendments/106th`, `curl /api/random_amendments`; assert 200, array/object shapes, exact seven-field payload, chronological order and no secrets.
 - `curl /api/amendments/does-not-exist` → 404 `{error:"Amendment not found"}`; `curl /api/amendments/42ND` resolves after normalization; invalid admin payloads → 400/409; missing admin id → 404 (if §7 approved).
 - Ingest twice and assert row count unchanged (idempotency).
-- Manual UI verification (no redesign): timeline cards render year/number/title/summary/whyItMatters/related-article chips; detail loads, "Other Amendments" lists the rest, article links resolve when article data exists; home hero shows 4 cards; empty DB still shows the existing skeletons/empty timeline without crashing.
+- Manual UI verification (no redesign): timeline cards render year/number/title/summary/related-article chips; detail loads, "Other Amendments" lists the rest, article links resolve when article data exists; home hero shows 4 cards; empty DB still shows the existing skeletons/empty timeline without crashing.
 - Chatbot regression: run classification/benchmark checks that mention amendments (`test/classification-tests.js`, `test/quick-test.js`, `lib/goldenBenchmark.ts` via existing evaluation flow) and verify citation verification still matches the 42nd/106th records.
 - `npm run lint` (compare to 7-error baseline), `npx tsc --noEmit`, `npm run build`; clear stale `.next/types` and `.next/dev/types` first if route files change.
-- Security regression: existing generator tests (`generator/tests/sql-injection.js`, `ddos-simulation.js`, `bot-detection.js`) still hit `/api/amendments`; confirm middleware behavior is unchanged.
+- Security regression: confirm `createSecurityMiddleware()` behavior on `/api/amendments` is unchanged; the standalone generator test suite was removed with the Security module.
 
 ---
 

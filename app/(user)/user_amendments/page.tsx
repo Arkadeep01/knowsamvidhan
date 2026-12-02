@@ -12,7 +12,6 @@ interface Amendment {
   year: string;
   title: string;
   summary: string;
-  whyItMatters: string;
   relatedArticles: string;
   createdAt: string;
   updatedAt: string;
@@ -118,33 +117,6 @@ function AmendmentCard({
       >
         {amendment.summary}
       </p>
-
-      {/* Why it matters — clamped to 2 lines */}
-      {amendment.whyItMatters && (
-        <div
-          className="rounded-xl p-3 mb-4"
-          style={{ background: `${color}0d`, border: `1px solid ${color}30` }}
-        >
-          <span
-            className="block text-[10px] font-bold tracking-[0.10em] uppercase mb-1"
-            style={{ color }}
-          >
-            Why it matters
-          </span>
-          <span
-            className="text-[12px] text-[#6b5a3e] leading-relaxed"
-            style={{
-              display: "-webkit-box",
-              WebkitLineClamp: 2,
-              WebkitBoxOrient: "vertical",
-              overflow: "hidden",
-              wordBreak: "break-word",
-            }}
-          >
-            {amendment.whyItMatters}
-          </span>
-        </div>
-      )}
 
       {/* Related article tags */}
       {related.length > 0 && (

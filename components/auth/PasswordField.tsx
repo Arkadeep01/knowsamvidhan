@@ -4,8 +4,9 @@ import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import { far } from "@fortawesome/free-regular-svg-icons";
+import { fas } from "@fortawesome/free-solid-svg-icons";
 
-library.add(far);
+library.add(far, fas);
 
 const iconMap = (icons: Record<string, any>) => {
   const result: Record<string, any> = {};
@@ -22,6 +23,7 @@ const iconMap = (icons: Record<string, any>) => {
 
 const byPrefixAndName = {
   far: iconMap(far),
+  fas: iconMap(fas),
 };
 
 interface PasswordFieldProps {
@@ -77,6 +79,7 @@ export default function PasswordField({
     : { score: 0, label: "" };
   const match = showMatch ? value === compareValue && compareValue.length > 0 : null;
 
+  const lock = <FontAwesomeIcon icon={byPrefixAndName.fas['lock']} className="text-orange-400" />
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
@@ -100,7 +103,7 @@ export default function PasswordField({
           }}
         >
           <span className="text-slate-400" aria-hidden="true">
-            {label.toLowerCase().includes("confirm") ? "🔒" : "🔒"}
+            {label.toLowerCase().includes("confirm") ? lock : lock}
           </span>
           <input
             id={id}
