@@ -2,7 +2,8 @@
 
 > **An interactive Constitution of India platform** — browse the constitutional text, ask an AI assistant grounded in constitutional data, take quizzes, track progress, and let admins manage content — all backed by a real cloud database.
 
-**Repository:** `Arkadeep01/knowsamvidhan` · **Stack:** Next.js 16 + React 19 + TypeScript + Prisma on Turso · **AI:** Google Gemini ("Samvi")
+**Repository:** `Arkadeep01/knowsamvidhan` · 
+**Stack:** Next.js 16 + React 19 + TypeScript + Prisma on Turso · **AI:** Google Gemini ("Samvi")
 
 ---
 
@@ -65,23 +66,47 @@ A dedicated "Security dashboard" module was deliberately removed; only the **sha
 
 ## 3. Tech stack (with icons)
 
-| Layer | Technology | Icon |
-|---|---|---|
-| Framework | Next.js 16.2 (App Router, Turbopack), React 19.2 | ▲ ⚛️ |
-| Language | TypeScript 5 | 🟦 |
-| Styling | Tailwind CSS 4, custom fonts (DM Sans, Playfair Display), Georgia serif for legal text | 🎨 |
-| Database | Turso (libSQL) via `@libsql/client` + `@prisma/adapter-libsql` | ☁️ 🗄️ |
-| ORM | Prisma 5.22 (schema, generated client, custom migration scripts) | 🔷 |
-| Auth | `jsonwebtoken` access/refresh tokens, `bcryptjs` hashing, DB-backed sessions | 🔐 |
-| AI | Google Gemini through `@google/genai` (generation + classification + TTS) | 🤖 |
-| Verification | Custom citation verification and golden-benchmark evaluation harness | ✅ |
-| Email | Resend (`lib/email.ts`) for OTPs and password reset | 📧 |
-| Charts | Recharts | 📊 |
-| Icons | FontAwesome + Lucide | ✨ |
-| Testing | Node test scripts (`test/*.cjs`) | 🧪 |
-| Quality | ESLint 9, `tsc --noEmit` | 🧹 |
-| Hosting | Vercel or any Node host (`npm run build` → `npm start`) | 🚀 |
-| Docs | Mermaid diagrams in Markdown | 🧭 |
+3. Technologies Used
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,prisma,vercel,git,github" alt="Technology stack icons" />
+</p>
+
+Core Stack
+
+<p>   <img src="https://img.shields.io/badge/NEXT.JS_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" />   <img src="https://img.shields.io/badge/REACT_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />   <img src="https://img.shields.io/badge/TYPESCRIPT_5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />   <img src="https://img.shields.io/badge/TAILWIND_CSS_4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" /> </p>
+
+Database & ORM
+
+<p>
+  <img src="https://img.shields.io/badge/TURSO-4FF8D2?style=for-the-badge&logo=turso&logoColor=black" />
+  <img src="https://img.shields.io/badge/LIBSQL-4B8BBE?style=for-the-badge&logo=sqlite&logoColor=white" />
+  <img src="https://img.shields.io/badge/PRISMA_5.22-2D3748?style=for-the-badge&logo=prisma&logoColor=white" />
+</p>
+
+AI & Intelligence
+
+<p>   <img src="https://img.shields.io/badge/GOOGLE_GEMINI-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" />   <img src="https://img.shields.io/badge/SAMVI-AI_ASSISTANT-1A73E8?style=for-the-badge" /> </p>
+
+Authentication & Security
+
+<p>   <img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white" />   <img src="https://img.shields.io/badge/BCRYPTJS-2C3E50?style=for-the-badge" />   <img src="https://img.shields.io/badge/DB--BACKED_SESSIONS-2563EB?style=for-the-badge" /> </p>
+
+UI & Frontend
+
+<p>   <img src="https://img.shields.io/badge/DM_SANS-444444?style=for-the-badge" />   <img src="https://img.shields.io/badge/PLAYFAIR_DISPLAY-444444?style=for-the-badge" />   <img src="https://img.shields.io/badge/GEORGIA_SERIF-444444?style=for-the-badge" />   <img src="https://img.shields.io/badge/RECHARTS-22B5BF?style=for-the-badge" />   <img src="https://img.shields.io/badge/FONTAWESOME-528DD7?style=for-the-badge&logo=fontawesome&logoColor=white" />   <img src="https://img.shields.io/badge/LUCIDE_ICONS-F7DF1E?style=for-the-badge" /> </p>
+
+Email & Communication
+
+<p>   <img src="https://img.shields.io/badge/RESEND-000000?style=for-the-badge&logo=resend&logoColor=white" /> </p>
+
+Infrastructure & Deployment
+
+<p>   <img src="https://img.shields.io/badge/VERCEL-000000?style=for-the-badge&logo=vercel&logoColor=white" />   <img src="https://img.shields.io/badge/NODE.JS-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" /> </p>
+
+Development & Quality
+
+<p>   <img src="https://img.shields.io/badge/ESLINT_9-4B32C3?style=for-the-badge&logo=eslint&logoColor=white" />   <img src="https://img.shields.io/badge/TYPESCRIPT_CHECK-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />   <img src="https://img.shields.io/badge/GIT-F05032?style=for-the-badge&logo=git&logoColor=white" />   <img src="https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white" />   <img src="https://img.shields.io/badge/NODE_TEST_RUNNER-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />   <img src="https://img.shields.io/badge/MERMAID-FF3670?style=for-the-badge&logo=mermaid&logoColor=white" /> </p>
 
 ---
 
